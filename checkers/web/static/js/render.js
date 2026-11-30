@@ -65,6 +65,17 @@ function renderBoard() {
       .map((m) => m.path[m.path.length - 1])
   );
   const lastMove = getLastMove();
+  // detect a fresh crowning: the destination is now a king but the origin was a man
+  let crownedSquare = null;
+  if (lastMove && state.prevBoard && state.view) {
+    const s = parseSquare(lastMove.start);
+    const d = parseSquare(lastMove.path[lastMove.path.length - 1]);
+    const before = state.prevBoard[s.row][s.col];
+    const now = state.view.game.board[d.row][d.col];
+    if (before !== '.' && before === before.toLowerCase() && now === now.toUpperCase()) {
+      crownedSquare = squareName(d.row, d.col);
+    }
+  }
   for (let i = 0; i < 8; i++) {
     for (let j = 0; j < 8; j++) {
       const { row, col } = toActual(i, j);
@@ -94,6 +105,7 @@ function renderBoard() {
         const isKing = symbol === symbol.toUpperCase();
         const piece = document.createElement('span');
         piece.className = 'piece ' + colorOf(symbol) + (isKing ? ' king' : '');
+        if (isKing && name === crownedSquare) piece.classList.add('just-crowned');
         cell.appendChild(piece);
       }
       // clicks hit transformed (tilted) squares natively; pass display coords
@@ -117,6 +129,14 @@ function renderStatus() {
   const dot = document.getElementById('turn-dot');
   if (dot) {
     dot.className = 'turn-dot' + (g.status === 'ongoing' ? ' ' + g.turn : '');
+  }
+  // "bot is thinking" indicator in the HUD
+  const hud = document.querySelector('.hud');
+  if (hud) {
+    hud.classList.toggle(
+      'thinking',
+      g.status === 'ongoing' && state.view.vs_bot && g.turn !== state.view.human_color
+    );
   }
 }
 

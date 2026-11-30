@@ -1,0 +1,41 @@
+{
+  "seq": 211,
+  "received_at": "2026-11-30T12:33:23.460201+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "P9KoXlePs",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/web/static/js/render.js",
+      "old_string": [
+        "  setStatus(text);",
+        "  const dot = document.getElementById('turn-dot');",
+        "  if (dot) {",
+        "    dot.className = 'turn-dot' + (g.status === 'ongoing' ? ' ' + g.turn : '');",
+        "  }",
+        "}"
+      ],
+      "new_string": [
+        "  setStatus(text);",
+        "  const dot = document.getElementById('turn-dot');",
+        "  if (dot) {",
+        "    dot.className = 'turn-dot' + (g.status === 'ongoing' ? ' ' + g.turn : '');",
+        "  }",
+        "  // \"bot is thinking\" indicator in the HUD",
+        "  const hud = document.querySelector('.hud');",
+        "  if (hud) {",
+        "    hud.classList.toggle(",
+        "      'thinking',",
+        "      g.status === 'ongoing' && state.view.vs_bot && g.turn !== state.view.human_color",
+        "    );",
+        "  }",
+        "}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "seq": 221,
+  "received_at": "2026-11-30T12:33:59.766332+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "3Vu2r0b6O",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/web/static/pieces.css",
+      "old_string": [
+        "/* playable pieces lift slightly on hover */",
+        ".square.dark:hover .piece {",
+        "  transform: translateY(-4%);",
+        "}"
+      ],
+      "new_string": [
+        "/* playable pieces lift slightly on hover; a selected piece lifts more */",
+        ".square.dark:hover .piece {",
+        "  transform: translateY(-4%);",
+        "}",
+        "",
+        ".square.selected .piece {",
+        "  transform: translateY(-8%) scale(1.05);",
+        "}",
+        "",
+        "/* captured pieces fade out; the moving piece's original fades at its origin */",
+        ".piece.captured {",
+        "  opacity: 0;",
+        "  transform: scale(0.5);",
+        "}",
+        "",
+        ".piece.moving-away {",
+        "  opacity: 0;",
+        "}",
+        "",
+        "/* crowning animation: the stacked top piece pops in */",
+        ".piece.just-crowned::after {",
+        "  animation: crown-pop 0.55s ease;",
+        "}",
+        "",
+        "@keyframes crown-pop {",
+        "  0% {",
+        "    opacity: 0;",
+        "    transform: translateY(calc(var(--sq) * -0.2)) scale(0.2);",
+        "  }",
+        "  55% {",
+        "    opacity: 1;",
+        "    transform: translateY(calc(var(--sq) * -0.26)) scale(1.18);",
+        "  }",
+        "  100% {",
+        "    opacity: 1;",
+        "    transform: translateY(calc(var(--sq) * -0.2)) scale(1);",
+        "  }",
+        "}"
+      ]
+    }
+  }
+}

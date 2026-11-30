@@ -1,0 +1,26 @@
+{
+  "seq": 222,
+  "received_at": "2026-11-30T12:33:59.781049+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "blqmX29W7",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/web/static/index.html",
+      "old_string": [
+        "        <span id=\"status\" class=\"status-text\">Starting…</span>",
+        "        <span class=\"hud-sep\">·</span>"
+      ],
+      "new_string": [
+        "        <span id=\"status\" class=\"status-text\">Starting…</span>",
+        "        <span class=\"thinking-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+        "        <span class=\"hud-sep\">·</span>"
+      ]
+    }
+  }
+}

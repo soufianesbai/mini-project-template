@@ -14,7 +14,7 @@
   height: 84%;
   border-radius: 50%;
   background: var(--edge);
-  transition: transform 0.12s ease;
+  transition: transform 0.12s ease, opacity 0.25s ease;
   /* ground shadow on the board */
   box-shadow: 0 calc(var(--sq) * 0.18) calc(var(--sq) * 0.16) rgba(0, 0, 0, 0.5);
 }
@@ -64,7 +64,41 @@
     inset 0 2px 3px rgba(255, 255, 255, 0.28);
 }
 
-/* playable pieces lift slightly on hover */
+/* playable pieces lift slightly on hover; a selected piece lifts more */
 .square.dark:hover .piece {
   transform: translateY(-4%);
+}
+
+.square.selected .piece {
+  transform: translateY(-8%) scale(1.05);
+}
+
+/* captured pieces fade out; the moving piece's original fades at its origin */
+.piece.captured {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.piece.moving-away {
+  opacity: 0;
+}
+
+/* crowning animation: the stacked top piece pops in */
+.piece.just-crowned::after {
+  animation: crown-pop 0.55s ease;
+}
+
+@keyframes crown-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--sq) * -0.2)) scale(0.2);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(calc(var(--sq) * -0.26)) scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(calc(var(--sq) * -0.2)) scale(1);
+  }
 }
