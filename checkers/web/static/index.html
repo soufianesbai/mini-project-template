@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- English checkers web UI: clickable board with coordinates, legal-move
-     highlighting, last-move color coding, status and move history in a side
-     panel. Served by checkers.api. Vanilla HTML/CSS/JS, no frameworks. -->
+     highlighting, last-move color coding, status, score and move history in
+     a side panel. Served by checkers.api. Vanilla HTML/CSS/JS, no frameworks. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -38,10 +38,22 @@
       <aside class="panel">
         <div class="card status-card">
           <div class="card-title">Status</div>
-          <div id="status" class="status-text">Pick a color and start a new game.</div>
+          <div id="status" class="status-text">Starting…</div>
           <div class="turn-row">
             <span id="turn-dot" class="turn-dot"></span>
             <span id="turn-label" class="turn-label">—</span>
+          </div>
+        </div>
+
+        <div class="card score-card">
+          <div class="card-title">Pieces left</div>
+          <div class="score-row">
+            <span class="score-chip">
+              <span class="chip-dot black"></span>Black <strong id="score-black">–</strong>
+            </span>
+            <span class="score-chip">
+              <span class="chip-dot red"></span>Red <strong id="score-red">–</strong>
+            </span>
           </div>
         </div>
 
