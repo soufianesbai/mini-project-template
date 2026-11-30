@@ -152,3 +152,68 @@ def test_legal_moves_fall_back_to_simple_moves_without_captures():
     board = Board.initial()
     assert legal_moves(board, Color.BLACK) == simple_moves(board, Color.BLACK)
     assert all(not m.is_capture for m in legal_moves(board, Color.BLACK))
+
+
+# --- multi-jumps ------------------------------------------------------------
+
+
+def test_double_jump_is_a_single_chain():
+    board = board_with(
+        [
+            (2, 5, Piece.man(Color.BLACK)),
+            (3, 4, Piece.man(Color.RED)),
+            (5, 2, Piece.man(Color.RED)),
+        ]
+    )
+    moves = captures(board, Color.BLACK)
+    assert len(moves) == 1
+    move = moves[0]
+    assert move.start == (2, 5)
+    assert move.destination == (6, 1)
+    assert move.captures == ((3, 4), (5, 2))
+    assert move.notation() == "f6xd4xb2"
+
+
+def test_triple_jump_chain():
+    board = board_with(
+        [
+            (0, 7, Piece.man(Color.BLACK)),
+            (1, 6, Piece.man(Color.RED)),
+            (3, 4, Piece.man(Color.RED)),
+            (5, 2, Piece.man(Color.RED)),
+        ]
+    )
+    moves = captures(board, Color.BLACK)
+    assert len(moves) == 1
+    assert moves[0].captures == ((1, 6), (3, 4), (5, 2))
+    assert moves[0].notation() == "h8xf6xd4xb2"
+
+
+def test_legal_moves_returns_full_chain_not_partial():
+    board = board_with(
+        [
+            (2, 5, Piece.man(Color.BLACK)),
+            (3, 4, Piece.man(Color.RED)),
+            (5, 2, Piece.man(Color.RED)),
+            (0, 1, Piece.man(Color.BLACK)),  # also has simple moves
+        ]
+    )
+    legal = legal_moves(board, Color.BLACK)
+    assert len(legal) == 1
+    assert legal[0].is_capture
+    assert len(legal[0].captures) == 2  # chain completed, not stopped early
+
+
+def test_player_may_choose_between_different_captures():
+    board = board_with(
+        [
+            (2, 3, Piece.man(Color.BLACK)),
+            (3, 2, Piece.man(Color.RED)),
+            (3, 4, Piece.man(Color.BLACK)),
+            (4, 3, Piece.man(Color.RED)),
+        ]
+    )
+    legal = legal_moves(board, Color.BLACK)
+    assert len(legal) == 2
+    assert all(len(m.captures) == 1 for m in legal)
+    assert move_set(legal) == {((2, 3), (4, 1)), ((3, 4), (5, 2))}

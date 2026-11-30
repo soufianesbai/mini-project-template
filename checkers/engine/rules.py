@@ -29,10 +29,38 @@ def simple_moves(board: Board, color: Color) -> list[Move]:
     return moves
 
 
+def _chains_from(
+    board: Board, color: Color, pos: Square, piece: Piece, base: Move
+) -> list[Move]:
+    """All maximal capture chains continuing `base`, with the moving piece at
+    `pos`. `board` is the simulated position: the moving piece sits at `pos`
+    and already-captured pieces are removed, so no piece can be jumped twice.
+    A chain that can continue must be completed, so only maximal chains are
+    returned."""
+    chains: list[Move] = []
+    for dr, dc in _directions(piece):
+        mid: Square = (pos[0] + dr, pos[1] + dc)
+        to: Square = (pos[0] + 2 * dr, pos[1] + 2 * dc)
+        if not in_bounds(*to):
+            continue
+        jumped = board.get(*mid)
+        if jumped is None or jumped.color is not color.opponent:
+            continue
+        if board.get(*to) is not None:
+            continue
+        chain = base.extended(to, mid)
+        sim = board.copy()
+        sim.remove(*pos)
+        sim.remove(*mid)
+        sim.set(*to, piece)
+        further = _chains_from(sim, color, to, piece, chain)
+        chains.extend(further if further else [chain])
+    return chains
+
+
 def captures(board: Board, color: Color) -> list[Move]:
-    """All single jumps for `color`: over an adjacent enemy piece to the empty
-    square immediately beyond it. Men jump forward only. Multi-jump chaining
-    is layered on in a later step, so each returned Move is exactly one jump."""
+    """All capture moves for `color` as full multi-jump chains (a jump that can
+    continue must be completed)."""
     moves: list[Move] = []
     for row, col, piece in board.pieces():
         if piece.color is not color:
@@ -43,12 +71,16 @@ def captures(board: Board, color: Color) -> list[Move]:
             if not in_bounds(*to):
                 continue
             jumped = board.get(*mid)
-            if (
-                jumped is not None
-                and jumped.color is color.opponent
-                and board.get(*to) is None
-            ):
-                moves.append(Move.jump((row, col), to, mid))
+            if jumped is None or jumped.color is not color.opponent:
+                continue
+            if board.get(*to) is not None:
+                continue
+            sim = board.copy()
+            sim.remove(row, col)
+            sim.remove(*mid)
+            sim.set(*to, piece)
+            first = Move.jump((row, col), to, mid)
+            moves.extend(_chains_from(sim, color, to, piece, first) or [first])
     return moves
 
 

@@ -1,0 +1,15 @@
+{
+  "seq": 131,
+  "received_at": "2026-11-30T08:46:40.631971+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-a94746ae694de6d6dc61fa6232775c35",
+    "prompt": "nice. now multi-jumps: if after a capture the same piece can jump again, the move has to continue, and legal_moves should return the full chains. then kinging: a man reaching the last row becomes a king, and if that happens during a multi-jump the turn ends there. last, make sure kings can move and capture in all four directions. tests for every case, commit each part separately, git add -A, and push."
+  }
+}
