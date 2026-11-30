@@ -16,3 +16,8 @@ include = ["checkers*"]
 testpaths = ["checkers/tests"]
 python_files = ["test_*.py"]
 pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

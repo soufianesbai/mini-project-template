@@ -1,0 +1,33 @@
+{
+  "seq": 81,
+  "received_at": "2026-11-30T08:40:13.087925+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LgHIWFfsH",
+    "tool_input": {
+      "timeout": 120,
+      "command": "which uv && uv --version"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "which uv && uv --version",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/Users/soufianesbai/.local/bin/uv",
+        "uv 0.11.26 (396ef7ce4 2026-06-30 aarch64-apple-darwin)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 54
+  }
+}
