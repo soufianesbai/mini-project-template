@@ -1,0 +1,35 @@
+{
+  "seq": 200,
+  "received_at": "2026-11-30T08:56:22.572611+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "dRC2Yzw9N",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv run pytest -q 2>&1 | grep -E \"FAILED|passed|failed\" ; set -o pipefail; uv run pytest -q 2>&1 | tail -1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv run pytest -q 2>&1 | grep -E \"FAILED|passed|failed\" ; set -o pipefail; uv run pytest -q 2>&1 | tail -1",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": [
+        "FAILED checkers/tests/test_game.py::test_to_dict_is_json_serializable - AssertionError: assert 'r.r.r.r.' == '.r.r.r.r'",
+        "FAILED checkers/tests/test_game.py::test_from_dict_rejects_bad_input - Failed: DID NOT RAISE ValueError",
+        "2 failed, 75 passed in 0.08s",
+        "2 failed, 75 passed in 0.04s",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 628
+  }
+}

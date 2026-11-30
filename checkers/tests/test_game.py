@@ -205,7 +205,7 @@ def test_to_dict_is_json_serializable():
     assert data["halfmove_clock"] == 0
     assert data["history"] == []
     assert data["board"][0] == ".b.b.b.b"
-    assert data["board"][7] == ".r.r.r.r"
+    assert data["board"][7] == "r.r.r.r."
     assert len(data["board"]) == 8 and all(len(row) == 8 for row in data["board"])
 
 
@@ -249,9 +249,9 @@ def test_roundtrip_terminal_game():
 
 def test_from_dict_rejects_bad_input():
     data = Game().to_dict()
-    bad_board = dict(data, board=["........"] * 8)
+    bad_board = dict(data, board=["......."] * 8)
     with pytest.raises(ValueError):
-        Game.from_dict(bad_board)  # wrong row length
+        Game.from_dict(bad_board)  # rows of 7 chars, not 8
     bad_symbol = dict(data, board=["........"] * 7 + [".x......"])
     with pytest.raises(ValueError):
         Game.from_dict(bad_symbol)
