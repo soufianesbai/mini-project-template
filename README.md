@@ -16,7 +16,7 @@ CLI. A built-in bot can play either side, so humans and agents can face each oth
 
 - 8×8 board; play happens on the 32 dark squares only.
 - Each side starts with 12 pieces ("men") on the three rows closest to them.
-  Red moves first.
+  Black moves first.
 - **Men** move one square diagonally forward (toward the opponent).
 - **Capture**: a piece jumps over an adjacent enemy piece to the empty square
   immediately beyond it, removing the jumped piece. Men capture diagonally

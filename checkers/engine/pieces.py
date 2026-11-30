@@ -7,7 +7,7 @@ from enum import Enum
 
 
 class Color(Enum):
-    """The two sides. Red moves first and starts on rows 5-7, moving up."""
+    """The two sides. Black moves first. Red starts on rows 5-7 moving up, black on rows 0-2 moving down."""
 
     RED = "red"
     BLACK = "black"
