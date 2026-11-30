@@ -289,3 +289,96 @@ def test_king_stays_king_after_move():
 def test_apply_move_requires_piece_at_start():
     with pytest.raises(ValueError):
         apply_move(Board(), Move.quiet((4, 3), (5, 2)))
+
+
+# --- kings move and capture in all four directions ---------------------------
+
+
+def test_king_simple_moves_all_four_directions():
+    board = board_with([(3, 4, Piece(Color.BLACK, is_king=True))])
+    assert move_set(simple_moves(board, Color.BLACK)) == {
+        ((3, 4), (2, 3)),
+        ((3, 4), (2, 5)),
+        ((3, 4), (4, 3)),
+        ((3, 4), (4, 5)),
+    }
+
+
+def test_king_at_corner_has_two_moves():
+    board = board_with([(0, 1, Piece(Color.BLACK, is_king=True))])
+    assert move_set(simple_moves(board, Color.BLACK)) == {
+        ((0, 1), (1, 0)),
+        ((0, 1), (1, 2)),
+    }
+
+
+def test_king_captures_in_all_four_directions():
+    board = board_with(
+        [
+            (3, 4, Piece(Color.BLACK, is_king=True)),
+            (2, 3, Piece.man(Color.RED)),
+            (2, 5, Piece.man(Color.RED)),
+            (4, 3, Piece.man(Color.RED)),
+            (4, 5, Piece.man(Color.RED)),
+        ]
+    )
+    moves = captures(board, Color.BLACK)
+    assert move_set(moves) == {
+        ((3, 4), (1, 2)),
+        ((3, 4), (1, 6)),
+        ((3, 4), (5, 2)),
+        ((3, 4), (5, 6)),
+    }
+    assert all(len(m.captures) == 1 for m in moves)
+
+
+def test_king_captures_backward_but_man_does_not():
+    # For black, "backward" is up: a king jumps over (2, 3) landing on (1, 2)...
+    board = board_with(
+        [(3, 4, Piece(Color.BLACK, is_king=True)), (2, 3, Piece.man(Color.RED))]
+    )
+    assert move_set(captures(board, Color.BLACK)) == {((3, 4), (1, 2))}
+    # ...while a man in the same spot has no capture (men capture forward only).
+    board_man = board_with(
+        [(3, 4, Piece.man(Color.BLACK)), (2, 3, Piece.man(Color.RED))]
+    )
+    assert captures(board_man, Color.BLACK) == []
+
+
+def test_king_multi_jump():
+    board = board_with(
+        [
+            (2, 3, Piece(Color.BLACK, is_king=True)),
+            (3, 2, Piece.man(Color.RED)),
+            (5, 2, Piece.man(Color.RED)),
+        ]
+    )
+    moves = captures(board, Color.BLACK)
+    assert len(moves) == 1
+    assert moves[0].captures == ((3, 2), (5, 2))
+    assert moves[0].notation() == "d6xb4xd2"
+
+
+def test_captured_piece_cannot_be_jumped_twice():
+    board = board_with(
+        [(2, 3, Piece(Color.BLACK, is_king=True)), (3, 2, Piece.man(Color.RED))]
+    )
+    moves = captures(board, Color.BLACK)
+    # Only chain: (2,3)x(4,1). From (4,1) the piece on (3,2) is already captured,
+    # so no second jump over it exists.
+    assert len(moves) == 1
+    assert moves[0].captures == ((3, 2),)
+
+
+def test_mandatory_capture_applies_to_kings():
+    board = board_with(
+        [
+            (3, 4, Piece(Color.BLACK, is_king=True)),
+            (4, 5, Piece.man(Color.RED)),
+            (0, 1, Piece(Color.BLACK, is_king=True)),  # has simple moves too
+        ]
+    )
+    legal = legal_moves(board, Color.BLACK)
+    assert len(legal) == 1
+    assert legal[0].is_capture
+    assert legal[0].start == (3, 4)
