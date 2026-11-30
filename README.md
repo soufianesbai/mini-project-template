@@ -77,6 +77,17 @@ The bot is just another "player" that picks a move from the engine's legal moves
 12. End-to-end: agent-vs-agent via MCP, human-vs-bot via web, CLI smoke tests
 13. Polish: draw rule (move limit / repetition), README usage docs, report.md
 
+## Running the server
+
+```bash
+uv sync                                  # install dependencies into .venv
+uv run uvicorn checkers.api.app:app --reload
+```
+
+Then open http://127.0.0.1:8000 — the web UI is served at `/`, and the JSON
+API lives under `/games...` (see `checkers/api/routes.py`). Run the tests
+with `uv run pytest`.
+
 ## Dev notes
 
 - Python project; tests with `pytest`. No game code yet — this README is the plan.

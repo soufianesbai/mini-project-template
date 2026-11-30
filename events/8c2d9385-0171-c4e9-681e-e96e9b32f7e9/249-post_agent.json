@@ -1,0 +1,24 @@
+{
+  "seq": 249,
+  "received_at": "2026-11-30T09:14:14.425793+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-4e55c158bcd7eec505cb10225cecc1de",
+    "response_text": [
+      "The warning is just Starlette noting `httpx` is deprecated in favor of `httpx2` for TestClient — library-level, harmless.",
+      "",
+      "The API is complete and pushed to `origin/main`:",
+      "",
+      "1. **`d4b72ef` — sessions + deps**: `uv add fastapi`, `uv add --dev httpx`. `checkers/api/sessions.py` has a `Session` dataclass (game, `human_color`, `vs_bot`, `bot_depth`, uuid `id`) and a `SessionStore` with `create`/`get`/`__len__`; tests cover creation, unknown ids, and id uniqueness.",
+      "2. **`e59f9cd` — routes + app**: `checkers/api/routes.py` builds an `APIRouter` with `POST /games` (201; `human_color` black/red, `vs_bot`, `bot_depth` 1–10), `GET /games/{id}`, `GET /games/{id}/moves` (move dicts + notations), `POST /games/{id}/moves`, and `POST /games/{id}/bot` (plays `best_move` at the session depth, returns `bot_move`). Errors are clean JSON: 404 unknown game, 400 invalid/illegal move or not-bot's-turn, 409 game over, 422 bad request body. `checkers/api/app.py` has `create_app(store=None)` wiring the router and mounting `web/static` at `/`, plus a module-level `app` for `uvicorn`.",
+      "",
+      "Tests (15 new, 111 total) use `TestClient` and cover creation options/validation, state shape, the 7 opening moves, legal/illegal/malformed moves with state-unchanged checks, mandatory capture enforced through the API, 409 after game over, the bot endpoint (bot moves first when human is red, 400 when not its turn, 404 unknown), and a full human-vs-bot flow."
+    ]
+  }
+}

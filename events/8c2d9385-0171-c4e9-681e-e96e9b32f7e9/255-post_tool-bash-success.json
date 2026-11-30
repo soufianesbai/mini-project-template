@@ -1,0 +1,33 @@
+{
+  "seq": 255,
+  "received_at": "2026-11-30T09:17:56.596441+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "oWL3xFksy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv add uvicorn 2>&1 | tail -2"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv add uvicorn 2>&1 | tail -2",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " + click==8.5.1",
+        " + uvicorn==0.55.0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1103
+  }
+}
