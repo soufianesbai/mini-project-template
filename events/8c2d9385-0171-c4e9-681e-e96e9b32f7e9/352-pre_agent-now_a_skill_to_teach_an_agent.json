@@ -1,0 +1,15 @@
+{
+  "seq": 352,
+  "received_at": "2026-11-30T09:52:33.082722+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-82cf6a40decef1698c6adf889c3b4fd7",
+    "prompt": "now a skill to teach an agent how to play our game well. put it in .vibe/skills/checkers/SKILL.md: how to start a game and play through the mcp tools or the cli, the move notation, the rules that matter (mandatory captures, multi-jumps, kinging), and some basic strategy tips (keep the back row, control the center, trade when ahead, don't leave pieces hanging). keep it short and practical. mention it in the readme. git add -A, commit and push."
+  }
+}

@@ -140,6 +140,14 @@ Add `--json` to any one-shot command for machine-readable output. `new`,
 `show`, `moves`, `play <notation>` and `bot` all read and write the same JSON
 file, so a whole game can be scripted: `new` → `play c3-d4` → `bot` → `show` …
 
+## Agent skill
+
+`.vibe/skills/checkers/SKILL.md` teaches an agent (e.g. Vibe) how to play well:
+starting a game via the MCP tools or the CLI, the move notation, the rules
+that matter (mandatory captures, completed multi-jumps, forward-only men,
+kinging), and basic strategy. Load it with the `skill` tool or `/checkers` in
+a trusted session of this project.
+
 ## Dev notes
 
 - Python project; tests with `pytest`. No game code yet — this README is the plan.

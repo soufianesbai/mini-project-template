@@ -1,0 +1,21 @@
+{
+  "seq": 350,
+  "received_at": "2026-11-30T09:49:46.426688+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-89583bd0b3e071d053bed1d21d3e8bf0",
+    "response_text": [
+      "CLI done — three commits pushed to `origin/main`, **138 tests passing**, and the interactive mode verified live (`printf 'b6-c5\\nquit\\n' | uv run checkers-cli play` renders the board and the bot answers):",
+      "",
+      "1. **`e0b6c9c` — one-shot commands**: `checkers/cli/main.py` with argparse subcommands `new`, `show`, `moves`, `play <notation>`, `bot`, all operating on a saved JSON file (default `./checkers-game.json`, `--file` to change) with a `--json` flag for machine-readable output; errors exit 2 with a clean stderr message. Added `session_from_dict` to `sessions.py` so saved files round-trip through the same `session_view` the API/MCP use, and a `checkers-cli` console script in `pyproject.toml`. Tests cover the full new→show→moves→bot→play flow on a tmp file, `--json` parseability, and every error path (missing file, not-vs-bot, malformed/illegal notation, game over).",
+      "2. **`e720867` — interactive `play`**: bare `play` starts a terminal game vs the bot (`--color`, `--depth`) or a local human (`--two-players`), drawing the board with `render_board`, prompting for notation moves, auto-answering with the bot when it's its turn, rejecting bad input without crashing, and printing the result at the end. Tests drive it with monkeypatched `input`.",
+      "3. **`1226b08` — README**: a \"CLI\" section documenting interactive play and the one-shot command sequence for agents."
+    ]
+  }
+}

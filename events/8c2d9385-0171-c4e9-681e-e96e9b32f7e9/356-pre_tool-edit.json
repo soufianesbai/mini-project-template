@@ -1,0 +1,39 @@
+{
+  "seq": 356,
+  "received_at": "2026-11-30T09:53:04.150579+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "EWdAoaRyp",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/README.md",
+      "old_string": [
+        "Add `--json` to any one-shot command for machine-readable output. `new`,",
+        "`show`, `moves`, `play <notation>` and `bot` all read and write the same JSON",
+        "file, so a whole game can be scripted: `new` → `play c3-d4` → `bot` → `show` …",
+        "",
+        "## Dev notes"
+      ],
+      "new_string": [
+        "Add `--json` to any one-shot command for machine-readable output. `new`,",
+        "`show`, `moves`, `play <notation>` and `bot` all read and write the same JSON",
+        "file, so a whole game can be scripted: `new` → `play c3-d4` → `bot` → `show` …",
+        "",
+        "## Agent skill",
+        "",
+        "`.vibe/skills/checkers/SKILL.md` teaches an agent (e.g. Vibe) how to play well:",
+        "starting a game via the MCP tools or the CLI, the move notation, the rules",
+        "that matter (mandatory captures, completed multi-jumps, forward-only men,",
+        "kinging), and basic strategy. Load it with the `skill` tool or `/checkers` in",
+        "a trusted session of this project.",
+        "",
+        "## Dev notes"
+      ]
+    }
+  }
+}
