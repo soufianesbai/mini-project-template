@@ -94,8 +94,11 @@ The MCP server (`checkers/mcp_server/server.py`, stdio transport, official
 `mcp` Python SDK) exposes the engine as agent-callable tools:
 `new_game` (color, vs_bot, bot_depth), `get_state` (includes a text drawing of
 the board), `legal_moves`, `play_move` (notation like `c3-d4` / `c3xe5xg7`),
-and `bot_move`. It reuses the same engine and in-memory session store as the
-HTTP API. Run it directly with `uv run checkers-mcp`.
+`bot_move`, and the read-only analysis tools `preview_move` (position after a
+move plus every capture the opponent could make in reply, multi-jumps
+included) and `threats` (hanging pieces and attackable enemy pieces). It
+reuses the same engine and in-memory session store as the HTTP API. Run it
+directly with `uv run checkers-mcp`.
 
 In this repo it is already registered in the project config
 (`.vibe/config.toml`), so once the folder is trusted the tools load

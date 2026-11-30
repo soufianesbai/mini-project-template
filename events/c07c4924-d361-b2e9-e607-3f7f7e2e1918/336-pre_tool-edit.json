@@ -1,0 +1,32 @@
+{
+  "seq": 336,
+  "received_at": "2026-11-30T10:48:10.805258+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "HLy716EPG",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/README.md",
+      "old_string": [
+        "`new_game` (color, vs_bot, bot_depth), `get_state` (includes a text drawing of",
+        "the board), `legal_moves`, `play_move` (notation like `c3-d4` / `c3xe5xg7`),",
+        "and `bot_move`. It reuses the same engine and in-memory session store as the",
+        "HTTP API. Run it directly with `uv run checkers-mcp`."
+      ],
+      "new_string": [
+        "`new_game` (color, vs_bot, bot_depth), `get_state` (includes a text drawing of",
+        "the board), `legal_moves`, `play_move` (notation like `c3-d4` / `c3xe5xg7`),",
+        "`bot_move`, and the read-only analysis tools `preview_move` (position after a",
+        "move plus every capture the opponent could make in reply, multi-jumps",
+        "included) and `threats` (hanging pieces and attackable enemy pieces). It",
+        "reuses the same engine and in-memory session store as the HTTP API. Run it",
+        "directly with `uv run checkers-mcp`."
+      ]
+    }
+  }
+}

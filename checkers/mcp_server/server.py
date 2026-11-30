@@ -1,8 +1,10 @@
 """MCP server wrapping the engine and bot as agent-callable tools (stdio transport).
 
 Tools: new_game, get_state (includes a text drawing of the board), legal_moves,
-play_move (notation like 'c3-d4' or 'c3xe5xg7'), bot_move. Games live in the
-same in-memory SessionStore the HTTP API uses — no duplicated logic.
+play_move (notation like 'c3-d4' or 'c3xe5xg7'), bot_move, plus the read-only
+analysis tools preview_move (what happens after a move, including the
+opponent's capture replies) and threats (hanging/attackable pieces). Games
+live in the same in-memory SessionStore the HTTP API uses — no duplicated logic.
 
 Run directly with `uv run checkers-mcp` (or `uv run python -m checkers.mcp_server.server`).
 """
@@ -13,6 +15,7 @@ from mcp.server.fastmcp import FastMCP
 
 from ..api.sessions import DEFAULT_BOT_DEPTH, Session, SessionStore, session_view
 from ..bot.search import best_move
+from ..engine import analysis
 from ..engine.board import render_board
 from ..engine.game import GameStatus
 from ..engine.moves import Move
@@ -107,6 +110,28 @@ def bot_move(game_id: str) -> dict:
     view = _view(session)
     view["bot_move"] = move.notation()
     return view
+
+
+@mcp.tool()
+def preview_move(game_id: str, notation: str) -> dict:
+    """Preview a move without playing it: the position after the move (board
+    rows + text drawing) and all captures the opponent could make in reply,
+    as notations and full moves — multi-jumps included — plus which of your
+    pieces those replies would capture ('lost_pieces') and 'safe' (true when
+    the opponent has no capture in reply). Does not change the game.
+    Raises ValueError on unknown game id, finished game, or illegal notation."""
+    session = _require_session(game_id)
+    return analysis.preview_move(session.game, Move.parse(notation))
+
+
+@mcp.tool()
+def threats(game_id: str) -> dict:
+    """Threat analysis for the side to move: 'hanging' lists your pieces the
+    opponent could capture right now (each with the attacking move notations),
+    'attackable' lists enemy pieces you could capture right now (each with your
+    capturing move notations). Includes the current board as text."""
+    session = _require_session(game_id)
+    return analysis.threats(session.game)
 
 
 def main() -> None:
