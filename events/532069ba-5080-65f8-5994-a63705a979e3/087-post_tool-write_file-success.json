@@ -1,0 +1,56 @@
+{
+  "seq": 87,
+  "received_at": "2026-11-30T12:38:45.171321+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "MJwKsqZ7R",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/.github/workflows/ci.yml",
+      "content": [
+        "name: CI",
+        "",
+        "on:",
+        "  push:",
+        "  pull_request:",
+        "",
+        "jobs:",
+        "  pytest:",
+        "    runs-on: ubuntu-latest",
+        "    steps:",
+        "      - name: Check out the repository",
+        "        uses: actions/checkout@v4",
+        "",
+        "      - name: Install uv",
+        "        uses: astral-sh/setup-uv@v6",
+        "        with:",
+        "          enable-cache: true",
+        "",
+        "      - name: Set up Python",
+        "        uses: actions/setup-python@v5",
+        "        with:",
+        "          python-version: \"3.12\"",
+        "",
+        "      - name: Install the project and dev dependencies with uv",
+        "        run: uv sync --frozen",
+        "",
+        "      - name: Run the test suite",
+        "        run: uv run pytest",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 540,
+      "file_existed": false,
+      "path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/.github/workflows/ci.yml"
+    },
+    "tool_error": null,
+    "duration_ms": 27
+  }
+}
