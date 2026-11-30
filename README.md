@@ -137,6 +137,9 @@ uv run checkers-cli show                          # board as text + turn/status
 uv run checkers-cli moves                         # legal moves as notations
 uv run checkers-cli play c3-d4                    # play a move by notation
 uv run checkers-cli bot                           # let the bot move
+uv run checkers-cli preview c3-d4                 # what-if: position after the move +
+                                                  # the opponent's capture replies (read-only)
+uv run checkers-cli threats                       # hanging pieces + attackable enemies (read-only)
 ```
 
 Add `--json` to any one-shot command for machine-readable output. `new`,

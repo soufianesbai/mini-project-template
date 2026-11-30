@@ -1,0 +1,38 @@
+{
+  "seq": 305,
+  "received_at": "2026-11-30T10:44:39.563238+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "6yzJmLaIo",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/cli/main.py",
+      "new_string": [
+        "from ..api.sessions import DEFAULT_BOT_DEPTH, Session, session_from_dict, session_view",
+        "from ..bot.search import best_move",
+        "from ..engine import analysis",
+        "from ..engine.board import render_board",
+        "from ..engine.game import Game, GameStatus"
+      ],
+      "old_string": [
+        "from ..api.sessions import DEFAULT_BOT_DEPTH, Session, session_from_dict, session_view",
+        "from ..bot.search import best_move",
+        "from ..engine.board import render_board",
+        "from ..engine.game import Game, GameStatus"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/cli/main.py",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 11
+  }
+}

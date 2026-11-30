@@ -1,0 +1,34 @@
+{
+  "seq": 322,
+  "received_at": "2026-11-30T10:46:18.381166+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "auvaYIqgW",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/README.md",
+      "old_string": [
+        "uv run checkers-cli new --color black --depth 4   # create + save a game",
+        "uv run checkers-cli show                          # board as text + turn/status",
+        "uv run checkers-cli moves                         # legal moves as notations",
+        "uv run checkers-cli play c3-d4                    # play a move by notation",
+        "uv run checkers-cli bot                           # let the bot move"
+      ],
+      "new_string": [
+        "uv run checkers-cli new --color black --depth 4   # create + save a game",
+        "uv run checkers-cli show                          # board as text + turn/status",
+        "uv run checkers-cli moves                         # legal moves as notations",
+        "uv run checkers-cli play c3-d4                    # play a move by notation",
+        "uv run checkers-cli bot                           # let the bot move",
+        "uv run checkers-cli preview c3-d4                 # what-if: position after the move +",
+        "                                                  # the opponent's capture replies (read-only)",
+        "uv run checkers-cli threats                       # hanging pieces + attackable enemies (read-only)"
+      ]
+    }
+  }
+}

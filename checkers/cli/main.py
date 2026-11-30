@@ -4,7 +4,9 @@
 --two-players, a human on the same machine). The one-shot, file-based
 commands for agents all read/write the same JSON file (default
 ./checkers-game.json, changed with --file; add --json for machine-readable
-output): new, show, moves, play <notation>, bot.
+output): new, show, moves, play <notation>, bot, preview <notation>,
+threats. `preview` and `threats` are read-only: they analyze the saved
+game without changing it.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ import sys
 
 from ..api.sessions import DEFAULT_BOT_DEPTH, Session, session_from_dict, session_view
 from ..bot.search import best_move
+from ..engine import analysis
 from ..engine.board import render_board
 from ..engine.game import Game, GameStatus
 from ..engine.moves import Move
@@ -62,6 +65,23 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_bot = sub.add_parser("bot", parents=[common], help="let the bot move in the saved game")
     p_bot.set_defaults(func=cmd_bot)
+
+    p_preview = sub.add_parser(
+        "preview",
+        parents=[common],
+        help="preview a move on the saved game without playing it: position after the move "
+        "plus all captures the opponent could make in reply (read-only)",
+    )
+    p_preview.add_argument("notation", help="move notation, e.g. c3-d4 or c3xe5xg7")
+    p_preview.set_defaults(func=cmd_preview)
+
+    p_threats = sub.add_parser(
+        "threats",
+        parents=[common],
+        help="list the side-to-move's hanging pieces and the enemy pieces it can capture "
+        "in the saved game (read-only)",
+    )
+    p_threats.set_defaults(func=cmd_threats)
 
     return parser
 
@@ -166,6 +186,40 @@ def cmd_bot(args: argparse.Namespace) -> int:
     view = _view(session)
     view["bot_move"] = move.notation()
     _emit(args, view, f"bot plays {move.notation()}\n{view['board_text']}")
+    return 0
+
+
+def cmd_preview(args: argparse.Namespace) -> int:
+    session = _load(args.file)
+    game = session.game
+    if game.status is not GameStatus.ONGOING:
+        raise ValueError(f"game is over ({game.status.value})")
+    move = Move.parse(args.notation)
+    data = analysis.preview_move(game, move)  # simulated on a copy; the file is not saved
+    lines = [f"preview {data['notation']} (then {data['turn']} to move)", data["board_text"]]
+    if data["captures"]:
+        lines.append("your move captures: " + " ".join(data["captures"]))
+    if data["opponent_captures"]:
+        lines.append("opponent can capture in reply: " + " ".join(data["opponent_captures"]))
+        lines.append("your pieces at risk: " + " ".join(data["lost_pieces"]))
+    else:
+        lines.append("no capture available to the opponent in reply — safe")
+    _emit(args, data, "\n".join(lines))
+    return 0
+
+
+def cmd_threats(args: argparse.Namespace) -> int:
+    session = _load(args.file)
+    data = analysis.threats(session.game)  # read-only
+    hanging = ", ".join(f"{h['square']} (by {'/'.join(h['attackers'])})" for h in data["hanging"])
+    attackable = ", ".join(f"{a['square']} (with {'/'.join(a['moves'])})" for a in data["attackable"])
+    lines = [
+        data["board_text"],
+        f"{data['turn']} to move",
+        f"hanging (opponent can capture): {hanging or 'none'}",
+        f"attackable (you can capture): {attackable or 'none'}",
+    ]
+    _emit(args, data, "\n".join(lines))
     return 0
 
 

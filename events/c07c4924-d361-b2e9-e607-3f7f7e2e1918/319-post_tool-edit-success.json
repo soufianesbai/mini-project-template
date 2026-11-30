@@ -1,0 +1,27 @@
+{
+  "seq": 319,
+  "received_at": "2026-11-30T10:46:05.945191+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "fbfIriTSx",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/tests/test_cli.py",
+      "new_string": "    assert \"hanging (opponent can capture): b6 (by a5xc7/c5xa7)\" in out",
+      "old_string": "    assert \"hanging (opponent can capture): b6 (by c5xa7/a5xc7)\" in out"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/tests/test_cli.py",
+      "lines_changed": 1,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 9
+  }
+}
