@@ -51,7 +51,7 @@ class SessionStore:
 
 def session_view(session: Session) -> dict:
     """Full JSON view of a session: settings plus the game state.
-    Shared by the HTTP API and the MCP server."""
+    Shared by the HTTP API, the MCP server, and the CLI's saved files."""
     return {
         "id": session.id,
         "human_color": session.human_color.value,
@@ -59,3 +59,14 @@ def session_view(session: Session) -> dict:
         "bot_depth": session.bot_depth,
         "game": session.game.to_dict(),
     }
+
+
+def session_from_dict(data: dict) -> Session:
+    """Rebuild a Session from session_view() output (e.g. a CLI-saved JSON file)."""
+    return Session(
+        game=Game.from_dict(data["game"]),
+        human_color=Color(data["human_color"]),
+        vs_bot=bool(data["vs_bot"]),
+        bot_depth=int(data["bot_depth"]),
+        id=str(data.get("id") or uuid.uuid4().hex),
+    )

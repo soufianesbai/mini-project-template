@@ -1,0 +1,26 @@
+{
+  "seq": 326,
+  "received_at": "2026-11-30T09:48:07.508511+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "hrodYWEsM",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/pyproject.toml",
+      "old_string": [
+        "[project.scripts]",
+        "checkers-mcp = \"checkers.mcp_server.server:main\""
+      ],
+      "new_string": [
+        "[project.scripts]",
+        "checkers-mcp = \"checkers.mcp_server.server:main\"",
+        "checkers-cli = \"checkers.cli.main:main\""
+      ]
+    }
+  }
+}
