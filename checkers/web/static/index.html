@@ -1,29 +1,75 @@
 <!doctype html>
-<!-- English checkers web UI: clickable board, legal-move highlighting, status. Served by checkers.api. -->
-<html>
+<!-- English checkers web UI: clickable board with coordinates, legal-move
+     highlighting, last-move color coding, status and move history in a side
+     panel. Served by checkers.api. Vanilla HTML/CSS/JS, no frameworks. -->
+<html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>English Checkers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="board.css" />
+    <link rel="stylesheet" href="pieces.css" />
   </head>
   <body>
-    <h1>English Checkers</h1>
-    <div id="controls">
-      <label>
-        Play as
-        <select id="color">
-          <option value="black" selected>Black</option>
-          <option value="red">Red</option>
-        </select>
-      </label>
-      <label>
-        Bot depth
-        <input id="depth" type="number" min="1" max="8" value="4" />
-      </label>
-      <button id="new-game">New game</button>
-    </div>
-    <div id="status">Pick a color and start a new game.</div>
-    <div id="board"></div>
-    <script src="app.js"></script>
+    <header class="site-header">
+      <h1 class="logo">English <em>Checkers</em></h1>
+      <p class="tagline">English draughts against the bot</p>
+    </header>
+
+    <main class="layout">
+      <section class="board-area" aria-label="Checkers board">
+        <div class="board-frame">
+          <div class="rank-labels" id="rank-labels" aria-hidden="true"></div>
+          <div class="board-column">
+            <div class="board" id="board"></div>
+            <div class="file-labels" id="file-labels" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="card status-card">
+          <div class="card-title">Status</div>
+          <div id="status" class="status-text">Pick a color and start a new game.</div>
+          <div class="turn-row">
+            <span id="turn-dot" class="turn-dot"></span>
+            <span id="turn-label" class="turn-label">—</span>
+          </div>
+        </div>
+
+        <div class="card controls-card">
+          <div class="card-title">New game</div>
+          <div id="controls" class="controls">
+            <label class="field">
+              <span class="field-label">Play as</span>
+              <select id="color">
+                <option value="black" selected>Black</option>
+                <option value="red">Red</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">Bot depth</span>
+              <input id="depth" type="number" min="1" max="8" value="4" />
+            </label>
+            <button id="new-game" class="btn-primary" type="button">New game</button>
+          </div>
+        </div>
+
+        <div class="card history-card">
+          <div class="card-title">Moves</div>
+          <ol id="history" class="history"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="site-footer">English draughts · pure-Python engine · FastAPI backend</footer>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

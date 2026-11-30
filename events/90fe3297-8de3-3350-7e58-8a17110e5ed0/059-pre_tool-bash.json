@@ -1,0 +1,18 @@
+{
+  "seq": 59,
+  "received_at": "2026-11-30T11:52:11.353711+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OJIZYwjJP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git show 8919766 --stat && git show 8919766 -- checkers/web/static/app.js | head -60"
+    }
+  }
+}

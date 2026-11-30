@@ -1,0 +1,67 @@
+/* Pieces: 3D-looking discs with a beveled rim, concentric grip ridges and a
+   drop shadow on the square. Kings get a gold crown (SVG injected by the JS;
+   the .king class styles it). */
+
+.piece {
+  position: relative;
+  z-index: 1;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--sq) * 0.42);
+  line-height: 1;
+  transition: transform 0.12s ease;
+  box-shadow:
+    0 calc(var(--sq) * 0.07) calc(var(--sq) * 0.1) rgba(0, 0, 0, 0.5),
+    0 calc(var(--sq) * 0.02) calc(var(--sq) * 0.03) rgba(0, 0, 0, 0.45),
+    inset 0 calc(var(--sq) * -0.06) calc(var(--sq) * 0.09) rgba(0, 0, 0, 0.4),
+    inset 0 calc(var(--sq) * 0.05) calc(var(--sq) * 0.06) rgba(255, 255, 255, 0.28);
+}
+
+/* Concentric grip ridges, like a real turned piece. */
+.piece::before {
+  content: '';
+  position: absolute;
+  inset: 13%;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.09) 0 1.5px,
+    transparent 1.5px 4px
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.45),
+    0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+.piece.black {
+  background: radial-gradient(circle at 33% 28%, #63636e 0%, #2a2a31 52%, #0b0b0e 100%);
+  color: #d8d8e2;
+}
+
+.piece.red {
+  background: radial-gradient(circle at 33% 28%, #ff8d7c 0%, #c93030 52%, #7c1212 100%);
+  color: #ffd9d4;
+}
+
+/* Crown on kings: gold with a dark outline and a small drop shadow. */
+.piece.king {
+  color: var(--gold-bright);
+  text-shadow:
+    0 0 6px rgba(242, 193, 78, 0.8),
+    0 2px 2px rgba(0, 0, 0, 0.7);
+}
+
+.piece.king svg {
+  width: 62%;
+  height: 62%;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.65));
+}
+
+/* Playable pieces lift slightly on hover. */
+.square.dark:hover .piece {
+  transform: translateY(-6%);
+}
