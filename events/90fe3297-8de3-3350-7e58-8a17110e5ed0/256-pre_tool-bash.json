@@ -1,0 +1,38 @@
+{
+  "seq": 256,
+  "received_at": "2026-11-30T12:37:59.412855+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "6vKtLU4T1",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "node -e '",
+        "function projected(vw, sqCss, perspective, tiltDeg, padFrac, gapFrac) {",
+        "  const sq = Math.min(Math.max(sqCss(vw), 26), 78);",
+        "  const board = 8 * sq;",
+        "  const frameW = board + 2 * padFrac * sq + 2 * gapFrac * sq + 2 * 0.34 * sq; // labels ~0.34sq wide",
+        "  const h = frameW; // roughly square frame",
+        "  const z = (h / 2) * Math.sin(tiltDeg * Math.PI / 180);",
+        "  const scale = perspective / (perspective - z);",
+        "  return { sq: sq.toFixed(1), frameW: frameW.toFixed(0), visual: (frameW * scale).toFixed(0), fits: frameW * scale <= vw - 12 };",
+        "}",
+        "// current mobile settings: sq=min(10.6vw,7.5vh) pad .18 gap .07, persp 900, tilt 46",
+        "for (const vw of [390, 360, 320]) {",
+        "  console.log(\"current\", vw, projected(vw, v => Math.min(0.106 * v, 0.075 * 844), 900, 46, 0.18, 0.07));",
+        "}",
+        "// proposed: sq=min(9vw,7vh) pad .18 gap .07, persp 1600, tilt 42",
+        "for (const vw of [390, 360, 320]) {",
+        "  console.log(\"proposed\", vw, projected(vw, v => Math.min(0.09 * v, 0.07 * 844), 1600, 42, 0.18, 0.07));",
+        "}",
+        "'"
+      ]
+    }
+  }
+}

@@ -8,7 +8,9 @@
    transformed squares normally. */
 
 .scene {
-  perspective: 1100px;
+  /* large perspective distance so the tilted board's near edge is not
+     magnified too much (keeps the projected width close to layout width) */
+  perspective: 1600px;
   perspective-origin: 50% 18%;
   padding: 16px 8px 4px;
   max-width: 100%;

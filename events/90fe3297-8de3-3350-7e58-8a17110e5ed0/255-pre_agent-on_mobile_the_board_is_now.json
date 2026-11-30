@@ -1,0 +1,15 @@
+{
+  "seq": 255,
+  "received_at": "2026-11-30T12:36:22.619726+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-7b07b2fe087ac4a00d4faa1a84893c0e",
+    "prompt": "on mobile the board is now too big, it overflows on the right: the frame is cut off and the right buttons are partly off screen. make it fit the screen width with a small margin on phones (test around 390px and 360px wide). git add -A, commit and push."
+  }
+}
