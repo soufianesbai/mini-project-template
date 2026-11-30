@@ -1,0 +1,30 @@
+{
+  "seq": 344,
+  "received_at": "2026-11-30T10:49:02.200397+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "mF9tekn0T",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/skills/checkers/SKILL.md",
+      "old_string": [
+        "- **Don't leave pieces hanging**: before every move, check whether the",
+        "  opponent can capture for free (mandatory capture means they will). Prefer",
+        "  moves that are safe or that capture more than they give.",
+        "- Watch for multi-jump forks: a move that forces a chain often wins material."
+      ],
+      "new_string": [
+        "- **Don't leave pieces hanging**: use `threats`/`preview_move` to check",
+        "  whether the opponent can capture for free (mandatory capture means they",
+        "  will). Prefer moves that are safe or that capture more than they give.",
+        "- Watch for multi-jump forks: a move that forces a chain often wins material —",
+        "  and the opponent's preview shows their forks before you walk into them."
+      ]
+    }
+  }
+}

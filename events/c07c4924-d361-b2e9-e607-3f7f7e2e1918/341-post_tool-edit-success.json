@@ -1,0 +1,50 @@
+{
+  "seq": 341,
+  "received_at": "2026-11-30T10:48:47.328802+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "rErrpw7xi",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/skills/checkers/SKILL.md",
+      "new_string": [
+        "**MCP tools** (in a Vibe session they are `mcp_checkers.*`):",
+        "`new_game(color, vs_bot, bot_depth)` → `legal_moves(game_id)` →",
+        "`play_move(game_id, notation)` → `bot_move(game_id)`; `get_state(game_id)`",
+        "returns the board as text plus JSON. Read-only analysis tools:",
+        "`preview_move(game_id, notation)` shows the position after a move plus every",
+        "capture the opponent could make in reply (multi-jumps included) and which of",
+        "your pieces those replies take (`lost_pieces`, `safe`); `threats(game_id)`",
+        "lists your hanging pieces and the enemy pieces you can capture right now.",
+        "",
+        "**CLI** (one-shot, file-based; add `--json` for machine output):",
+        "`uv run checkers-cli new --color red --depth 4`, then `moves`, `play c3-d4`,",
+        "`bot`, `show`, plus the read-only `preview c3-d4` and `threats`. Or",
+        "`uv run checkers-cli play` for an interactive game."
+      ],
+      "old_string": [
+        "**MCP tools** (in a Vibe session they are `mcp_checkers.*`):",
+        "`new_game(color, vs_bot, bot_depth)` → `legal_moves(game_id)` →",
+        "`play_move(game_id, notation)` → `bot_move(game_id)`; `get_state(game_id)`",
+        "returns the board as text plus JSON.",
+        "",
+        "**CLI** (one-shot, file-based; add `--json` for machine output):",
+        "`uv run checkers-cli new --color red --depth 4`, then `moves`, `play c3-d4`,",
+        "`bot`, `show`. Or `uv run checkers-cli play` for an interactive game."
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/skills/checkers/SKILL.md",
+      "lines_changed": 13,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 10
+  }
+}
