@@ -1,0 +1,35 @@
+{
+  "seq": 281,
+  "received_at": "2026-11-30T12:58:03.043420+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "QFPo0e5l1",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git add -A && git commit -q -m \"Log session events\" 2>/dev/null; git push origin main 2>&1 | tail -2 && git log --oneline -2"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git add -A && git commit -q -m \"Log session events\" 2>/dev/null; git push origin main 2>&1 | tail -2 && git log --oneline -2",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "To https://github.com/soufianesbai/mini-project-template.git",
+        "   3b8a121..274f5fa  main -> main",
+        "274f5fa Log session events",
+        "311c4b0 Merge branch 'ci-and-replay': game export/replay + GitHub Actions CI",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2337
+  }
+}
