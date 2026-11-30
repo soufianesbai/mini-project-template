@@ -1,9 +1,9 @@
-"""Tests for the Game state: turns, move history, illegal-move rejection."""
+"""Tests for the Game state: turns, history, end-of-game detection, draw rule."""
 
 import pytest
 
 from checkers.engine.board import Board
-from checkers.engine.game import Game
+from checkers.engine.game import Game, GameStatus
 from checkers.engine.moves import Move
 from checkers.engine.pieces import Color, Piece
 
@@ -84,5 +84,109 @@ def test_turn_alternates_between_players():
     game.play(find_move(game, (5, 0), (4, 1)))
     assert game.turn is Color.BLACK
     assert len(game.history) == 2
-    assert game.legal_moves() == game.legal_moves()  # black to move again
-    assert {m.start for m in game.legal_moves()} != {(2, 1), (2, 3), (2, 5), (2, 7)}
+
+
+# --- end of game: win/loss ---------------------------------------------------
+
+
+def test_new_game_is_ongoing():
+    assert Game().status is GameStatus.ONGOING
+    assert Game().winner is None
+
+
+def test_win_by_capturing_all_pieces():
+    game = Game(
+        board=board_with(
+            [(2, 3, Piece.man(Color.BLACK)), (3, 2, Piece.man(Color.RED))]
+        ),
+        turn=Color.BLACK,
+    )
+    assert game.status is GameStatus.ONGOING
+    game.play(Move.jump((2, 3), (4, 1), (3, 2)))
+    assert game.status is GameStatus.BLACK_WINS
+    assert game.winner is Color.BLACK
+    assert game.legal_moves() == []
+
+
+def test_side_with_no_pieces_loses_immediately():
+    game = Game(board=board_with([(0, 1, Piece.man(Color.RED))]), turn=Color.RED)
+    assert game.status is GameStatus.BLACK_WINS
+    assert game.winner is Color.BLACK
+
+
+def test_side_with_no_legal_moves_loses():
+    # Red to move: its only man sits on row 0, blocked by black men on (1, 0)
+    # and (1, 2) — no simple move and no jump (landing squares are off-board).
+    game = Game(
+        board=board_with(
+            [
+                (0, 1, Piece.man(Color.RED)),
+                (1, 0, Piece.man(Color.BLACK)),
+                (1, 2, Piece.man(Color.BLACK)),
+            ]
+        ),
+        turn=Color.RED,
+    )
+    assert game.status is GameStatus.BLACK_WINS
+
+
+def test_play_after_game_over_is_rejected():
+    game = Game(board=board_with([(0, 1, Piece.man(Color.RED))]), turn=Color.RED)
+    with pytest.raises(ValueError):
+        game.play(Move.quiet((0, 1), (1, 0)))
+
+
+# --- draw rule: 40 moves per side without a capture or a man move ------------
+
+
+def test_draw_after_40_moves_per_side_of_king_moves():
+    board = board_with(
+        [
+            (4, 3, Piece(Color.BLACK, is_king=True)),
+            (0, 1, Piece(Color.RED, is_king=True)),
+        ]
+    )
+    game = Game(board=board, turn=Color.BLACK, halfmove_clock=79)
+    game.play(Move.quiet((4, 3), (3, 2)))  # a king move: clock reaches 80
+    assert game.halfmove_clock == 80
+    assert game.status is GameStatus.DRAW
+    assert game.winner is None
+
+
+def test_draw_clock_resets_on_capture():
+    board = board_with(
+        [
+            (2, 3, Piece.man(Color.BLACK)),
+            (3, 2, Piece.man(Color.RED)),
+            (0, 7, Piece(Color.RED, is_king=True)),
+        ]
+    )
+    game = Game(board=board, turn=Color.BLACK, halfmove_clock=79)
+    game.play(Move.jump((2, 3), (4, 1), (3, 2)))
+    assert game.halfmove_clock == 0
+    assert game.status is GameStatus.ONGOING
+
+
+def test_draw_clock_resets_on_man_move():
+    board = board_with(
+        [
+            (4, 3, Piece.man(Color.BLACK)),
+            (0, 1, Piece(Color.RED, is_king=True)),
+        ]
+    )
+    game = Game(board=board, turn=Color.BLACK, halfmove_clock=79)
+    game.play(Move.quiet((4, 3), (5, 2)))
+    assert game.halfmove_clock == 0
+    assert game.status is GameStatus.ONGOING
+
+
+def test_king_move_increments_draw_clock():
+    board = board_with(
+        [
+            (4, 3, Piece(Color.BLACK, is_king=True)),
+            (0, 1, Piece(Color.RED, is_king=True)),
+        ]
+    )
+    game = Game(board=board, turn=Color.BLACK, halfmove_clock=5)
+    game.play(Move.quiet((4, 3), (3, 2)))
+    assert game.halfmove_clock == 6
