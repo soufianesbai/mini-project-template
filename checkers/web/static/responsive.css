@@ -1,0 +1,59 @@
+/* Mobile / small screens: stack the panel under the board, shrink the frame
+   and let the board size follow the viewport width (see --sq in board.css). */
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding-top: 10px;
+  }
+
+  .panel {
+    position: static;
+    flex: 0 0 auto;
+    width: min(94vw, 460px);
+  }
+
+  .site-header {
+    padding-top: 18px;
+  }
+
+  .history {
+    max-height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .board-frame {
+    --sq: clamp(30px, 10.4vw, 68px);
+    padding: 9px;
+    gap: 5px;
+  }
+
+  .board-column {
+    gap: 5px;
+  }
+
+  .card {
+    padding: 13px 14px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+  }
+
+  .controls .btn-primary {
+    grid-column: 1 / -1;
+  }
+
+  .status-text {
+    font-size: 1.02rem;
+  }
+
+  .site-footer {
+    display: none;
+  }
+}
