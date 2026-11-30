@@ -1,0 +1,51 @@
+{
+  "seq": 33,
+  "received_at": "2026-11-30T11:06:30.249554+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NGL91ikiN",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/c07c4924-d361-b2e9-e607-3f7f7e2e1918 && python3 - <<'EOF'",
+        "import json, glob, re",
+        "",
+        "def out_text(d):",
+        "    t = d.get('event', {}).get('tool_output_text')",
+        "    if t is None: return ''",
+        "    return ''.join(t) if isinstance(t, list) else str(t)",
+        "",
+        "# collect bot moves (field bot_move in output) and play_move notations in order",
+        "seq = []",
+        "for f in sorted(glob.glob('*post_tool-*.json')):",
+        "    d = json.load(open(f))",
+        "    ev = d.get('event', {})",
+        "    tn = ev.get('tool_name','')",
+        "    if tn not in ('mcp_checkers.play_move','mcp_checkers.bot_move','mcp_checkers.get_state','mcp_checkers.new_game'):",
+        "        continue",
+        "    txt = out_text(d)",
+        "    try: j = json.loads(txt)",
+        "    except Exception: j = None",
+        "    if tn == 'mcp_checkers.new_game':",
+        "        seq.append(('new_game', {'color': j.get('human_color'), 'depth': j.get('bot_depth'), 'id': j.get('id')}))",
+        "    elif tn == 'mcp_checkers.play_move':",
+        "        seq.append(('me', ev.get('tool_input',{}).get('notation')))",
+        "    elif tn == 'mcp_checkers.bot_move':",
+        "        seq.append(('bot', j.get('bot_move') if j else None))",
+        "    elif tn == 'mcp_checkers.get_state':",
+        "        g = (j or {}).get('game', {})",
+        "        seq.append(('state', {'status': g.get('status'), 'turn': g.get('turn'), 'n_hist': len(g.get('history', []))}))",
+        "",
+        "for i, (k, v) in enumerate(seq):",
+        "    print(i, k, v)",
+        "EOF"
+      ]
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 52,
+  "received_at": "2026-11-30T11:32:32.646521+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9R5JRKlFK",
+    "tool_input": {
+      "timeout": 120,
+      "command": "sleep 5; ps -ef | grep -E 'checkers-mcp' | grep -v grep | awk '{print $2, $3, $7, $8, $9, $10}'; echo '---procs done'"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sleep 5; ps -ef | grep -E 'checkers-mcp' | grep -v grep | awk '{print $2, $3, $7, $8, $9, $10}'; echo '---procs done'",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "---procs done",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5077
+  }
+}

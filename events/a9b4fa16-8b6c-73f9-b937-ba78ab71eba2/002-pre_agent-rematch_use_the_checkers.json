@@ -1,0 +1,15 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-30T11:03:15.614683+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-30f5fe0baef42c13414e7088f36bd7b0",
+    "prompt": "rematch: use the checkers skill and play a full game against the bot at depth 3 with the mcp tools, you're black again. this time use threats and preview_move before every move. at the end compare with the previous game"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 46,
+  "received_at": "2026-11-30T11:21:40.640678+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "TTgh7y2mN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find ~/.vibe /tmp /var/tmp /Users -maxdepth 6 -type d -name \"*scratchpad*\" 2>/dev/null | head; find ~/.vibe/logs -maxdepth 5 -name \"rematch_driver.py\" 2>/dev/null | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find ~/.vibe /tmp /var/tmp /Users -maxdepth 6 -type d -name \"*scratchpad*\" 2>/dev/null | head; find ~/.vibe/logs -maxdepth 5 -name \"rematch_driver.py\" 2>/dev/null | head -3",
+      "returncode": -9,
+      "stderr": [
+        "",
+        "[The command timed out after 120s and was stopped. The output above is what it printed until then. To give it more time, start it with `tools.process.start` and read its output with `tools.process.output`.]"
+      ],
+      "stdout": "",
+      "timed_out": true,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 120016
+  }
+}

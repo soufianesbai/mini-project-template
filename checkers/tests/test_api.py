@@ -269,6 +269,121 @@ def test_full_flow_human_vs_bot(client):
     assert len(notations) > 0
 
 
+# --- analysis endpoints (preview + threats) -----------------------------------
+
+
+def test_preview_move_is_read_only(client):
+    game_id = create_game(client)
+    resp = client.post(f"/games/{game_id}/preview", json={"notation": "b6-c5"})
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["notation"] == "b6-c5"
+    assert data["turn"] == "red"
+    assert data["captures"] == []
+    assert data["opponent_captures"] == []
+    assert data["safe"] is True
+    assert len(data["board"]) == 8 and "board_text" in data
+    # The game itself is untouched: nothing played, still black to move.
+    state = client.get(f"/games/{game_id}").json()
+    assert state["game"]["history"] == []
+    assert state["game"]["turn"] == "black"
+
+
+def test_preview_move_lists_opponent_replies():
+    store = SessionStore()
+    client = TestClient(create_app(store))
+    session = store.create()
+    # Black man d4, red man f2: after d4-e3, red can capture with f2xd4.
+    session.game = Game(
+        board=board_with(
+            [(4, 3, Piece.man(Color.BLACK)), (6, 5, Piece.man(Color.RED))]
+        ),
+        turn=Color.BLACK,
+    )
+    resp = client.post(f"/games/{session.id}/preview", json={"notation": "d4-e3"})
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["opponent_captures"] == ["f2xd4"]
+    assert data["opponent_capture_moves"] == [
+        {"start": "f2", "path": ["d4"], "captures": ["e3"]}
+    ]
+    assert data["lost_pieces"] == ["e3"]
+    assert data["safe"] is False
+    assert client.get(f"/games/{session.id}").json()["game"]["history"] == []
+
+
+def test_preview_move_errors(client):
+    game_id = create_game(client)
+    assert client.post("/games/nope/preview", json={"notation": "b6-c5"}).status_code == 404
+    resp = client.post(f"/games/{game_id}/preview", json={"notation": "zz"})
+    assert resp.status_code == 400
+    assert "invalid move notation" in resp.json()["detail"]
+    resp = client.post(f"/games/{game_id}/preview", json={"notation": "a3-b4"})
+    assert resp.status_code == 400  # black to move
+    assert "illegal move" in resp.json()["detail"]
+    assert client.post(f"/games/{game_id}/preview", json={}).status_code == 422
+
+
+def test_preview_move_after_game_over_409():
+    store = SessionStore()
+    client = TestClient(create_app(store))
+    session = store.create()
+    # Black captures red's last piece: d6xb4 over c5, game ends.
+    session.game = Game(
+        board=board_with(
+            [(2, 3, Piece.man(Color.BLACK)), (3, 2, Piece.man(Color.RED))]
+        ),
+        turn=Color.BLACK,
+    )
+    game_id = session.id
+    resp = client.post(f"/games/{game_id}/moves", json={"notation": "d6xb4"})
+    assert resp.status_code == 200
+    resp = client.post(f"/games/{game_id}/preview", json={"notation": "b6-c5"})
+    assert resp.status_code == 409
+    assert "game is over" in resp.json()["detail"]
+
+
+def test_threats_initial_position(client):
+    game_id = create_game(client)
+    resp = client.get(f"/games/{game_id}/threats")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["turn"] == "black"
+    assert data["hanging"] == []
+    assert data["attackable"] == []
+    assert len(data["board"]) == 8 and "board_text" in data
+    # Read-only: state unchanged.
+    assert client.get(f"/games/{game_id}").json()["game"]["history"] == []
+
+
+def test_threats_with_hanging_and_attackable_pieces():
+    store = SessionStore()
+    client = TestClient(create_app(store))
+    session = store.create()
+    session.game = Game(
+        board=board_with(
+            [
+                (2, 1, Piece.man(Color.BLACK)),  # b6
+                (3, 2, Piece.man(Color.RED)),    # c5
+                (3, 0, Piece.man(Color.RED)),    # a5
+            ]
+        ),
+        turn=Color.BLACK,
+    )
+    resp = client.get(f"/games/{session.id}/threats")
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["attackable"] == [{"square": "c5", "moves": ["b6xd4"]}]
+    assert data["hanging"][0]["square"] == "b6"
+    assert set(data["hanging"][0]["attackers"]) == {"c5xa7", "a5xc7"}
+
+
+def test_threats_unknown_game_404(client):
+    resp = client.get("/games/nope/threats")
+    assert resp.status_code == 404
+    assert "detail" in resp.json()
+
+
 # --- web UI static files ------------------------------------------------------
 
 

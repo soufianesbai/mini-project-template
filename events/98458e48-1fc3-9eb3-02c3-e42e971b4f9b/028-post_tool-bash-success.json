@@ -1,0 +1,42 @@
+{
+  "seq": 28,
+  "received_at": "2026-11-30T11:29:02.877894+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kAHUhQQrz",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ps -ef | grep -iE 'vibe|checkers' | grep -v grep | awk '{print $2, $3, substr($0, index($0,$8), 200)}' | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ps -ef | grep -iE 'vibe|checkers' | grep -v grep | awk '{print $2, $3, substr($0, index($0,$8), 200)}' | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "40227 39145 /Users/soufianesbai/.vscode/extensions/mistralai.mistral-vibe-code-1.30.0-darwin-arm64/bin/vibe-acp",
+        "41054 40227 vibe-background    ",
+        "61093 59605 uv run checkers-mcp",
+        "61094 61093 /Users/soufianesbai/Studies/S9/agentic/mini-project-template/.venv/bin/python3 /Users/soufianesbai/Studies/S9/agentic/mini-project-template/.venv/bin/checkers-mcp",
+        "65018 63368 /Users/soufianesbai/.vscode/extensions/mistralai.mistral-vibe-code-1.30.0-darwin-arm64/bin/vibe-acp",
+        "65290 65018 vibe-background    ",
+        "59596 59968 /Users/soufianesbai/.local/share/uv/tools/mistral-vibe/lib/python3.14/site-packages/vibe/_bin/vibe-rs --auto-approve",
+        "59605 59596 vibe-app-server ",
+        "59637 59605 vibe-background      ",
+        "45458 79476 uv run uvicorn checkers.api.app:app --reload",
+        "45459 45458 /Users/soufianesbai/Studies/S9/agentic/mini-project-template/.venv/bin/python3 /Users/soufianesbai/Studies/S9/agentic/mini-project-template/.venv/bin/uvicorn checkers.api.app:app --reload",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 57
+  }
+}

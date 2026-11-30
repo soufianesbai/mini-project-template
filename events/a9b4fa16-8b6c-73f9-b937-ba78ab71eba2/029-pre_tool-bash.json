@@ -1,0 +1,24 @@
+{
+  "seq": 29,
+  "received_at": "2026-11-30T11:06:20.246486+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nAwCzhsXS",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/c07c4924-d361-b2e9-e607-3f7f7e2e1918 && python3 - <<'EOF'",
+        "import json",
+        "d = json.load(open('012-post_tool-bot_move-success.json'))",
+        "print(json.dumps(d, indent=1)[:1500])",
+        "EOF"
+      ]
+    }
+  }
+}

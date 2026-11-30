@@ -1,0 +1,43 @@
+{
+  "seq": 5,
+  "received_at": "2026-11-30T11:27:38.088748+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "29vZijZAD",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/config.toml"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "# Project-local Vibe config (loaded when this folder is trusted).",
+        "# Registers the checkers MCP server so its tools (mcp_checkers.*) are",
+        "# available automatically in every Vibe session started in this repo.",
+        "# The command runs from the project root, so `uv run` picks up the project venv.",
+        "",
+        "[[mcp_servers]]",
+        "name = \"checkers\"",
+        "transport = \"stdio\"",
+        "command = \"uv\"",
+        "args = [\"run\", \"checkers-mcp\"]",
+        ""
+      ],
+      "file_size_bytes": 388,
+      "lines_read": 10,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/config.toml",
+      "returned_bytes": 388,
+      "total_lines": 10,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 17
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "seq": 50,
+  "received_at": "2026-11-30T11:21:49.826231+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LE46eTkqm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find ~/.vibe/logs/session -maxdepth 3 -name \"rematch_driver.py\" 2>/dev/null; ls ~/.vibe/logs/session/active 2>/dev/null | head; find /Users/soufianesbai/.vibe -maxdepth 4 -name \"*scratch*\" 2>/dev/null | head"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find ~/.vibe/logs/session -maxdepth 3 -name \"rematch_driver.py\" 2>/dev/null; ls ~/.vibe/logs/session/active 2>/dev/null | head; find /Users/soufianesbai/.vibe -maxdepth 4 -name \"*scratch*\" 2>/dev/null | head",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "54e2ee12-eeb7-54fe-a0ea-c36368fe1d85.lock",
+        "54e2ee12-eeb7-54fe-a0ea-c36368fe1d85.lock.json",
+        "76a180a2-bcdd-719e-a97d-5c7090d06012.lock",
+        "76a180a2-bcdd-719e-a97d-5c7090d06012.lock.json",
+        "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2.lock",
+        "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2.lock.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 29
+  }
+}

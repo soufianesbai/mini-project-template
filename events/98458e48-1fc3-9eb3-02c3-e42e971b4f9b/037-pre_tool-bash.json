@@ -1,0 +1,30 @@
+{
+  "seq": 37,
+  "received_at": "2026-11-30T11:30:52.691701+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Ol1Zst5Ky",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "p='/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/generations/0000000000000004/runtime-state.json'",
+        "d=json.load(open(p))",
+        "s=json.dumps(d)",
+        "i=s.find('preview_move')",
+        "print(s[max(0,i-400):i+200])",
+        "print('=====')",
+        "# find where tool names are listed",
+        "for key in d.keys(): print(key)",
+        "\""
+      ]
+    }
+  }
+}

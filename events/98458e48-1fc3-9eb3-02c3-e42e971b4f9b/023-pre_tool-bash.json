@@ -1,0 +1,26 @@
+{
+  "seq": 23,
+  "received_at": "2026-11-30T11:28:34.296946+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Qdsi7o1kU",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "d = json.load(open('/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/tool-results/bash-sZbAOjhMV-6ced328daf9392f5.json'))",
+        "for line in d['stdout'].splitlines():",
+        "    if 'checkers' in line.lower() and 'uvicorn' not in line:",
+        "        print(line[:300])",
+        "\""
+      ]
+    }
+  }
+}

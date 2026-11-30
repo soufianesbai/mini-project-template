@@ -1,0 +1,50 @@
+{
+  "seq": 46,
+  "received_at": "2026-11-30T11:31:44.364841+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Z3AgtKsPl",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "d = json.load(open('/Users/soufianesbai/.vibe/logs/mcp-descriptors/unified/v2/81700d7044dfeb3dcae5b675a5170d090e304e4c82d302c15c481e31f41741cd.json'))",
+        "print('discoveredAt:', d['discoveredAt'], 'lastUsedAt:', d['lastUsedAt'])",
+        "print('tools:', [t['remoteName'] for t in d['descriptors']])",
+        "print('fingerprint:', d['key']['serverFingerprint'])",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "d = json.load(open('/Users/soufianesbai/.vibe/logs/mcp-descriptors/unified/v2/81700d7044dfeb3dcae5b675a5170d090e304e4c82d302c15c481e31f41741cd.json'))",
+        "print('discoveredAt:', d['discoveredAt'], 'lastUsedAt:', d['lastUsedAt'])",
+        "print('tools:', [t['remoteName'] for t in d['descriptors']])",
+        "print('fingerprint:', d['key']['serverFingerprint'])",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "discoveredAt: 2026-11-30T10:14:04.700528Z lastUsedAt: 2026-11-30T11:27:15.273010Z",
+        "tools: ['new_game', 'get_state', 'legal_moves', 'play_move', 'bot_move']",
+        "fingerprint: 281230d37d9fe81c4e8ddc6c8a2a12871981edb428257867876f5d850085b820",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 70
+  }
+}

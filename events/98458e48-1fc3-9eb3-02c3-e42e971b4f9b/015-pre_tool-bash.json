@@ -1,0 +1,18 @@
+{
+  "seq": 15,
+  "received_at": "2026-11-30T11:28:11.608191+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eTkQ7OFob",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ps aux | grep -E 'checkers-mcp|mcp_server|FastMCP' | grep -v grep; echo '---'; cat /Users/soufianesbai/Studies/S9/agentic/mini-project-template/.venv/lib/python3.12/site-packages/__editable___checkers_0_1_0_finder.py 2>/dev/null | grep -o \"'/[^']*'\" | head -5; echo '---'; ls /Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/mcp_server/__pycache__/ 2>/dev/null"
+    }
+  }
+}

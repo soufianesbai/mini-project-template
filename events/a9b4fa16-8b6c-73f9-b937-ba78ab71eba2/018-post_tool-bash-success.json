@@ -1,0 +1,44 @@
+{
+  "seq": 18,
+  "received_at": "2026-11-30T11:04:25.393853+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "W4GJDhiTr",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && cat .vibe/config.toml; echo ===; sed -n '90,140p' checkers/mcp_server/server.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && cat .vibe/config.toml; echo ===; sed -n '90,140p' checkers/mcp_server/server.py",
+      "returncode": 1,
+      "stderr": [
+        "(eval):1: == not found",
+        ""
+      ],
+      "stdout": [
+        "# Project-local Vibe config (loaded when this folder is trusted).",
+        "# Registers the checkers MCP server so its tools (mcp_checkers.*) are",
+        "# available automatically in every Vibe session started in this repo.",
+        "# The command runs from the project root, so `uv run` picks up the project venv.",
+        "",
+        "[[mcp_servers]]",
+        "name = \"checkers\"",
+        "transport = \"stdio\"",
+        "command = \"uv\"",
+        "args = [\"run\", \"checkers-mcp\"]",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 19
+  }
+}

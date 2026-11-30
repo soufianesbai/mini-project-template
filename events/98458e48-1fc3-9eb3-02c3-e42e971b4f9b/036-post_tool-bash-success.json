@@ -1,0 +1,43 @@
+{
+  "seq": 36,
+  "received_at": "2026-11-30T11:30:49.913190+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XjBiq2oc6",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -rl 'preview_move' /Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/ 2>/dev/null | head; echo '---'; grep -o 'preview_move' /Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/* 2>/dev/null | sort | uniq -c | head; echo '---'; ls /Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/ | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -rl 'preview_move' /Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/ 2>/dev/null | head; echo '---'; grep -o 'preview_move' /Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/* 2>/dev/null | sort | uniq -c | head; echo '---'; ls /Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/ | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/journal/0000000000000001.jsonl",
+        "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/generations/0000000000000004/runtime-state.json",
+        "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/generations/0000000000000003/runtime-state.json",
+        "---",
+        "---",
+        "chunks",
+        "context-breakdown.json",
+        "CURRENT",
+        "generations",
+        "journal",
+        "meta.json",
+        "tool-results",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 39
+  }
+}

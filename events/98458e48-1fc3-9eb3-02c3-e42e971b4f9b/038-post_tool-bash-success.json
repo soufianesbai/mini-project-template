@@ -1,0 +1,82 @@
+{
+  "seq": 38,
+  "received_at": "2026-11-30T11:30:52.807664+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Ol1Zst5Ky",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "p='/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/generations/0000000000000004/runtime-state.json'",
+        "d=json.load(open(p))",
+        "s=json.dumps(d)",
+        "i=s.find('preview_move')",
+        "print(s[max(0,i-400):i+200])",
+        "print('=====')",
+        "# find where tool names are listed",
+        "for key in d.keys(): print(key)",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "p='/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b/generations/0000000000000004/runtime-state.json'",
+        "d=json.load(open(p))",
+        "s=json.dumps(d)",
+        "i=s.find('preview_move')",
+        "print(s[max(0,i-400):i+200])",
+        "print('=====')",
+        "# find where tool names are listed",
+        "for key in d.keys(): print(key)",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "tudies/S9/agentic/mini-project-template\\n\\ngitContext: This is Git repository metadata from the start of the conversation. Note that this context is a snapshot in time, and will not update during the conversation.\\nCurrent branch: main\\nMain branch (you will usually use this for PRs): main\\nRecent commits:\\n83eef32 Skill: tell agents to preview moves and check threats before playing\\n09ddff9 MCP: preview_move and threats analysis tools + tests, README\\n58ce333 CLI: read-only preview <notation> and threats one-shot commands + tests, README\\n5e3ad6e Engine: analysis module with preview_move() an",
+        "=====",
+        "actions",
+        "callbacks",
+        "children",
+        "command_receipts",
+        "core_capabilities",
+        "core_last_input_id",
+        "core_plugins",
+        "core_settings",
+        "core_system_instructions",
+        "core_task_id",
+        "identity",
+        "import_provenance",
+        "lifecycle",
+        "parent_command_receipts",
+        "pending_transition",
+        "plugin_lock",
+        "processes",
+        "provider_operations",
+        "runtime_state_version",
+        "session_id",
+        "session_metadata",
+        "snapshot_sequence",
+        "storage_lifetime",
+        "subagents",
+        "submitted_process_notifications",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 65
+  }
+}

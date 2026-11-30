@@ -1,0 +1,17 @@
+{
+  "seq": 39,
+  "received_at": "2026-11-30T11:31:15.797473+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "skill.read",
+    "tool_call_id": "hyGolYIdE",
+    "tool_input": {
+      "name": "vibe:vibe"
+    }
+  }
+}

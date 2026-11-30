@@ -1,0 +1,17 @@
+{
+  "seq": 37,
+  "received_at": "2026-11-30T11:07:48.361175+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.unified_harness_scratchpad",
+    "tool_call_id": "cgNLyjhGM",
+    "tool_input": {
+      "action": "list"
+    }
+  }
+}

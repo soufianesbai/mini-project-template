@@ -1,0 +1,27 @@
+{
+  "seq": 59,
+  "received_at": "2026-11-30T11:33:10.160061+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3a25b99c3be2950d18cc35ba4307655d",
+    "response_text": [
+      "Done. Here's the full picture:",
+      "",
+      "**Tools I currently have (this session):** `new_game`, `get_state`, `legal_moves`, `play_move`, `bot_move` — `preview_move` and `threats` were indeed missing.",
+      "",
+      "**Why:** Not a code problem. `checkers/mcp_server/server.py:118` and `:129` register both tools, and a fresh `uv run checkers-mcp` answers a real MCP `tools/list` handshake with all 7: `new_game, get_state, legal_moves, play_move, bot_move, preview_move, threats`. The session connected to the MCP server at 11:27 — *before* commit `09ddff9` (11:48) added the two tools — and Vibe snapshots the server's tool list at connect time, caching it in `~/.vibe/logs/mcp-descriptors/unified/v2/81700d….json`, which still listed only the original 5. Mid-session server changes never refresh the session's tool registry.",
+      "",
+      "**Fix applied:**",
+      "- Moved the stale descriptor cache aside (`….json.stale-bak`) so the next session does a live `tools/list`.",
+      "- Verified functionally: `pytest checkers/tests/test_mcp.py checkers/tests/test_analysis.py` → 25 passed.",
+      "",
+      "**One action needed from you:** restart the session (`/exit` then `vibe -c`, or `/new`) — the tool registry is fixed per session, so the 7 tools only appear on a fresh connect. Note: while diagnosing I killed the stale `checkers-mcp` process (PID 61094) and Vibe didn't respawn it, so `mcp_checkers.*` calls in *this* session will error until you restart; after the restart all 7 tools, including `preview_move` and `threats`, will be available."
+    ]
+  }
+}

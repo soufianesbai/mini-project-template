@@ -1,4 +1,5 @@
-"""REST-ish JSON endpoints: new game, get state, legal moves, play move, bot move.
+"""REST-ish JSON endpoints: new game, get state, legal moves, play move, bot move,
+plus read-only analysis (move preview, threats) from the engine analysis module.
 
 Errors are clean JSON via HTTPException: 404 for unknown game ids, 400 for
 malformed or illegal moves, 409 when the game is over, 422 for bad request bodies.
@@ -12,6 +13,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from ..bot.search import best_move
+from ..engine import analysis
 from ..engine.game import GameStatus
 from ..engine.moves import Move
 from ..engine.pieces import Color
@@ -32,6 +34,13 @@ class PlayMoveRequest(BaseModel):
 
     move: dict[str, Any] | None = None
     notation: str | None = None
+
+
+class PreviewMoveRequest(BaseModel):
+    """A move to preview without playing it, as a notation string like
+    'b6-c5' (quiet) or 'd6xb4' (capture)."""
+
+    notation: str
 
 
 def _get_session(store: SessionStore, game_id: str) -> Session:
@@ -111,5 +120,30 @@ def create_router(store: SessionStore) -> APIRouter:
             raise HTTPException(status_code=409, detail="bot has no legal move")
         game.play(move)
         return {**session_view(session), "bot_move": move.to_dict()}
+
+    @router.post("/games/{game_id}/preview")
+    def preview_move(game_id: str, request: PreviewMoveRequest) -> dict:
+        """Simulate a move without playing it: the position after the move and
+        every capture the opponent could make in reply. Read-only."""
+        session = _get_session(store, game_id)
+        game = session.game
+        if game.status is not GameStatus.ONGOING:
+            raise HTTPException(
+                status_code=409, detail=f"game is over ({game.status.value})"
+            )
+        try:
+            move = Move.parse(request.notation)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        try:
+            return analysis.preview_move(game, move)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    @router.get("/games/{game_id}/threats")
+    def get_threats(game_id: str) -> dict:
+        """Threat analysis of the current position for the side to move:
+        hanging pieces and attackable enemy pieces. Read-only."""
+        return analysis.threats(_get_session(store, game_id).game)
 
     return router

@@ -1,0 +1,32 @@
+{
+  "seq": 30,
+  "received_at": "2026-11-30T11:06:20.247176+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FmL2Q7pLO",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/c07c4924-d361-b2e9-e607-3f7f7e2e1918 && ls | tail -20 && python3 - <<'EOF'",
+        "import json, glob",
+        "# find last get_state event to see final result",
+        "files = sorted(glob.glob('*get_state*'))",
+        "print(files[-3:] if files else 'no get_state')",
+        "for f in files[-1:]:",
+        "    d = json.load(open(f))",
+        "    s = json.dumps(d)",
+        "    import re",
+        "    for key in ['status','winner','result','move_count','history']:",
+        "        for m in re.finditer(r'\"%s\"\\s*:\\s*(\"[^\"]*\"|\\[[^\\]]{0,400}\\]|\\d+|\\w+)' % key, s):",
+        "            print(key, '=>', m.group(1)[:400])",
+        "EOF"
+      ]
+    }
+  }
+}

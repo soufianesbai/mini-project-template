@@ -1,0 +1,26 @@
+{
+  "seq": 45,
+  "received_at": "2026-11-30T11:31:44.239606+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Z3AgtKsPl",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "d = json.load(open('/Users/soufianesbai/.vibe/logs/mcp-descriptors/unified/v2/81700d7044dfeb3dcae5b675a5170d090e304e4c82d302c15c481e31f41741cd.json'))",
+        "print('discoveredAt:', d['discoveredAt'], 'lastUsedAt:', d['lastUsedAt'])",
+        "print('tools:', [t['remoteName'] for t in d['descriptors']])",
+        "print('fingerprint:', d['key']['serverFingerprint'])",
+        "\""
+      ]
+    }
+  }
+}

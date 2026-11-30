@@ -1,0 +1,31 @@
+{
+  "seq": 360,
+  "received_at": "2026-11-30T10:49:59.685804+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-1302e6e0d046dea578be4697ad8e1001",
+    "response_text": [
+      "Done — all four parts committed separately and pushed to `origin/main` (`cee8602..83eef32`), with the full suite green at **157 tests** (was 138).",
+      "",
+      "**What was added:**",
+      "",
+      "1. **Engine** (`checkers/engine/analysis.py`, commit `5e3ad6e`) — the shared analysis logic, pure and non-mutating:",
+      "   - `preview_move(game, move)` — simulates a legal move on a copy and returns the resulting board (rows + text drawing), whose turn it would be, every capture the opponent could make in reply (`opponent_captures`, multi-jump chains included), which of your pieces those replies take (`lost_pieces`), and a `safe` flag.",
+      "   - `threats(game)` — for the side to move: `hanging` (your pieces the opponent can capture now, with the attacking moves) and `attackable` (enemy pieces you can capture, with your moves).",
+      "",
+      "2. **CLI** (commit `58ce333`) — read-only one-shot commands `checkers-cli preview <notation>` and `checkers-cli threats` (both support `--json`, never touch the saved file), plus README docs.",
+      "",
+      "3. **MCP** (commit `09ddff9`) — `mcp_checkers.preview_move(game_id, notation)` and `mcp_checkers.threats(game_id)` tools delegating to the engine, with errors for unknown id / illegal notation / finished game; README docs.",
+      "",
+      "4. **Skill** (commit `83eef32`) — `.vibe/skills/checkers/SKILL.md` now documents both tools/commands and adds a \"Think before you move\" section: call `threats` first, `preview_move` on candidate moves, compare `captures` vs `lost_pieces`, and watch for multi-jump replies — exactly the double jumps that beat me.",
+      "",
+      "Smoke-tested via the CLI: in the opening position after `d6-e5`/`e3-f4`, `preview e5-d4` correctly reports `opponent can capture in reply: c3xe5` / `your pieces at risk: d4` — the very trap from our game. Note the MCP tools will appear as `mcp_checkers.preview_move`/`threats` in new Vibe sessions (this session's server predates the change)."
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "seq": 44,
+  "received_at": "2026-11-30T11:19:38.191534+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9PkZRdSYY",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls ~/.vibe 2>/dev/null; ls /tmp 2>/dev/null | head; find ~/.vibe /tmp /var/tmp -maxdepth 4 -name \"rematch_driver.py\" 2>/dev/null | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls ~/.vibe 2>/dev/null; ls /tmp 2>/dev/null | head; find ~/.vibe /tmp /var/tmp -maxdepth 4 -name \"rematch_driver.py\" 2>/dev/null | head -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "cache",
+        "cache.toml",
+        "config.toml",
+        "config.toml.bak",
+        "connector_bootstrap_cache.json",
+        "experiment_eval_cache.json",
+        "experiment_held_eval_cache.json",
+        "locks",
+        "logs",
+        "managed_config_cache.json",
+        "model_catalog_cache.json",
+        "skills-registry-cache",
+        "trusted_folders.toml",
+        "ui_startup_config.json",
+        "vibehistory",
+        "whoami_cache.json",
+        "cc-socks",
+        "ccd-ssh.501",
+        "claude-501",
+        "mcp_err.txt",
+        "mcp_out.txt",
+        "node-compile-cache",
+        "paragon-uc-cache.log",
+        "powerlog",
+        "uvicorn.log",
+        "uvicorn.pid",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 83
+  }
+}

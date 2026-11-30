@@ -1,0 +1,42 @@
+{
+  "seq": 15,
+  "received_at": "2026-11-30T11:04:12.310110+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "RxgkgzXiG",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/c07c4924-d361-b2e9-e607-3f7f7e2e1918 && python3 - <<'EOF'",
+        "import json, glob, re",
+        "files = sorted(glob.glob('*.json'))",
+        "game_id = None",
+        "moves = []",
+        "for f in files:",
+        "    try:",
+        "        d = json.load(open(f))",
+        "    except Exception:",
+        "        continue",
+        "    s = json.dumps(d)",
+        "    if 'new_game' in s and game_id is None:",
+        "        # find args",
+        "        m = re.search(r'\"color\"\\s*:\\s*\"(\\w+)\"', s)",
+        "        dm = re.search(r'\"bot_depth\"\\s*:\\s*(\\d+)', s)",
+        "        print('NEW_GAME color=', m.group(1) if m else '?', 'depth=', dm.group(1) if dm else '?')",
+        "    if 'post_tool' in f and ('play_move' in s or 'bot_move' in s):",
+        "        nm = re.findall(r'\"notation\"\\s*:\\s*\"([a-z0-9x-]+)\"', s)",
+        "        who = 'PLAY' if 'play_move' in s else 'BOT'",
+        "        # bot_move result includes \"move\" field",
+        "        mv = re.findall(r'\"move\"\\s*:\\s*\"([a-z0-9x-]+)\"', s)",
+        "        print(f, who, nm, mv)",
+        "EOF"
+      ]
+    }
+  }
+}

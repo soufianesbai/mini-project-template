@@ -1,0 +1,39 @@
+{
+  "seq": 48,
+  "received_at": "2026-11-30T11:21:47.976766+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4aIdwFaQM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls ~/.vibe/logs/ 2>/dev/null; ls ~/.vibe/logs/session 2>/dev/null | head; find ~/.vibe/logs -maxdepth 3 -name \"rematch_driver.py\" 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls ~/.vibe/logs/ 2>/dev/null; ls ~/.vibe/logs/session 2>/dev/null | head; find ~/.vibe/logs -maxdepth 3 -name \"rematch_driver.py\" 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "mcp-descriptors",
+        "session",
+        "vibe-rs.log",
+        "vibe.log",
+        "active",
+        "continue-pointers",
+        "plugins",
+        "unified",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 26
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 13,
+  "received_at": "2026-11-30T11:03:41.289721+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "V1hNSAXMV",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/c07c4924-d361-b2e9-e607-3f7f7e2e1918 && ls | wc -l && grep -l \"mcp_checkers\\|play_move\\|bot_move\\|new_game\" *.json | head -50"
+    }
+  }
+}

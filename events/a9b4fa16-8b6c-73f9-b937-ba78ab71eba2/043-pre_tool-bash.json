@@ -1,0 +1,18 @@
+{
+  "seq": 43,
+  "received_at": "2026-11-30T11:19:38.058552+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/a9b4fa16-8b6c-73f9-b937-ba78ab71eba2",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9PkZRdSYY",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls ~/.vibe 2>/dev/null; ls /tmp 2>/dev/null | head; find ~/.vibe /tmp /var/tmp -maxdepth 4 -name \"rematch_driver.py\" 2>/dev/null | head -3"
+    }
+  }
+}

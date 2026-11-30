@@ -1,0 +1,36 @@
+{
+  "seq": 44,
+  "received_at": "2026-11-30T11:31:39.782636+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "34OjQp6gC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /Users/soufianesbai/.vibe/logs/mcp-descriptors -type f | head; echo '==='; for f in $(find /Users/soufianesbai/.vibe/logs/mcp-descriptors -type f); do echo \"--- $f\"; head -c 800 \"$f\"; echo; done 2>/dev/null | head -60; echo '==='; grep -iE 'checkers|preview|threats|tools/list|restart|respawn' /Users/soufianesbai/.vibe/logs/vibe.log | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /Users/soufianesbai/.vibe/logs/mcp-descriptors -type f | head; echo '==='; for f in $(find /Users/soufianesbai/.vibe/logs/mcp-descriptors -type f); do echo \"--- $f\"; head -c 800 \"$f\"; echo; done 2>/dev/null | head -60; echo '==='; grep -iE 'checkers|preview|threats|tools/list|restart|respawn' /Users/soufianesbai/.vibe/logs/vibe.log | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/Users/soufianesbai/.vibe/logs/mcp-descriptors/unified/v2/81700d7044dfeb3dcae5b675a5170d090e304e4c82d302c15c481e31f41741cd.json",
+        "===",
+        "--- /Users/soufianesbai/.vibe/logs/mcp-descriptors/unified/v2/81700d7044dfeb3dcae5b675a5170d090e304e4c82d302c15c481e31f41741cd.json",
+        "{\"key\":{\"formatVersion\":2,\"namingVersion\":\"mistral.vibe.mcp-naming/v1\",\"serverFingerprint\":\"281230d37d9fe81c4e8ddc6c8a2a12871981edb428257867876f5d850085b820\",\"authorizationDescriptorRevision\":\"mcp-auth-descriptor:281230d37d9fe81c:0\"},\"sourceName\":\"checkers\",\"discoveredAt\":\"2026-11-30T10:14:04.700528Z\",\"lastUsedAt\":\"2026-11-30T11:27:15.273010Z\",\"descriptors\":[{\"remoteName\":\"new_game\",\"description\":\"Start a new English draughts game; returns the game id and state.\\n\\n    Args:\\n        color: the color the caller plays, 'black' or 'red' (black moves first).\\n        vs_bot: if true, the opponent is the built-in bot.\\n        bot_depth: bot search depth in plies, 1-10.\\n    \",\"inputSchema\":{\"properties\":{\"color\":{\"default\":\"black\",\"title\":\"Color\",\"type\":\"string\"},\"vs_bot\":{\"default\":true,\"tit",
+        "===",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 39
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "seq": 42,
+  "received_at": "2026-11-30T11:31:33.349337+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "QTS76ve8j",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -iE 'checkers|mcp' /Users/soufianesbai/.vibe/logs/vibe.log 2>/dev/null | tail -30; echo '==='; ls -la /Users/soufianesbai/.vibe/logs/ 2>/dev/null | head"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -iE 'checkers|mcp' /Users/soufianesbai/.vibe/logs/vibe.log 2>/dev/null | tail -30; echo '==='; ls -la /Users/soufianesbai/.vibe/logs/ 2>/dev/null | head",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "===",
+        "total 312",
+        "drwx------@  6 soufianesbai  staff     192 Nov 30 11:14 .",
+        "drwx------@ 20 soufianesbai  staff     640 Nov 30 12:27 ..",
+        "drwxr-xr-x@  3 soufianesbai  staff      96 Nov 30 11:14 mcp-descriptors",
+        "drwx------@  6 soufianesbai  staff     192 Nov  2 10:55 session",
+        "-rw-r--r--@  1 soufianesbai  staff   20888 Oct 20 17:42 vibe-rs.log",
+        "-rw-------@  1 soufianesbai  staff  100055 Nov 30 12:17 vibe.log",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 30
+  }
+}

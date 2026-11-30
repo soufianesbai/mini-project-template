@@ -1,0 +1,38 @@
+{
+  "seq": 21,
+  "received_at": "2026-11-30T11:28:27.937532+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FQ0iCvyUC",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "d = json.load(open('/Users/soufianesbai/.vibe/connector_bootstrap_cache.json'))",
+        "print(type(d))",
+        "s = json.dumps(d)",
+        "import re",
+        "print('checkers mentions:', s.count('checkers'))",
+        "# find structure",
+        "def walk(o, path=''):",
+        "    if isinstance(o, dict):",
+        "        for k,v in o.items():",
+        "            if 'checkers' in str(k).lower():",
+        "                print(path+'/'+k, '->', json.dumps(v)[:500])",
+        "            walk(v, path+'/'+k)",
+        "    elif isinstance(o, list):",
+        "        for i,v in enumerate(o):",
+        "            walk(v, path+f'[{i}]')",
+        "walk(d)",
+        "\" 2>&1 | head -30"
+      ]
+    }
+  }
+}

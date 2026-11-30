@@ -1,0 +1,18 @@
+{
+  "seq": 43,
+  "received_at": "2026-11-30T11:31:39.689491+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "34OjQp6gC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /Users/soufianesbai/.vibe/logs/mcp-descriptors -type f | head; echo '==='; for f in $(find /Users/soufianesbai/.vibe/logs/mcp-descriptors -type f); do echo \"--- $f\"; head -c 800 \"$f\"; echo; done 2>/dev/null | head -60; echo '==='; grep -iE 'checkers|preview|threats|tools/list|restart|respawn' /Users/soufianesbai/.vibe/logs/vibe.log | tail -20"
+    }
+  }
+}

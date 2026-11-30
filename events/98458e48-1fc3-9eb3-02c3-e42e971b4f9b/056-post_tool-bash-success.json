@@ -1,0 +1,67 @@
+{
+  "seq": 56,
+  "received_at": "2026-11-30T11:32:53.723745+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/98458e48-1fc3-9eb3-02c3-e42e971b4f9b",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "gOt9ATCnd",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && python3 - <<'EOF'",
+        "import json, subprocess, sys",
+        "p = subprocess.Popen(['uv','run','checkers-mcp'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd='.')",
+        "def send(obj):",
+        "    p.stdin.write(json.dumps(obj).encode()+b'\\n'); p.stdin.flush()",
+        "def read():",
+        "    line = p.stdout.readline()",
+        "    return json.loads(line) if line else None",
+        "send({\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"probe\",\"version\":\"0\"}}})",
+        "print('init ok:', read().get('result',{}).get('serverInfo'))",
+        "send({\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"})",
+        "send({\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}})",
+        "tools = read()['result']['tools']",
+        "print('tools over the wire:', [t['name'] for t in tools])",
+        "p.kill()",
+        "EOF"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && python3 - <<'EOF'",
+        "import json, subprocess, sys",
+        "p = subprocess.Popen(['uv','run','checkers-mcp'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, cwd='.')",
+        "def send(obj):",
+        "    p.stdin.write(json.dumps(obj).encode()+b'\\n'); p.stdin.flush()",
+        "def read():",
+        "    line = p.stdout.readline()",
+        "    return json.loads(line) if line else None",
+        "send({\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2024-11-05\",\"capabilities\":{},\"clientInfo\":{\"name\":\"probe\",\"version\":\"0\"}}})",
+        "print('init ok:', read().get('result',{}).get('serverInfo'))",
+        "send({\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"})",
+        "send({\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"tools/list\",\"params\":{}})",
+        "tools = read()['result']['tools']",
+        "print('tools over the wire:', [t['name'] for t in tools])",
+        "p.kill()",
+        "EOF"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "init ok: {'name': 'checkers', 'version': '1.30.0'}",
+        "tools over the wire: ['new_game', 'get_state', 'legal_moves', 'play_move', 'bot_move', 'preview_move', 'threats']",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 430
+  }
+}
