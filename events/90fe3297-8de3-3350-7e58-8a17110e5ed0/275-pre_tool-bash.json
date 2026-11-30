@@ -1,0 +1,18 @@
+{
+  "seq": 275,
+  "received_at": "2026-11-30T12:49:00.641137+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WN2n5Lqbt",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git merge origin/ci-and-replay -m \"Merge branch 'ci-and-replay': game export/replay + GitHub Actions CI\" 2>&1 | tail -5 && git status --short | head -5 && git log --oneline -3"
+    }
+  }
+}
