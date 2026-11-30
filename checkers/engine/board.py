@@ -42,6 +42,29 @@ def parse_square(name: str) -> tuple[int, int]:
     return SIZE - int(name[1]), FILES.index(name[0])
 
 
+def render_board(board: Board) -> str:
+    """Plain-text drawing of the board with rank/file labels, for agents and the CLI.
+
+    Rank 8 is at the top; '.' is an empty dark square, ' ' a light square,
+    and piece symbols are 'r'/'R' (red man/king), 'b'/'B' (black man/king).
+    """
+    header = "   " + "  ".join(FILES)
+    lines = [header]
+    for row in range(SIZE):
+        cells = []
+        for col in range(SIZE):
+            piece = board.get(row, col)
+            if piece is not None:
+                cells.append(piece.symbol)
+            elif is_dark_square(row, col):
+                cells.append(".")
+            else:
+                cells.append(" ")
+        lines.append(f"{SIZE - row}  " + "  ".join(cells))
+    lines.append(header)
+    return "\n".join(lines)
+
+
 class Board:
     """An 8x8 board. Only dark squares can hold pieces; light squares stay empty."""
 

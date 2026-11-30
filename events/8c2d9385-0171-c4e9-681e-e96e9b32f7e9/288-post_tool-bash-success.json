@@ -1,0 +1,60 @@
+{
+  "seq": 288,
+  "received_at": "2026-11-30T09:23:34.652267+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vOuykVo4Y",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv add mcp 2>&1 | tail -3 && uv run python -c \"",
+        "import mcp, inspect",
+        "print('mcp version:', getattr(mcp, '__version__', 'n/a'))",
+        "from mcp.server.fastmcp import FastMCP",
+        "print(inspect.signature(FastMCP.tool))",
+        "print(inspect.signature(FastMCP.call_tool))",
+        "print(inspect.signature(FastMCP.run))",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv add mcp 2>&1 | tail -3 && uv run python -c \"",
+        "import mcp, inspect",
+        "print('mcp version:', getattr(mcp, '__version__', 'n/a'))",
+        "from mcp.server.fastmcp import FastMCP",
+        "print(inspect.signature(FastMCP.tool))",
+        "print(inspect.signature(FastMCP.call_tool))",
+        "print(inspect.signature(FastMCP.run))",
+        "\""
+      ],
+      "returncode": 1,
+      "stderr": [
+        "Traceback (most recent call last):",
+        "  File \"<string>\", line 4, in <module>",
+        "  File \"/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.venv/lib/python3.12/site-packages/mcp/server/fastmcp.py\", line 16, in <module>",
+        "    raise ModuleNotFoundError(_MESSAGE, name=__name__)",
+        "ModuleNotFoundError: No module named 'mcp.server.fastmcp'. This is mcp 2.x, where FastMCP was renamed to MCPServer (from mcp.server.mcpserver import MCPServer) and other APIs changed; see the migration guide at https://py.sdk.modelcontextprotocol.io/v2/migration/#fastmcp-renamed-to-mcpserver or pin 'mcp<2' to keep running v1 code.",
+        ""
+      ],
+      "stdout": [
+        " + rpds-py==2026.9.1",
+        " + sse-starlette==3.7.1",
+        " + truststore==0.10.5",
+        "mcp version: n/a",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3495
+  }
+}

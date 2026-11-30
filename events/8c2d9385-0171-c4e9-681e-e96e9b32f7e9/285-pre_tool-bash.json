@@ -1,0 +1,27 @@
+{
+  "seq": 285,
+  "received_at": "2026-11-30T09:23:31.100315+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vOuykVo4Y",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv add mcp 2>&1 | tail -3 && uv run python -c \"",
+        "import mcp, inspect",
+        "print('mcp version:', getattr(mcp, '__version__', 'n/a'))",
+        "from mcp.server.fastmcp import FastMCP",
+        "print(inspect.signature(FastMCP.tool))",
+        "print(inspect.signature(FastMCP.call_tool))",
+        "print(inspect.signature(FastMCP.run))",
+        "\""
+      ]
+    }
+  }
+}

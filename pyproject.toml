@@ -9,8 +9,12 @@ description = "English draughts (checkers) in Python: pure engine plus web, MCP,
 requires-python = ">=3.10"
 dependencies = [
     "fastapi>=0.162.5",
+    "mcp<2",
     "uvicorn>=0.54.0",
 ]
+
+[project.scripts]
+checkers-mcp = "checkers.mcp_server.server:main"
 
 [tool.setuptools.packages.find]
 include = ["checkers*"]

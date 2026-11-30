@@ -15,7 +15,7 @@ from ..bot.search import best_move
 from ..engine.game import GameStatus
 from ..engine.moves import Move
 from ..engine.pieces import Color
-from .sessions import DEFAULT_BOT_DEPTH, Session, SessionStore
+from .sessions import DEFAULT_BOT_DEPTH, Session, SessionStore, session_view
 
 
 class CreateGameRequest(BaseModel):
@@ -32,17 +32,6 @@ class PlayMoveRequest(BaseModel):
 
     move: dict[str, Any] | None = None
     notation: str | None = None
-
-
-def session_view(session: Session) -> dict:
-    """Full JSON view of a session: settings plus the game state."""
-    return {
-        "id": session.id,
-        "human_color": session.human_color.value,
-        "vs_bot": session.vs_bot,
-        "bot_depth": session.bot_depth,
-        "game": session.game.to_dict(),
-    }
 
 
 def _get_session(store: SessionStore, game_id: str) -> Session:

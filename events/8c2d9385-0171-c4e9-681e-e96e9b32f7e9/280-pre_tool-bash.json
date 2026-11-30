@@ -1,0 +1,28 @@
+{
+  "seq": 280,
+  "received_at": "2026-11-30T09:19:42.723689+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "4F4rZ1gxF",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && (uv run uvicorn checkers.api.app:app --port 8137 >/tmp/uvicorn.log 2>&1 & echo $! > /tmp/uvicorn.pid) && sleep 4 && \\",
+        "echo \"--- GET / (web UI) ---\" && curl -s http://127.0.0.1:8137/ | head -5 && \\",
+        "echo \"--- POST /games ---\" && GAME=$(curl -s -X POST http://127.0.0.1:8137/games -H 'Content-Type: application/json' -d '{\"human_color\":\"black\",\"vs_bot\":true,\"bot_depth\":3}') && echo \"$GAME\" | head -c 200 && echo && \\",
+        "ID=$(echo \"$GAME\" | uv run python -c \"import sys,json; print(json.load(sys.stdin)['id'])\") && \\",
+        "echo \"--- GET moves ---\" && curl -s http://127.0.0.1:8137/games/$ID/moves | head -c 200 && echo && \\",
+        "echo \"--- play b6-c5 by notation ---\" && curl -s -X POST http://127.0.0.1:8137/games/$ID/moves -H 'Content-Type: application/json' -d '{\"notation\":\"b6-c5\"}' | uv run python -c \"import sys,json; d=json.load(sys.stdin); print(d['game']['turn'], d['game']['history'])\" && \\",
+        "echo \"--- bot replies ---\" && curl -s -X POST http://127.0.0.1:8137/games/$ID/bot | uv run python -c \"import sys,json; d=json.load(sys.stdin); print('bot played:', d['bot_move'], '| turn:', d['game']['turn'])\" && \\",
+        "echo \"--- illegal move ---\" && curl -s -X POST http://127.0.0.1:8137/games/$ID/moves -H 'Content-Type: application/json' -d '{\"notation\":\"a1-a2\"}' && echo && \\",
+        "kill $(cat /tmp/uvicorn.pid)"
+      ]
+    }
+  }
+}

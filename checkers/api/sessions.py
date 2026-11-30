@@ -47,3 +47,15 @@ class SessionStore:
 
     def __len__(self) -> int:
         return len(self._sessions)
+
+
+def session_view(session: Session) -> dict:
+    """Full JSON view of a session: settings plus the game state.
+    Shared by the HTTP API and the MCP server."""
+    return {
+        "id": session.id,
+        "human_color": session.human_color.value,
+        "vs_bot": session.vs_bot,
+        "bot_depth": session.bot_depth,
+        "game": session.game.to_dict(),
+    }

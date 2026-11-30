@@ -9,6 +9,7 @@ from checkers.engine.board import (
     in_bounds,
     is_dark_square,
     parse_square,
+    render_board,
     square_name,
 )
 from checkers.engine.pieces import Color, Piece
@@ -108,3 +109,13 @@ def test_copy_is_independent():
     assert clone != board
     assert board.count(Color.RED) == 12
     assert clone.count(Color.RED) == 11
+
+
+def test_render_board_initial():
+    lines = render_board(Board.initial()).splitlines()
+    assert lines[0] == "   a  b  c  d  e  f  g  h"
+    assert lines[1].startswith("8") and "b" in lines[1]  # black men on rank 8
+    assert lines[4].startswith("5") and "." in lines[4]  # empty middle row
+    assert lines[8].startswith("1") and "r" in lines[8]  # red men on rank 1
+    assert lines[9] == lines[0]
+    assert len(lines) == 10

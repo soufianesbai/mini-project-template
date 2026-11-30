@@ -1,0 +1,57 @@
+{
+  "seq": 290,
+  "received_at": "2026-11-30T09:23:46.348950+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "m4ia7Ldyb",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv add \"mcp<2\" 2>&1 | tail -2 && uv run python -c \"",
+        "import inspect",
+        "from mcp.server.fastmcp import FastMCP",
+        "print(inspect.signature(FastMCP.tool))",
+        "print(inspect.signature(FastMCP.call_tool))",
+        "print(inspect.signature(FastMCP.run))",
+        "import mcp.types as t",
+        "print('CallToolResult fields:', [f for f in t.CallToolResult.model_fields])",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv add \"mcp<2\" 2>&1 | tail -2 && uv run python -c \"",
+        "import inspect",
+        "from mcp.server.fastmcp import FastMCP",
+        "print(inspect.signature(FastMCP.tool))",
+        "print(inspect.signature(FastMCP.call_tool))",
+        "print(inspect.signature(FastMCP.run))",
+        "import mcp.types as t",
+        "print('CallToolResult fields:', [f for f in t.CallToolResult.model_fields])",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " + pydantic-settings==2.16.3",
+        " + python-dotenv==1.2.4",
+        "(self, name: 'str | None' = None, title: 'str | None' = None, description: 'str | None' = None, annotations: 'ToolAnnotations | None' = None, icons: 'list[Icon] | None' = None, meta: 'dict[str, Any] | None' = None, structured_output: 'bool | None' = None) -> 'Callable[[AnyFunction], AnyFunction]'",
+        "(self, name: 'str', arguments: 'dict[str, Any]') -> 'Sequence[ContentBlock] | dict[str, Any]'",
+        "(self, transport: \"Literal['stdio', 'sse', 'streamable-http']\" = 'stdio', mount_path: 'str | None' = None) -> 'None'",
+        "CallToolResult fields: ['meta', 'content', 'structuredContent', 'isError']",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1683
+  }
+}
