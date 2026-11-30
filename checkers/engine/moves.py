@@ -75,5 +75,36 @@ class Move:
             tuple(parse_square(s) for s in data["captures"]),
         )
 
+    @classmethod
+    def parse(cls, text: str) -> Move:
+        """Parse algebraic notation: 'c3-d4' quiet, 'c3xe5' jump, 'c3xe5xg7'
+        multi-jump. The jumped square of each jump is the midpoint between
+        the two squares it connects. Raises ValueError on bad input."""
+        text = text.strip()
+        if "x" in text:
+            sep = "x"
+        elif "-" in text:
+            sep = "-"
+        else:
+            raise ValueError(f"invalid move notation: {text!r}")
+        try:
+            squares = [parse_square(part) for part in text.split(sep)]
+        except ValueError as exc:
+            raise ValueError(f"invalid move notation: {text!r}") from exc
+        if len(squares) < 2:
+            raise ValueError(f"invalid move notation: {text!r}")
+        start, path = squares[0], tuple(squares[1:])
+        step = 2 if sep == "x" else 1
+        captures = []
+        prev = start
+        for to in path:
+            dr, dc = to[0] - prev[0], to[1] - prev[1]
+            if abs(dr) != step or abs(dc) != step:
+                raise ValueError(f"invalid move notation: {text!r}")
+            if sep == "x":
+                captures.append(((prev[0] + to[0]) // 2, (prev[1] + to[1]) // 2))
+            prev = to
+        return cls(start, path, tuple(captures))
+
     def __str__(self) -> str:
         return self.notation()

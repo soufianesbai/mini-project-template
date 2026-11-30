@@ -1,0 +1,41 @@
+{
+  "seq": 260,
+  "received_at": "2026-11-30T09:18:14.527207+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Gp4stmpqp",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/api/routes.py",
+      "old_string": [
+        "        try:",
+        "            move = Move.from_dict(request.move)",
+        "        except (KeyError, TypeError, ValueError) as exc:",
+        "            raise HTTPException(",
+        "                status_code=400, detail=f\"invalid move format: {exc}\"",
+        "            ) from exc"
+      ],
+      "new_string": [
+        "        if request.notation is not None:",
+        "            try:",
+        "                move = Move.parse(request.notation)",
+        "            except ValueError as exc:",
+        "                raise HTTPException(status_code=400, detail=str(exc)) from exc",
+        "        elif request.move is not None:",
+        "            try:",
+        "                move = Move.from_dict(request.move)",
+        "            except (KeyError, TypeError, ValueError) as exc:",
+        "                raise HTTPException(",
+        "                    status_code=400, detail=f\"invalid move format: {exc}\"",
+        "                ) from exc",
+        "        else:",
+        "            raise HTTPException(status_code=400, detail=\"provide 'move' or 'notation'\")"
+      ]
+    }
+  }
+}

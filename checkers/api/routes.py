@@ -27,9 +27,11 @@ class CreateGameRequest(BaseModel):
 
 
 class PlayMoveRequest(BaseModel):
-    """A move in Move.to_dict() form: {"start": "b6", "path": ["c5"], "captures": []}."""
+    """A move either as a Move.to_dict() JSON object ({"start": "b6", ...}) or as
+    a plain notation string like 'b6-c5' (quiet) or 'd6xb4' (capture)."""
 
-    move: dict[str, Any]
+    move: dict[str, Any] | None = None
+    notation: str | None = None
 
 
 def session_view(session: Session) -> dict:
@@ -83,12 +85,20 @@ def create_router(store: SessionStore) -> APIRouter:
             raise HTTPException(
                 status_code=409, detail=f"game is over ({game.status.value})"
             )
-        try:
-            move = Move.from_dict(request.move)
-        except (KeyError, TypeError, ValueError) as exc:
-            raise HTTPException(
-                status_code=400, detail=f"invalid move format: {exc}"
-            ) from exc
+        if request.notation is not None:
+            try:
+                move = Move.parse(request.notation)
+            except ValueError as exc:
+                raise HTTPException(status_code=400, detail=str(exc)) from exc
+        elif request.move is not None:
+            try:
+                move = Move.from_dict(request.move)
+            except (KeyError, TypeError, ValueError) as exc:
+                raise HTTPException(
+                    status_code=400, detail=f"invalid move format: {exc}"
+                ) from exc
+        else:
+            raise HTTPException(status_code=400, detail="provide 'move' or 'notation'")
         try:
             game.play(move)
         except ValueError as exc:

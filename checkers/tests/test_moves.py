@@ -51,3 +51,30 @@ def test_move_dict_roundtrip():
     assert Move.from_dict(data) == move
     quiet = Move.quiet((5, 0), (4, 1))
     assert Move.from_dict(json.loads(json.dumps(quiet.to_dict()))) == quiet
+
+
+def test_parse_quiet_notation():
+    assert Move.parse("c3-d4") == Move.quiet((5, 2), (4, 3))
+    assert Move.parse(" a1-b2 ") == Move.quiet((7, 0), (6, 1))
+
+
+def test_parse_jump_notation():
+    # The jumped square is the midpoint between the connected squares.
+    assert Move.parse("c3xe5") == Move.jump((5, 2), (3, 4), (4, 3))
+
+
+def test_parse_multi_jump_notation():
+    move = Move.parse("c3xe5xg7")
+    assert move == Move.jump((5, 2), (3, 4), (4, 3)).extended((1, 6), (2, 5))
+    assert move.notation() == "c3xe5xg7"
+
+
+def test_parse_notation_roundtrip():
+    for move in (Move.quiet((5, 2), (4, 3)), Move.parse("c3xe5xg7")):
+        assert Move.parse(move.notation()) == move
+
+
+def test_parse_invalid_notation():
+    for bad in ("", "c3", "c3-d4xe5", "i9-j8", "c3-d5", "c3xd4"):
+        with pytest.raises(ValueError):
+            Move.parse(bad)

@@ -148,6 +148,45 @@ def test_play_move_unknown_game_404(client):
     assert "detail" in resp.json()
 
 
+def test_play_move_by_notation_string(client):
+    game_id = create_game(client)
+    resp = client.post(f"/games/{game_id}/moves", json={"notation": "b6-c5"})
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["game"]["turn"] == "red"
+    assert data["game"]["history"] == [{"start": "b6", "path": ["c5"], "captures": []}]
+
+
+def test_play_capture_by_notation_string():
+    store = SessionStore()
+    client = TestClient(create_app(store))
+    session = store.create()
+    session.game = Game(
+        board=board_with(
+            [(2, 3, Piece.man(Color.BLACK)), (3, 2, Piece.man(Color.RED))]
+        ),
+        turn=Color.BLACK,
+    )
+    resp = client.post(f"/games/{session.id}/moves", json={"notation": "d6xb4"})
+    assert resp.status_code == 200
+    assert resp.json()["game"]["status"] == "black_wins"
+    assert resp.json()["game"]["history"][0]["captures"] == ["c5"]
+
+
+def test_play_move_bad_notation_400(client):
+    game_id = create_game(client)
+    resp = client.post(f"/games/{game_id}/moves", json={"notation": "b6-d4"})
+    assert resp.status_code == 400
+    assert "invalid move notation" in resp.json()["detail"]
+
+
+def test_play_move_requires_move_or_notation(client):
+    game_id = create_game(client)
+    resp = client.post(f"/games/{game_id}/moves", json={})
+    assert resp.status_code == 400
+    assert "provide" in resp.json()["detail"]
+
+
 def test_mandatory_capture_enforced_through_api():
     store = SessionStore()
     client = TestClient(create_app(store))
