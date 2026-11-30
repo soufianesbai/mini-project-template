@@ -1,75 +1,44 @@
-/* Mobile / small screens: stack the panel under the board and size the board
-   from the viewport so the framed board never overflows horizontally.
-   The square size is --sq in board.css; here we only tighten it and the
-   paddings on phones. 8 squares + labels + gaps + padding must stay below
-   100vw: at 10vw per square that's ~80vw + ~60px of chrome, which fits down
-   to ~320px wide screens with the layout padding removed. */
+/* Mobile / small screens: shrink the tilted board so the framed board
+   (8 squares + coordinate labels + frame padding) always fits within 100vw,
+   shrink the corner buttons and HUD. body already clips horizontal overflow
+   (overflow-x: clip in style.css) as a guard. */
 
-@media (max-width: 1024px) {
+@media (max-width: 700px) {
   .layout {
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    padding-top: 10px;
+    padding: 8px 6px 18px;
+    gap: 6px;
   }
 
-  .panel {
-    position: static;
-    flex: 0 0 auto;
-    width: min(94vw, 460px);
-  }
-
-  .site-header {
-    padding-top: 18px;
-  }
-
-  .history {
-    max-height: 150px;
-  }
-}
-
-@media (max-width: 480px) {
-  .layout {
-    padding: 10px 8px 20px;
-    gap: 14px;
-  }
-
-  .board-area,
-  .board-frame {
-    max-width: 100%;
+  .scene {
+    padding: 18px 4px 6px;
+    perspective: 900px;
   }
 
   .board-frame {
-    --sq: clamp(28px, 10vw, 68px);
-    padding: 8px;
-    gap: 5px;
-    border-radius: 14px;
+    /* 8 * 9.2vw ≈ 74vw + labels/padding ≈ fits down to ~320px screens */
+    --sq: clamp(26px, min(9.2vw, 7vh), 62px);
+    gap: calc(var(--sq) * 0.08);
+    padding: calc(var(--sq) * 0.22);
   }
 
-  .board-column {
-    gap: 5px;
+  .board-tilt {
+    transform: rotateX(46deg);
   }
 
-  .card {
-    padding: 13px 14px;
-    border-radius: 14px;
+  .hud {
+    font-size: 0.82rem;
+    padding: 6px 12px;
+    gap: 7px;
   }
 
-  .controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: end;
-  }
-
-  .controls .btn-primary {
-    grid-column: 1 / -1;
-  }
-
-  .status-text {
+  .wood-btn {
+    width: 44px;
+    height: 44px;
     font-size: 1.05rem;
   }
 
-  .site-footer {
-    display: none;
-  }
+  .wood-btn.tl { top: 10px; left: 10px; }
+  .wood-btn.tr { top: 10px; right: 10px; }
+  .wood-btn.bl { bottom: 10px; left: 10px; }
+  .wood-btn.br { bottom: 10px; right: 10px; }
 }
