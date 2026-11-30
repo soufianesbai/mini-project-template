@@ -1,23 +1,10 @@
-// Rendering: board (with coordinates, pieces and highlights), status, history.
-// The last-move-* classes color-code the last played move (yellow start, red
-// captured squares, green destination) — keep them in sync with board.css.
+// Rendering: 3D board (frame coordinates, squares, pieces, highlights), HUD
+// status, pieces-left score and move history. The last-move-* classes
+// color-code the last played move (yellow start, red captured squares, green
+// destination) — keep them in sync with board.css.
 
 import { FILES, squareName, colorOf, notationOf } from './api.js';
 import { state, getLastMove } from './state.js';
-
-const KING_SVG = `
-<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="crownGold" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#f7dc9a"/>
-      <stop offset="1" stop-color="#d9a441"/>
-    </linearGradient>
-  </defs>
-  <path d="M3 17.5 L4.2 8 L8.6 12.6 L12 4.6 L15.4 12.6 L19.8 8 L21 17.5 Z"
-        fill="url(#crownGold)" stroke="#7a5410" stroke-width="1" stroke-linejoin="round"/>
-  <rect x="3" y="18.4" width="18" height="2.6" rx="1.3"
-        fill="url(#crownGold)" stroke="#7a5410" stroke-width="0.8"/>
-</svg>`;
 
 export function renderAll() {
   renderBoard();
@@ -26,22 +13,26 @@ export function renderAll() {
   renderHistory();
 }
 
-// Coordinates around the board: ranks 8..1 on the left, files a..h at the
-// bottom. Static, so this only needs to run once.
+// Coordinates on the frame: files a..h on the top and bottom edges, ranks
+// 8..1 on the left and right edges. Static, so this only runs once.
 export function renderCoords() {
-  const ranks = document.getElementById('rank-labels');
-  const files = document.getElementById('file-labels');
-  ranks.innerHTML = '';
-  files.innerHTML = '';
-  for (let row = 0; row < 8; row++) {
-    const span = document.createElement('span');
-    span.textContent = String(8 - row);
-    ranks.appendChild(span);
-  }
+  const top = document.getElementById('labels-top');
+  const bottom = document.getElementById('labels-bottom');
+  const left = document.getElementById('labels-left');
+  const right = document.getElementById('labels-right');
+  for (const el of [top, bottom, left, right]) el.innerHTML = '';
+  const span = (el, text) => {
+    const s = document.createElement('span');
+    s.textContent = text;
+    el.appendChild(s);
+  };
   for (const file of FILES) {
-    const span = document.createElement('span');
-    span.textContent = file;
-    files.appendChild(span);
+    span(top, file);
+    span(bottom, file);
+  }
+  for (let row = 0; row < 8; row++) {
+    span(left, String(8 - row));
+    span(right, String(8 - row));
   }
 }
 
@@ -78,12 +69,13 @@ function renderBoard() {
       }
       const symbol = state.view ? state.view.game.board[row][col] : '.';
       if (symbol !== '.') {
-        const piece = document.createElement('span');
+        // plain disc; kings get the class whose ::after draws the stacked piece
         const isKing = symbol === symbol.toUpperCase();
+        const piece = document.createElement('span');
         piece.className = 'piece ' + colorOf(symbol) + (isKing ? ' king' : '');
-        if (isKing) piece.innerHTML = KING_SVG; // gold crown on kings
         cell.appendChild(piece);
       }
+      // clicks hit transformed (tilted) squares natively
       cell.addEventListener('click', () => window.checkers.onSquareClick(row, col));
       boardEl.appendChild(cell);
     }
@@ -102,10 +94,8 @@ function renderStatus() {
   }
   setStatus(text);
   const dot = document.getElementById('turn-dot');
-  const label = document.getElementById('turn-label');
-  if (dot && label) {
-    dot.className = 'turn-dot ' + (g.status === 'ongoing' ? g.turn : '');
-    label.textContent = g.status === 'ongoing' ? `${g.turn} to move` : g.status.replace('_', ' ');
+  if (dot) {
+    dot.className = 'turn-dot' + (g.status === 'ongoing' ? ' ' + g.turn : '');
   }
 }
 
