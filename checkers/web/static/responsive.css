@@ -1,7 +1,11 @@
-/* Mobile / small screens: stack the panel under the board, shrink the frame
-   and let the board size follow the viewport width (see --sq in board.css). */
+/* Mobile / small screens: stack the panel under the board and size the board
+   from the viewport so the framed board never overflows horizontally.
+   The square size is --sq in board.css; here we only tighten it and the
+   paddings on phones. 8 squares + labels + gaps + padding must stay below
+   100vw: at 10vw per square that's ~80vw + ~60px of chrome, which fits down
+   to ~320px wide screens with the layout padding removed. */
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .layout {
     flex-direction: column;
     align-items: center;
@@ -25,10 +29,21 @@
 }
 
 @media (max-width: 480px) {
+  .layout {
+    padding: 10px 8px 20px;
+    gap: 14px;
+  }
+
+  .board-area,
   .board-frame {
-    --sq: clamp(30px, 10.4vw, 68px);
-    padding: 9px;
+    max-width: 100%;
+  }
+
+  .board-frame {
+    --sq: clamp(28px, 10vw, 68px);
+    padding: 8px;
     gap: 5px;
+    border-radius: 14px;
   }
 
   .board-column {
@@ -37,6 +52,7 @@
 
   .card {
     padding: 13px 14px;
+    border-radius: 14px;
   }
 
   .controls {
@@ -50,7 +66,7 @@
   }
 
   .status-text {
-    font-size: 1.02rem;
+    font-size: 1.05rem;
   }
 
   .site-footer {
