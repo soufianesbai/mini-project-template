@@ -7,7 +7,23 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- app.js renders the board and game status here -->
+    <h1>English Checkers</h1>
+    <div id="controls">
+      <label>
+        Play as
+        <select id="color">
+          <option value="black" selected>Black</option>
+          <option value="red">Red</option>
+        </select>
+      </label>
+      <label>
+        Bot depth
+        <input id="depth" type="number" min="1" max="8" value="4" />
+      </label>
+      <button id="new-game">New game</button>
+    </div>
+    <div id="status">Pick a color and start a new game.</div>
+    <div id="board"></div>
     <script src="app.js"></script>
   </body>
 </html>

@@ -267,3 +267,14 @@ def test_full_flow_human_vs_bot(client):
     # The bot's reply is a legal red move.
     notations = client.get(f"/games/{game_id}/moves").json()["notations"]
     assert len(notations) > 0
+
+
+# --- web UI static files ------------------------------------------------------
+
+
+def test_web_ui_is_served_at_root(client):
+    resp = client.get("/")
+    assert resp.status_code == 200
+    assert "English Checkers" in resp.text
+    assert client.get("/app.js").status_code == 200
+    assert client.get("/style.css").status_code == 200

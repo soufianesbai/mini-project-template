@@ -1,1 +1,72 @@
 /* Styles for the checkers web UI: board grid, pieces, highlights, status panel. */
+
+body {
+  font-family: system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #f4f1ea;
+  color: #222;
+}
+
+#controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+#status {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 1rem;
+}
+
+#board {
+  display: grid;
+  grid-template-columns: repeat(8, 56px);
+  grid-template-rows: repeat(8, 56px);
+  border: 4px solid #5b3a1e;
+  user-select: none;
+}
+
+.square {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.square.light {
+  background: #ecdcc0;
+}
+
+.square.dark {
+  background: #8a5a2b;
+  cursor: pointer;
+}
+
+.square.selected {
+  outline: 3px solid #1e90ff;
+  outline-offset: -3px;
+}
+
+.square.hint {
+  box-shadow: inset 0 0 0 4px rgba(30, 144, 255, 0.75);
+}
+
+.piece {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.piece.red {
+  color: #c0202a;
+}
+
+.piece.black {
+  color: #1a1a1a;
+}
+
+.piece.king {
+  text-shadow: 0 0 5px gold;
+}
