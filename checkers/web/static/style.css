@@ -70,3 +70,20 @@ body {
 .piece.king {
   text-shadow: 0 0 5px gold;
 }
+
+/* Last move highlighting */
+.square.last-move-start {
+  background: rgba(255, 255, 0, 0.5);
+}
+
+.square.last-move-path {
+  background: rgba(255, 255, 0, 0.3);
+}
+
+.square.last-move-capture {
+  background: rgba(255, 0, 0, 0.5);
+}
+
+.square.last-move-destination {
+  background: rgba(0, 255, 0, 0.5);
+}

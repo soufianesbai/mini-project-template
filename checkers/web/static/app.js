@@ -12,6 +12,12 @@ function squareName(row, col) {
   return FILES[col] + (8 - row);
 }
 
+function parseSquare(name) {
+  const col = FILES.indexOf(name[0]);
+  const row = 8 - parseInt(name[1], 10);
+  return { row, col };
+}
+
 function colorOf(symbol) {
   return symbol === 'r' || symbol === 'R' ? 'red' : 'black';
 }
@@ -93,12 +99,18 @@ function render() {
   renderStatus();
 }
 
+function getLastMove() {
+  if (!view || !view.game.history || view.game.history.length === 0) return null;
+  return view.game.history[view.game.history.length - 1];
+}
+
 function renderBoard() {
   const boardEl = document.getElementById('board');
   boardEl.innerHTML = '';
   const destinations = new Set(
     legalMoves.filter((m) => m.start === selected).map((m) => m.path[m.path.length - 1])
   );
+  const lastMove = getLastMove();
   for (let row = 0; row < 8; row++) {
     for (let col = 0; col < 8; col++) {
       const name = squareName(row, col);
@@ -107,6 +119,20 @@ function renderBoard() {
       cell.title = name;
       if (name === selected) cell.classList.add('selected');
       if (destinations.has(name)) cell.classList.add('hint');
+      if (lastMove) {
+        if (name === lastMove.start) {
+          cell.classList.add('last-move-start');
+        }
+        if (lastMove.path.includes(name)) {
+          cell.classList.add('last-move-path');
+        }
+        if (lastMove.captures && lastMove.captures.includes(name)) {
+          cell.classList.add('last-move-capture');
+        }
+        if (name === lastMove.path[lastMove.path.length - 1]) {
+          cell.classList.add('last-move-destination');
+        }
+      }
       const symbol = view ? view.game.board[row][col] : '.';
       if (symbol !== '.') {
         const piece = document.createElement('span');
