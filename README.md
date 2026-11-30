@@ -20,7 +20,8 @@ CLI. A built-in bot can play either side, so humans and agents can face each oth
 - **Men** move one square diagonally forward (toward the opponent).
 - **Capture**: a piece jumps over an adjacent enemy piece to the empty square
   immediately beyond it, removing the jumped piece. Men capture diagonally
-  forward *and* backward; the jump must land on an empty square.
+  forward only (kings capture in all four diagonal directions); the jump must
+  land on an empty square.
 - **Captures are mandatory**: if any capture is available, the player must make
   a capturing move (they may choose which one if several exist).
 - **Multi-jumps**: if the same piece can capture again after a jump, the capture

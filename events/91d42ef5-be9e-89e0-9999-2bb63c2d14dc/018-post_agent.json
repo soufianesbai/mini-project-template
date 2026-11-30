@@ -1,0 +1,22 @@
+{
+  "seq": 18,
+  "received_at": "2026-11-30T08:36:02.039056+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-727f0591d4f0dc166e6cfb5397997b0c",
+    "response_text": [
+      "Done. The README is rewritten as a full project plan and pushed.",
+      "",
+      "- **README.md** now covers: English draughts rules (men move forward, capture forward/backward, mandatory captures, multi-jumps, kinging, win/draw), the planned architecture (`engine/`, `bot/`, `api/`, `web/`, `mcp_server/`, `cli/`, `tests/` — all interfaces as thin layers over one pure-Python engine), and a 13-step roadmap starting with the engine and ending with polish + `report.md`. No code, as requested.",
+      "- **Committed and pushed**: `7ffab50` on `main` → `origin/main` (soufianesbai/mini-project-template). The commit also includes the untracked `events/` hook logs, which AGENTS.md requires to stay committed. Working tree is clean and in sync with origin.",
+      "",
+      "One rule detail I verified against sources before writing: in English draughts, men capture diagonally both forward and backward (but only move forward), and kings move/capture one square in all four diagonals — no flying kings."
+    ]
+  }
+}

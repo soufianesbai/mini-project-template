@@ -1,0 +1,46 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-30T08:37:45.349989+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "XeGmkFX44",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git -C /Users/soufianesbai/Studies/S9/agentic/mini-project-template status --short --branch"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git -C /Users/soufianesbai/Studies/S9/agentic/mini-project-template status --short --branch",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "total 32",
+        "drwxr-xr-x@  8 soufianesbai  staff   256 Nov 30 09:35 .",
+        "drwxr-xr-x   5 soufianesbai  staff   160 Nov 26 03:23 ..",
+        "drwxr-xr-x@ 15 soufianesbai  staff   480 Nov 30 09:36 .git",
+        "-rw-r--r--@  1 soufianesbai  staff    10 Nov 19 08:58 .gitignore",
+        "drwxr-xr-x@  4 soufianesbai  staff   128 Nov 19 08:58 .vibe",
+        "-rw-r--r--@  1 soufianesbai  staff  1152 Nov 19 08:58 AGENTS.md",
+        "drwxr-xr-x@  4 soufianesbai  staff   128 Nov 30 09:37 events",
+        "-rw-r--r--@  1 soufianesbai  staff  4733 Nov 30 09:35 README.md",
+        "## main...origin/main",
+        "?? events/8c2d9385-0171-c4e9-681e-e96e9b32f7e9/",
+        "?? events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/017-post_tool-bash-success.json",
+        "?? events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/018-post_agent.json",
+        "?? events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/019-notify-turn_completed.json",
+        "?? events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/020-end-exit.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 77
+  }
+}
