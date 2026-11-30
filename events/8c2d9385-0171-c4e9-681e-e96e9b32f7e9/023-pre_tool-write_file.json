@@ -1,0 +1,21 @@
+{
+  "seq": 23,
+  "received_at": "2026-11-30T08:38:40.839685+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "0Mzd7rwMw",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/bot/search.py",
+      "content": [
+        "\"\"\"Minimax search with alpha-beta pruning over engine move generation. Configurable depth.\"\"\"",
+        ""
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "seq": 41,
+  "received_at": "2026-11-30T08:38:41.266505+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "dtEaT3krI",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/pyproject.toml",
+      "content": [
+        "[build-system]",
+        "requires = [\"setuptools>=68\"]",
+        "build-backend = \"setuptools.build_meta\"",
+        "",
+        "[project]",
+        "name = \"checkers\"",
+        "version = \"0.1.0\"",
+        "description = \"English draughts (checkers) in Python: pure engine plus web, MCP, and CLI interfaces\"",
+        "requires-python = \">=3.10\"",
+        "dependencies = []",
+        "",
+        "[tool.setuptools.packages.find]",
+        "include = [\"checkers*\"]",
+        "",
+        "[tool.pytest.ini_options]",
+        "testpaths = [\"checkers/tests\"]",
+        "python_files = [\"test_*.py\"]",
+        "pythonpath = [\".\"]",
+        ""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytes_written": 441,
+      "file_existed": false,
+      "path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/pyproject.toml"
+    },
+    "tool_error": null,
+    "duration_ms": 163
+  }
+}
