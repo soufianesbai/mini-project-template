@@ -262,6 +262,18 @@ body {
   margin-top: 16px;
 }
 
+/* --- end-of-game popup -------------------------------------------------------- */
+
+.gameover-card {
+  text-align: center;
+}
+
+.gameover-result {
+  font-size: 1.8rem;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
 .rules p {
   margin: 0 0 10px;
   font-size: 0.95rem;

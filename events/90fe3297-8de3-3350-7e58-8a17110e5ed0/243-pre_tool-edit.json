@@ -1,0 +1,30 @@
+{
+  "seq": 243,
+  "received_at": "2026-11-30T12:34:41.277605+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "gUQyX5m94",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/web/static/js/main.js",
+      "old_string": [
+        "        renderAll();",
+        "        await maybeBotMove();",
+        "        renderAll();",
+        "      } catch (err) {"
+      ],
+      "new_string": [
+        "        renderAll();",
+        "        await maybeBotMove();",
+        "        renderAll();",
+        "        maybeShowGameOver();",
+        "      } catch (err) {"
+      ]
+    }
+  }
+}

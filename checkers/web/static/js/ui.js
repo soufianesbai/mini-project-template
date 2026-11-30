@@ -42,6 +42,15 @@ function togglePopup(id) {
   if (willOpen) el.classList.add('open');
 }
 
+export function openGameOver(text) {
+  document.getElementById('gameover-result').textContent = text;
+  document.getElementById('gameover-popup').classList.add('open');
+}
+
+export function closeGameOver() {
+  document.getElementById('gameover-popup').classList.remove('open');
+}
+
 export function initUi({ onUndo, onNewGame }) {
   document.getElementById('btn-menu').addEventListener('click', () => {
     togglePopup('menu-popup');
@@ -67,6 +76,10 @@ export function initUi({ onUndo, onNewGame }) {
   });
   document.getElementById('new-game').addEventListener('click', () => {
     document.getElementById('menu-popup').classList.remove('open');
+    onNewGame();
+  });
+  document.getElementById('play-again').addEventListener('click', () => {
+    closeGameOver();
     onNewGame();
   });
 }

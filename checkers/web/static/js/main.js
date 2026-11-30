@@ -7,7 +7,7 @@
 import { postJson, fetchLegalMoves, squareName, colorOf, notationOf } from './api.js';
 import { state } from './state.js';
 import { renderAll, renderCoords, setStatus, toActual } from './render.js';
-import { initUi, playClick } from './ui.js';
+import { initUi, playClick, openGameOver, closeGameOver } from './ui.js';
 import { animateLastMove } from './anim.js';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -16,7 +16,21 @@ async function refreshMoves() {
   state.legalMoves = await fetchLegalMoves(state.gameId);
 }
 
+function gameOverText() {
+  const g = state.view.game;
+  if (g.status === 'draw') return 'Draw!';
+  return g.status === `${state.view.human_color}_wins` ? 'You win!' : 'Bot wins!';
+}
+
+// Show the result popup shortly after the last move animation.
+function maybeShowGameOver() {
+  if (state.view && state.view.game.status !== 'ongoing') {
+    setTimeout(() => openGameOver(gameOverText()), 700);
+  }
+}
+
 async function newGame() {
+  closeGameOver();
   const humanColor = document.getElementById('color').value;
   const depth = Math.min(
     8,
@@ -74,6 +88,7 @@ async function onSquareClick(dispI, dispJ) {
         renderAll();
         await maybeBotMove();
         renderAll();
+        maybeShowGameOver();
       } catch (err) {
         setStatus('Error: ' + err.message);
         renderAll();
@@ -90,6 +105,7 @@ async function onSquareClick(dispI, dispJ) {
 // minus the last plies (in a vs-bot game, the bot's reply and the human's
 // move are undone together).
 async function undoMove() {
+  closeGameOver();
   if (!state.view || state.view.game.history.length === 0) {
     setStatus('Nothing to undo');
     return;
