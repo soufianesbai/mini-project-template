@@ -1,0 +1,45 @@
+{
+  "seq": 240,
+  "received_at": "2026-11-30T09:13:10.952429+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.write_file",
+    "tool_call_id": "C1rpHdCmL",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/api/app.py",
+      "content": [
+        "\"\"\"Application factory: creates the FastAPI app serving the API routes and the web UI.\"\"\"",
+        "",
+        "from __future__ import annotations",
+        "",
+        "from pathlib import Path",
+        "",
+        "from fastapi import FastAPI",
+        "from fastapi.staticfiles import StaticFiles",
+        "",
+        "from .routes import create_router",
+        "from .sessions import SessionStore",
+        "",
+        "",
+        "def create_app(store: SessionStore | None = None) -> FastAPI:",
+        "    \"\"\"Build the app. Uses a fresh in-memory session store unless one is given.\"\"\"",
+        "    app = FastAPI(title=\"English Checkers\")",
+        "    app.state.store = store if store is not None else SessionStore()",
+        "    app.include_router(create_router(app.state.store))",
+        "    # Serve the static web UI at \"/\" (registered after the API routes).",
+        "    static_dir = Path(__file__).resolve().parent.parent / \"web\" / \"static\"",
+        "    app.mount(\"/\", StaticFiles(directory=static_dir, html=True), name=\"web\")",
+        "    return app",
+        "",
+        "",
+        "app = create_app()",
+        ""
+      ]
+    }
+  }
+}
