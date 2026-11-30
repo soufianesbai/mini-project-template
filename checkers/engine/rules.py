@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from .board import DIRECTIONS, Board, in_bounds
+from .board import DIRECTIONS, Board, in_bounds, square_name
 from .moves import Move, Square
 from .pieces import Color, Piece
 
@@ -49,6 +49,11 @@ def _chains_from(
         if board.get(*to) is not None:
             continue
         chain = base.extended(to, mid)
+        if not piece.is_king and to[0] == piece.color.king_row:
+            # A man reaching the king row mid-jump is crowned and the turn ends
+            # there: the chain does not continue (not even as a king).
+            chains.append(chain)
+            continue
         sim = board.copy()
         sim.remove(*pos)
         sim.remove(*mid)
@@ -89,3 +94,19 @@ def legal_moves(board: Board, color: Color) -> list[Move]:
     available, simple moves are not legal."""
     jumps = captures(board, color)
     return jumps if jumps else simple_moves(board, color)
+
+
+def apply_move(board: Board, move: Move) -> Board:
+    """Apply `move` to a copy of `board` and return the new board: the piece
+    moves to `move.destination`, captured pieces are removed, and a man whose
+    final square is the farthest row is crowned king."""
+    new = board.copy()
+    piece = new.remove(*move.start)
+    if piece is None:
+        raise ValueError(f"no piece to move at {square_name(*move.start)}")
+    for captured in move.captures:
+        new.remove(*captured)
+    if not piece.is_king and move.destination[0] == piece.color.king_row:
+        piece = piece.promoted()
+    new.set(*move.destination, piece)
+    return new

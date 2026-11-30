@@ -1,8 +1,11 @@
-"""Tests for move generation: simple moves, captures, mandatory captures."""
+"""Tests for move generation: simple moves, captures, multi-jumps, kinging."""
+
+import pytest
 
 from checkers.engine.board import Board
+from checkers.engine.moves import Move
 from checkers.engine.pieces import Color, Piece
-from checkers.engine.rules import captures, legal_moves, simple_moves
+from checkers.engine.rules import apply_move, captures, legal_moves, simple_moves
 
 
 def board_with(placements):
@@ -217,3 +220,72 @@ def test_player_may_choose_between_different_captures():
     assert len(legal) == 2
     assert all(len(m.captures) == 1 for m in legal)
     assert move_set(legal) == {((2, 3), (4, 1)), ((3, 4), (5, 2))}
+
+
+# --- kinging ----------------------------------------------------------------
+
+
+def test_man_is_crowned_on_king_row_simple_move():
+    board = board_with([(6, 1, Piece.man(Color.BLACK))])
+    new = apply_move(board, Move.quiet((6, 1), (7, 0)))
+    assert new.get(7, 0) == Piece(Color.BLACK, is_king=True)
+    assert new.get(6, 1) is None
+    # The original board is untouched.
+    assert board.get(6, 1) == Piece.man(Color.BLACK)
+
+
+def test_red_man_is_crowned_on_row_0():
+    board = board_with([(1, 2, Piece.man(Color.RED))])
+    new = apply_move(board, Move.quiet((1, 2), (0, 1)))
+    assert new.get(0, 1) == Piece(Color.RED, is_king=True)
+
+
+def test_man_not_on_king_row_stays_man():
+    board = board_with([(4, 3, Piece.man(Color.BLACK))])
+    new = apply_move(board, Move.quiet((4, 3), (5, 2)))
+    assert new.get(5, 2) == Piece.man(Color.BLACK)
+
+
+def test_multi_jump_ending_on_king_row_promotes_and_stops():
+    board = board_with(
+        [
+            (3, 2, Piece.man(Color.BLACK)),
+            (4, 1, Piece.man(Color.RED)),
+            (6, 1, Piece.man(Color.RED)),
+        ]
+    )
+    moves = captures(board, Color.BLACK)
+    assert len(moves) == 1
+    move = moves[0]
+    assert move.destination == (7, 2)  # king row: the chain ends there
+    assert move.captures == ((4, 1), (6, 1))
+    assert move.notation() == "c5xa3xc1"
+    new = apply_move(board, move)
+    assert new.get(7, 2) == Piece(Color.BLACK, is_king=True)
+    assert new.get(4, 1) is None and new.get(6, 1) is None
+
+
+def test_apply_move_removes_captured_pieces():
+    board = board_with(
+        [
+            (2, 5, Piece.man(Color.BLACK)),
+            (3, 4, Piece.man(Color.RED)),
+            (5, 2, Piece.man(Color.RED)),
+        ]
+    )
+    move = captures(board, Color.BLACK)[0]
+    new = apply_move(board, move)
+    assert new.get(3, 4) is None and new.get(5, 2) is None
+    assert new.get(6, 1) == Piece.man(Color.BLACK)
+
+
+def test_king_stays_king_after_move():
+    king = Piece(Color.BLACK, is_king=True)
+    board = board_with([(4, 3, king)])
+    new = apply_move(board, Move.quiet((4, 3), (5, 2)))
+    assert new.get(5, 2) == king
+
+
+def test_apply_move_requires_piece_at_start():
+    with pytest.raises(ValueError):
+        apply_move(Board(), Move.quiet((4, 3), (5, 2)))

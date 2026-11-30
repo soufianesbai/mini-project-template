@@ -16,6 +16,11 @@ def test_forward_direction():
     assert Color.BLACK.forward == 1
 
 
+def test_king_row():
+    assert Color.RED.king_row == 0
+    assert Color.BLACK.king_row == 7
+
+
 def test_man_symbols():
     assert Piece.man(Color.RED).symbol == "r"
     assert Piece.man(Color.BLACK).symbol == "b"

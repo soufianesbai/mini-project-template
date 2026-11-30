@@ -22,6 +22,11 @@ class Color(Enum):
         """Row delta for this color's men: red moves toward row 0, black toward row 7."""
         return -1 if self is Color.RED else 1
 
+    @property
+    def king_row(self) -> int:
+        """The farthest row for this color's men: row 0 for red, row 7 for black."""
+        return 0 if self is Color.RED else 7
+
 
 @dataclass(frozen=True)
 class Piece:
