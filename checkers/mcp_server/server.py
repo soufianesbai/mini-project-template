@@ -3,8 +3,9 @@
 Tools: new_game, get_state (includes a text drawing of the board), legal_moves,
 play_move (notation like 'c3-d4' or 'c3xe5xg7'), bot_move, plus the read-only
 analysis tools preview_move (what happens after a move, including the
-opponent's capture replies) and threats (hanging/attackable pieces). Games
-live in the same in-memory SessionStore the HTTP API uses — no duplicated logic.
+opponent's capture replies) and threats (hanging/attackable pieces), plus
+export_game to save a game's history as JSON. Games live in the same
+in-memory SessionStore the HTTP API uses — no duplicated logic.
 
 Run directly with `uv run checkers-mcp` (or `uv run python -m checkers.mcp_server.server`).
 """
@@ -15,7 +16,7 @@ from mcp.server.fastmcp import FastMCP
 
 from ..api.sessions import DEFAULT_BOT_DEPTH, Session, SessionStore, session_view
 from ..bot.search import best_move
-from ..engine import analysis
+from ..engine import analysis, history
 from ..engine.board import render_board
 from ..engine.game import GameStatus
 from ..engine.moves import Move
@@ -132,6 +133,19 @@ def threats(game_id: str) -> dict:
     capturing move notations). Includes the current board as text."""
     session = _require_session(game_id)
     return analysis.threats(session.game)
+
+
+@mcp.tool()
+def export_game(game_id: str, path: str | None = None) -> dict:
+    """Export a game (ongoing or finished) as a JSON-serializable dict: format
+    tag and version, the moves as notation strings, the result, and the full
+    game state. With `path`, the export is also written to that JSON file —
+    load it back with checkers.engine.history.load_game() or the CLI's
+    'replay' command."""
+    session = _require_session(game_id)
+    if path:
+        return history.save_game(session.game, path)
+    return history.export_game(session.game)
 
 
 def main() -> None:

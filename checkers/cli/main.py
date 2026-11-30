@@ -6,7 +6,9 @@ commands for agents all read/write the same JSON file (default
 ./checkers-game.json, changed with --file; add --json for machine-readable
 output): new, show, moves, play <notation>, bot, preview <notation>,
 threats. `preview` and `threats` are read-only: they analyze the saved
-game without changing it.
+game without changing it. `export` writes the saved game to a portable
+JSON file, and `replay` steps through a saved game move by move in the
+terminal (press enter for the next move).
 """
 
 from __future__ import annotations
@@ -17,13 +19,14 @@ import sys
 
 from ..api.sessions import DEFAULT_BOT_DEPTH, Session, session_from_dict, session_view
 from ..bot.search import best_move
-from ..engine import analysis
+from ..engine import analysis, history
 from ..engine.board import render_board
 from ..engine.game import Game, GameStatus
 from ..engine.moves import Move
 from ..engine.pieces import Color
 
 DEFAULT_FILE = "checkers-game.json"
+DEFAULT_EXPORT = "checkers-export.json"
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -82,6 +85,32 @@ def build_parser() -> argparse.ArgumentParser:
         "in the saved game (read-only)",
     )
     p_threats.set_defaults(func=cmd_threats)
+
+    p_export = sub.add_parser(
+        "export",
+        parents=[common],
+        help="export the saved game to a portable JSON file (--out) that 'replay' can load back",
+    )
+    p_export.add_argument(
+        "--out", default=DEFAULT_EXPORT, help=f"export file to write (default: {DEFAULT_EXPORT})"
+    )
+    p_export.set_defaults(func=cmd_export)
+
+    p_replay = sub.add_parser(
+        "replay",
+        help="replay a saved game move by move in the terminal (press enter for the next move)",
+    )
+    p_replay.add_argument(
+        "source",
+        nargs="?",
+        help="game file to replay: an 'export' file or a saved game file (default: --file)",
+    )
+    p_replay.add_argument(
+        "--file",
+        default=DEFAULT_FILE,
+        help=f"saved game file replayed when no source is given (default: {DEFAULT_FILE})",
+    )
+    p_replay.set_defaults(func=cmd_replay)
 
     return parser
 
@@ -220,6 +249,62 @@ def cmd_threats(args: argparse.Namespace) -> int:
         f"attackable (you can capture): {attackable or 'none'}",
     ]
     _emit(args, data, "\n".join(lines))
+    return 0
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    session = _load(args.file)
+    data = history.save_game(session.game, args.out)
+    _emit(args, data, f"exported {len(data['moves'])} moves ({data['result']}) to {args.out}")
+    return 0
+
+
+def _load_game_file(path: str) -> Game:
+    """A Game from either an 'export' file or a CLI saved-game (session) file."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except FileNotFoundError:
+        raise ValueError(f"no saved game at {path} — run 'new' or 'export' first") from None
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"not a JSON file: {path} ({exc})") from None
+    if isinstance(data, dict) and data.get("format") == history.EXPORT_FORMAT:
+        return history.parse_export(data)
+    if isinstance(data, dict) and "game" in data:
+        return Game.from_dict(data["game"])
+    raise ValueError(f"{path} is neither a game export nor a saved game file")
+
+
+def cmd_replay(args: argparse.Namespace) -> int:
+    source = args.source or args.file
+    game = _load_game_file(source)
+    moves = game.history
+    result = game.status.value + (f" — {game.winner.value} wins" if game.winner else "")
+    print(f"replaying {source}: {len(moves)} moves, saved result: {result}")
+    replayed = Game()
+    print(render_board(replayed.board))
+    for index, move in enumerate(moves, start=1):
+        try:
+            answer = input(f"[enter] move {index}/{len(moves)}: ").strip()
+        except EOFError:
+            print("\nno more input — replay stopped")
+            return 0
+        if answer.lower() in ("q", "quit", "exit"):
+            print("replay stopped")
+            return 0
+        try:
+            replayed.play(move)
+        except ValueError as exc:
+            raise ValueError(f"cannot replay {source}: {exc}") from None
+        color = Color.BLACK if index % 2 == 1 else Color.RED
+        print(f"{index}. {color.value} plays {move.notation()}")
+        print(render_board(replayed.board))
+    if replayed.winner is not None:
+        print(f"result: {replayed.winner.value} wins")
+    elif replayed.status is GameStatus.DRAW:
+        print("result: draw")
+    else:
+        print("result: ongoing (game not finished)")
     return 0
 
 

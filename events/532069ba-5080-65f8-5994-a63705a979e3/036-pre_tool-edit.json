@@ -1,0 +1,24 @@
+{
+  "seq": 36,
+  "received_at": "2026-11-30T12:35:59.792590+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "R2DWO2lkF",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/engine/__init__.py",
+      "old_string": "\"\"\"Pure game-logic engine for English draughts. No I/O in this package.\"\"\"",
+      "new_string": [
+        "\"\"\"Pure game-logic engine for English draughts.",
+        "",
+        "history.py is the only module with I/O: it exports/imports games as JSON files.",
+        "\"\"\""
+      ]
+    }
+  }
+}

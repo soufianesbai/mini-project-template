@@ -1,0 +1,18 @@
+{
+  "seq": 88,
+  "received_at": "2026-11-30T12:38:48.659011+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "lltMwl1Ko",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay && uv run python -c \"import yaml,sys; d=yaml.safe_load(open('.github/workflows/ci.yml')); print('valid yaml;', list(d['jobs']['pytest']['steps'][i].get('name','') for i in range(5)))\" 2>/dev/null || python3 -c \"import yaml; d=yaml.safe_load(open('.github/workflows/ci.yml')); print('valid yaml:', d['on'], list(d['jobs']))\" 2>/dev/null || uv run --with pyyaml python -c \"import yaml; d=yaml.safe_load(open('.github/workflows/ci.yml')); print('valid yaml:', d[True] if True in d else d.get('on'), list(d['jobs']))\""
+    }
+  }
+}

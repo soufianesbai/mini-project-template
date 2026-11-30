@@ -1,0 +1,47 @@
+{
+  "seq": 70,
+  "received_at": "2026-11-30T12:38:10.596382+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "HH06tmKEp",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/tests/test_history.py",
+      "new_string": [
+        "    game = Game()",
+        "    for notation in (\"b6-c5\", \"a3-b4\", \"d6-e5\"):",
+        "        game.play(Move.parse(notation))",
+        "    path = tmp_path / \"game.json\"",
+        "    data = history.save_game(game, path)",
+        "    assert json.loads(path.read_text(encoding=\"utf-8\")) == data",
+        "    loaded = history.load_game(path)",
+        "    assert loaded == game",
+        "    assert [m.notation() for m in loaded.history] == [\"b6-c5\", \"a3-b4\", \"d6-e5\"]"
+      ],
+      "old_string": [
+        "    game = Game()",
+        "    for notation in (\"b6-c5\", \"a3-b4\", \"c7-d6\"):",
+        "        game.play(Move.parse(notation))",
+        "    path = tmp_path / \"game.json\"",
+        "    data = history.save_game(game, path)",
+        "    assert json.loads(path.read_text(encoding=\"utf-8\")) == data",
+        "    loaded = history.load_game(path)",
+        "    assert loaded == game",
+        "    assert [m.notation() for m in loaded.history] == [\"b6-c5\", \"a3-b4\", \"c7-d6\"]"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/tests/test_history.py",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 15
+  }
+}

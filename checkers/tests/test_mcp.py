@@ -118,6 +118,7 @@ def test_tools_are_registered_on_the_mcp_server():
         "bot_move",
         "preview_move",
         "threats",
+        "export_game",
     }
 
 
@@ -215,3 +216,40 @@ def test_call_tool_over_the_protocol():
     result = asyncio.run(server.mcp.call_tool("threats", {"game_id": game_id}))
     payload = result if isinstance(result, dict) else json.loads(result[0].text)
     assert payload["turn"] == "red" and payload["hanging"] == []
+
+
+def test_export_game_tool_returns_the_export_dict():
+    game_id = server.new_game(color="black", vs_bot=True, bot_depth=1)["id"]
+    server.play_move(game_id, "b6-c5")
+    data = server.export_game(game_id)
+    json.dumps(data)  # must be JSON-serializable
+    assert data["format"] == "checkers-game"
+    assert data["version"] == 1
+    assert data["moves"] == ["b6-c5"]
+    assert data["result"] == "ongoing"
+    assert data["winner"] is None
+    assert data["state"]["turn"] == "red"
+    assert data["state"]["history"] == [{"start": "b6", "path": ["c5"], "captures": []}]
+    # Exporting is read-only: the game itself is unchanged.
+    assert server.get_state(game_id)["game"]["history"] == [
+        {"start": "b6", "path": ["c5"], "captures": []}
+    ]
+
+
+def test_export_game_tool_writes_a_loadable_file(tmp_path):
+    from checkers.engine.history import load_game
+
+    game_id = server.new_game()["id"]
+    server.play_move(game_id, "b6-c5")
+    path = str(tmp_path / "export.json")
+    data = server.export_game(game_id, path=path)
+    with open(path, encoding="utf-8") as fh:
+        assert json.load(fh) == data
+    loaded = load_game(path)
+    assert [m.notation() for m in loaded.history] == ["b6-c5"]
+    assert loaded.turn is Color.RED
+
+
+def test_export_game_tool_unknown_game():
+    with pytest.raises(ValueError, match="unknown game id"):
+        server.export_game("nope")

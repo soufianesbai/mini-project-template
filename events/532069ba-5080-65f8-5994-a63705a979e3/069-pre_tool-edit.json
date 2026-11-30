@@ -1,0 +1,32 @@
+{
+  "seq": 69,
+  "received_at": "2026-11-30T12:38:10.528078+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "SYP8VEPeC",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/tests/test_cli.py",
+      "old_string": [
+        "    main([\"export\", \"--file\", f, \"--out\", out])",
+        "",
+        "    monkeypatch.setattr(\"builtins.input\", lambda prompt=\"\": \"\")",
+        "    assert main([\"replay\", out]) == 0",
+        "    text = capsys.readouterr().out"
+      ],
+      "new_string": [
+        "    main([\"export\", \"--file\", f, \"--out\", out])",
+        "    capsys.readouterr()  # drain the output of the setup commands",
+        "",
+        "    monkeypatch.setattr(\"builtins.input\", lambda prompt=\"\": \"\")",
+        "    assert main([\"replay\", out]) == 0",
+        "    text = capsys.readouterr().out"
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "seq": 52,
+  "received_at": "2026-11-30T12:36:45.093713+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "wWaIcmzcQ",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/mcp_server/server.py",
+      "old_string": [
+        "    session = _require_session(game_id)",
+        "    return analysis.threats(session.game)",
+        "",
+        "",
+        "def main() -> None:"
+      ],
+      "new_string": [
+        "    session = _require_session(game_id)",
+        "    return analysis.threats(session.game)",
+        "",
+        "",
+        "@mcp.tool()",
+        "def export_game(game_id: str, path: str | None = None) -> dict:",
+        "    \"\"\"Export a game (ongoing or finished) as a JSON-serializable dict: format",
+        "    tag and version, the moves as notation strings, the result, and the full",
+        "    game state. With `path`, the export is also written to that JSON file —",
+        "    load it back with checkers.engine.history.load_game() or the CLI's",
+        "    'replay' command.\"\"\"",
+        "    session = _require_session(game_id)",
+        "    if path:",
+        "        return history.save_game(session.game, path)",
+        "    return history.export_game(session.game)",
+        "",
+        "",
+        "def main() -> None:"
+      ]
+    }
+  }
+}

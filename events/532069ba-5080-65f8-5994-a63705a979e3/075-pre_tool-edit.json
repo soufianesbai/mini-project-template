@@ -1,0 +1,22 @@
+{
+  "seq": 75,
+  "received_at": "2026-11-30T12:38:22.977666+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "AN71DoHYO",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/tests/test_cli.py",
+      "old_string": "    assert text.count(\"a  b  c  d  e  f  g  h\") == 3  # initial board + one per move",
+      "new_string": [
+        "    # initial board + one per move; each drawn board has two header lines",
+        "    assert text.count(\"a  b  c  d  e  f  g  h\") == 2 * 3"
+      ]
+    }
+  }
+}

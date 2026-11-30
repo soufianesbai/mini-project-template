@@ -1,1 +1,4 @@
-"""Pure game-logic engine for English draughts. No I/O in this package."""
+"""Pure game-logic engine for English draughts.
+
+history.py is the only module with I/O: it exports/imports games as JSON files.
+"""
