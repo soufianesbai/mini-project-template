@@ -1,0 +1,34 @@
+{
+  "seq": 192,
+  "received_at": "2026-11-30T12:32:01.345585+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/90fe3297-8de3-3350-7e58-8a17110e5ed0",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "D7hoyXqKV",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/web/static/js/ui.js",
+      "old_string": [
+        "  const soundBtn = document.getElementById('btn-sound');",
+        "  soundBtn.addEventListener('click', () => {",
+        "    soundOn = !soundOn;",
+        "    soundBtn.textContent = soundOn ? '🔊' : '🔇';",
+        "    if (soundOn) playClick();",
+        "  });"
+      ],
+      "new_string": [
+        "  const soundBtn = document.getElementById('btn-sound');",
+        "  soundBtn.innerHTML = ICON_ON;",
+        "  soundBtn.addEventListener('click', () => {",
+        "    soundOn = !soundOn;",
+        "    soundBtn.innerHTML = soundOn ? ICON_ON : ICON_OFF;",
+        "    if (soundOn) playClick();",
+        "  });"
+      ]
+    }
+  }
+}

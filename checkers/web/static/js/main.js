@@ -5,7 +5,7 @@
 
 import { postJson, fetchLegalMoves, squareName, colorOf, notationOf } from './api.js';
 import { state } from './state.js';
-import { renderAll, renderCoords, setStatus } from './render.js';
+import { renderAll, renderCoords, setStatus, toActual } from './render.js';
 import { initUi, playClick } from './ui.js';
 
 async function refreshMoves() {
@@ -41,9 +41,10 @@ async function maybeBotMove() {
   }
 }
 
-async function onSquareClick(row, col) {
+async function onSquareClick(dispI, dispJ) {
   if (!state.view || state.view.game.status !== 'ongoing') return;
   if (state.view.vs_bot && state.view.game.turn !== state.view.human_color) return; // wait for the bot
+  const { row, col } = toActual(dispI, dispJ); // display coords -> board coords
   const name = squareName(row, col);
   if (state.selected) {
     const move = state.legalMoves.find(

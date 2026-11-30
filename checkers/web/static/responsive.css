@@ -5,20 +5,20 @@
 
 @media (max-width: 700px) {
   .layout {
-    padding: 8px 6px 18px;
+    padding: 8px 4px 16px;
     gap: 6px;
   }
 
   .scene {
-    padding: 18px 4px 6px;
+    padding: 12px 4px 4px;
     perspective: 900px;
   }
 
   .board-frame {
-    /* 8 * 9.2vw ≈ 74vw + labels/padding ≈ fits down to ~320px screens */
-    --sq: clamp(26px, min(9.2vw, 7vh), 62px);
-    gap: calc(var(--sq) * 0.08);
-    padding: calc(var(--sq) * 0.22);
+    /* 8 * 10.6vw ≈ 85vw + labels/padding ≈ fits down to ~320px screens */
+    --sq: clamp(28px, min(10.6vw, 7.5vh), 78px);
+    gap: calc(var(--sq) * 0.07);
+    padding: calc(var(--sq) * 0.18);
   }
 
   .board-tilt {

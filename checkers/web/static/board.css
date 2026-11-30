@@ -10,7 +10,7 @@
 .scene {
   perspective: 1100px;
   perspective-origin: 50% 18%;
-  padding: 26px 8px 10px;
+  padding: 16px 8px 4px;
   max-width: 100%;
 }
 
@@ -23,7 +23,7 @@
 /* --- light wood frame with coordinates on all four edges -------------------- */
 
 .board-frame {
-  --sq: clamp(30px, min(10vw, 7.5vh), 62px);
+  --sq: clamp(32px, min(11.5vw, 8.5vh), 78px);
   display: grid;
   grid-template-areas:
     '. top .'

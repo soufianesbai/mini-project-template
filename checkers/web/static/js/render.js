@@ -2,19 +2,36 @@
 // status, pieces-left score and move history. The last-move-* classes
 // color-code the last played move (yellow start, red captured squares, green
 // destination) — keep them in sync with board.css.
+//
+// The board is drawn from the human's side: when the human plays black the
+// display is flipped so black pieces sit at the bottom (near the player).
 
-import { FILES, squareName, colorOf, notationOf } from './api.js';
+import { FILES, squareName, parseSquare, colorOf, notationOf } from './api.js';
 import { state, getLastMove } from './state.js';
 
+// True when the display must be flipped (human plays black, whose pieces sit
+// on rows 0-2 of the board array, i.e. at the bottom once flipped).
+export function flipped() {
+  return !state.view || state.view.human_color === 'black';
+}
+
+// Display (i, j) -> actual board (row, col).
+export function toActual(i, j) {
+  return flipped() ? { row: 7 - i, col: 7 - j } : { row: i, col: j };
+}
+
 export function renderAll() {
+  state.flip = flipped();
+  renderCoords();
   renderBoard();
   renderStatus();
   renderScore();
   renderHistory();
 }
 
-// Coordinates on the frame: files a..h on the top and bottom edges, ranks
-// 8..1 on the left and right edges. Static, so this only runs once.
+// Coordinates on the frame: files on the top/bottom edges, ranks on the
+// left/right edges — reversed when the board is flipped, so they always
+// match the squares next to them.
 export function renderCoords() {
   const top = document.getElementById('labels-top');
   const bottom = document.getElementById('labels-bottom');
@@ -26,13 +43,16 @@ export function renderCoords() {
     s.textContent = text;
     el.appendChild(s);
   };
-  for (const file of FILES) {
+  const flip = flipped();
+  const files = flip ? [...FILES].reverse() : [...FILES];
+  for (const file of files) {
     span(top, file);
     span(bottom, file);
   }
-  for (let row = 0; row < 8; row++) {
-    span(left, String(8 - row));
-    span(right, String(8 - row));
+  for (let i = 0; i < 8; i++) {
+    const rank = String(flip ? i + 1 : 8 - i);
+    span(left, rank);
+    span(right, rank);
   }
 }
 
@@ -45,8 +65,9 @@ function renderBoard() {
       .map((m) => m.path[m.path.length - 1])
   );
   const lastMove = getLastMove();
-  for (let row = 0; row < 8; row++) {
-    for (let col = 0; col < 8; col++) {
+  for (let i = 0; i < 8; i++) {
+    for (let j = 0; j < 8; j++) {
+      const { row, col } = toActual(i, j);
       const name = squareName(row, col);
       const cell = document.createElement('div');
       cell.className = 'square ' + ((row + col) % 2 === 1 ? 'dark' : 'light');
@@ -75,8 +96,8 @@ function renderBoard() {
         piece.className = 'piece ' + colorOf(symbol) + (isKing ? ' king' : '');
         cell.appendChild(piece);
       }
-      // clicks hit transformed (tilted) squares natively
-      cell.addEventListener('click', () => window.checkers.onSquareClick(row, col));
+      // clicks hit transformed (tilted) squares natively; pass display coords
+      cell.addEventListener('click', () => window.checkers.onSquareClick(i, j));
       boardEl.appendChild(cell);
     }
   }
