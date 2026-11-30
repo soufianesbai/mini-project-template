@@ -6,9 +6,9 @@ from dataclasses import dataclass, field
 from enum import Enum
 
 from . import rules
-from .board import Board
+from .board import SIZE, Board
 from .moves import Move
-from .pieces import Color
+from .pieces import Color, Piece
 
 #: Draw after this many moves per side without a capture or a man moving.
 DRAW_MOVES_PER_SIDE = 40
@@ -80,3 +80,47 @@ class Game:
             )
         elif self.halfmove_clock >= 2 * DRAW_MOVES_PER_SIDE:
             self.status = GameStatus.DRAW
+
+    def to_dict(self) -> dict:
+        """JSON-serializable state: board as 8 strings of piece symbols ('.' for
+        empty), turn, status, draw clock, and the move history."""
+        rows = [
+            "".join(
+                piece.symbol if (piece := self.board.get(row, col)) is not None else "."
+                for col in range(SIZE)
+            )
+            for row in range(SIZE)
+        ]
+        return {
+            "board": rows,
+            "turn": self.turn.value,
+            "status": self.status.value,
+            "halfmove_clock": self.halfmove_clock,
+            "history": [move.to_dict() for move in self.history],
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> Game:
+        """Rebuild a Game from to_dict() output. Raises ValueError on bad input."""
+        rows = data["board"]
+        if (
+            not isinstance(rows, list)
+            or len(rows) != SIZE
+            or any(not isinstance(row, str) or len(row) != SIZE for row in rows)
+        ):
+            raise ValueError("board must be 8 strings of 8 squares")
+        board = Board()
+        for row, chars in enumerate(rows):
+            for col, char in enumerate(chars):
+                if char != ".":
+                    board.set(row, col, Piece.from_symbol(char))
+        clock = data["halfmove_clock"]
+        if not isinstance(clock, int) or clock < 0:
+            raise ValueError("halfmove_clock must be a non-negative integer")
+        return cls(
+            board=board,
+            turn=Color(data["turn"]),
+            history=[Move.from_dict(m) for m in data["history"]],
+            status=GameStatus(data["status"]),
+            halfmove_clock=clock,
+        )

@@ -44,3 +44,15 @@ def test_piece_is_immutable():
     piece = Piece.man(Color.RED)
     with pytest.raises(AttributeError):
         piece.is_king = True  # type: ignore[misc]
+
+
+def test_from_symbol():
+    assert Piece.from_symbol("r") == Piece.man(Color.RED)
+    assert Piece.from_symbol("R") == Piece(Color.RED, is_king=True)
+    assert Piece.from_symbol("b") == Piece.man(Color.BLACK)
+    assert Piece.from_symbol("B") == Piece(Color.BLACK, is_king=True)
+    with pytest.raises(ValueError):
+        Piece.from_symbol("x")
+    # symbol and from_symbol are inverses
+    for piece in (Piece.man(Color.RED), Piece(Color.BLACK, is_king=True)):
+        assert Piece.from_symbol(piece.symbol) == piece

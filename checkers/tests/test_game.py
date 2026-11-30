@@ -1,4 +1,6 @@
-"""Tests for the Game state: turns, history, end-of-game detection, draw rule."""
+"""Tests for the Game state: turns, history, end-of-game, draw rule, serialization."""
+
+import json
 
 import pytest
 
@@ -190,3 +192,72 @@ def test_king_move_increments_draw_clock():
     game = Game(board=board, turn=Color.BLACK, halfmove_clock=5)
     game.play(Move.quiet((4, 3), (3, 2)))
     assert game.halfmove_clock == 6
+
+
+# --- serialization (to_dict / from_dict) -------------------------------------
+
+
+def test_to_dict_is_json_serializable():
+    data = Game().to_dict()
+    json.dumps(data)
+    assert data["turn"] == "black"
+    assert data["status"] == "ongoing"
+    assert data["halfmove_clock"] == 0
+    assert data["history"] == []
+    assert data["board"][0] == ".b.b.b.b"
+    assert data["board"][7] == ".r.r.r.r"
+    assert len(data["board"]) == 8 and all(len(row) == 8 for row in data["board"])
+
+
+def test_roundtrip_new_game():
+    game = Game()
+    assert Game.from_dict(json.loads(json.dumps(game.to_dict()))) == game
+
+
+def test_roundtrip_after_moves_with_capture():
+    game = Game(
+        board=board_with(
+            [
+                (2, 3, Piece.man(Color.BLACK)),
+                (3, 2, Piece.man(Color.RED)),
+                (3, 4, Piece.man(Color.RED)),
+            ]
+        ),
+        turn=Color.BLACK,
+    )
+    game.play(Move.jump((2, 3), (4, 1), (3, 2)))
+    game.play(find_move(game, (3, 4), (2, 5)))
+    clone = Game.from_dict(json.loads(json.dumps(game.to_dict())))
+    assert clone == game
+    assert clone.history == game.history
+    assert clone.board == game.board
+    assert clone.status is GameStatus.ONGOING
+
+
+def test_roundtrip_terminal_game():
+    game = Game(
+        board=board_with(
+            [(2, 3, Piece.man(Color.BLACK)), (3, 2, Piece.man(Color.RED))]
+        ),
+        turn=Color.BLACK,
+    )
+    game.play(Move.jump((2, 3), (4, 1), (3, 2)))
+    clone = Game.from_dict(game.to_dict())
+    assert clone.status is GameStatus.BLACK_WINS
+    assert clone == game
+
+
+def test_from_dict_rejects_bad_input():
+    data = Game().to_dict()
+    bad_board = dict(data, board=["........"] * 8)
+    with pytest.raises(ValueError):
+        Game.from_dict(bad_board)  # wrong row length
+    bad_symbol = dict(data, board=["........"] * 7 + [".x......"])
+    with pytest.raises(ValueError):
+        Game.from_dict(bad_symbol)
+    with pytest.raises(ValueError):
+        Game.from_dict(dict(data, turn="green"))
+    with pytest.raises(ValueError):
+        Game.from_dict(dict(data, status="maybe"))
+    with pytest.raises(ValueError):
+        Game.from_dict(dict(data, halfmove_clock=-1))

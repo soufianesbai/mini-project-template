@@ -47,6 +47,14 @@ class Piece:
             return "R" if self.is_king else "r"
         return "B" if self.is_king else "b"
 
+    @classmethod
+    def from_symbol(cls, symbol: str) -> Piece:
+        """Inverse of `symbol`: 'r'/'R' red man/king, 'b'/'B' black man/king."""
+        if symbol not in ("r", "R", "b", "B"):
+            raise ValueError(f"invalid piece symbol: {symbol!r}")
+        color = Color.RED if symbol in ("r", "R") else Color.BLACK
+        return cls(color, is_king=symbol.isupper())
+
     def promoted(self) -> Piece:
         """Return the kinged version of this piece."""
         return Piece(self.color, is_king=True)

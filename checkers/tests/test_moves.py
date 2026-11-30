@@ -1,5 +1,7 @@
 """Tests for the Move representation."""
 
+import json
+
 import pytest
 
 from checkers.engine.moves import Move
@@ -35,3 +37,17 @@ def test_invalid_moves():
         Move((0, 0), ())  # no landing square
     with pytest.raises(ValueError):
         Move((0, 0), ((2, 1), (4, 0)), ((3, 0),))  # two jumps, one capture
+
+
+def test_move_dict_roundtrip():
+    move = Move.jump((4, 3), (6, 1), (5, 2)).extended((4, 3), (3, 2))
+    data = move.to_dict()
+    json.dumps(data)
+    assert data == {
+        "start": "d4",
+        "path": ["b2", "d4"],
+        "captures": ["c3", "c5"],
+    }
+    assert Move.from_dict(data) == move
+    quiet = Move.quiet((5, 0), (4, 1))
+    assert Move.from_dict(json.loads(json.dumps(quiet.to_dict()))) == quiet

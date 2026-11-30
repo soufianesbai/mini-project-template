@@ -1,0 +1,45 @@
+{
+  "seq": 190,
+  "received_at": "2026-11-30T08:56:02.482417+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "S9Lv4aFj4",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/tests/test_moves.py",
+      "old_string": [
+        "def test_invalid_moves():",
+        "    with pytest.raises(ValueError):",
+        "        Move((0, 0), ())  # no landing square",
+        "    with pytest.raises(ValueError):",
+        "        Move((0, 0), ((2, 1), (4, 0)), ((3, 0),))  # two jumps, one capture"
+      ],
+      "new_string": [
+        "def test_invalid_moves():",
+        "    with pytest.raises(ValueError):",
+        "        Move((0, 0), ())  # no landing square",
+        "    with pytest.raises(ValueError):",
+        "        Move((0, 0), ((2, 1), (4, 0)), ((3, 0),))  # two jumps, one capture",
+        "",
+        "",
+        "def test_move_dict_roundtrip():",
+        "    move = Move.jump((4, 3), (6, 1), (5, 2)).extended((4, 3), (3, 2))",
+        "    data = move.to_dict()",
+        "    json.dumps(data)",
+        "    assert data == {",
+        "        \"start\": \"d4\",",
+        "        \"path\": [\"b2\", \"d4\"],",
+        "        \"captures\": [\"c3\", \"c5\"],",
+        "    }",
+        "    assert Move.from_dict(data) == move",
+        "    quiet = Move.quiet((5, 0), (4, 1))",
+        "    assert Move.from_dict(json.loads(json.dumps(quiet.to_dict()))) == quiet"
+      ]
+    }
+  }
+}

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .board import square_name
+from .board import parse_square, square_name
 
 #: A square on the board, as (row, col).
 Square = tuple[int, int]
@@ -57,6 +57,23 @@ class Move:
         """Algebraic notation: 'a3-b4' quiet, 'd4xb2' jump, 'd4xb2xd8' multi-jump."""
         sep = "x" if self.is_capture else "-"
         return sep.join(square_name(r, c) for r, c in (self.start, *self.path))
+
+    def to_dict(self) -> dict:
+        """JSON-serializable form: square names for start, landings, captures."""
+        return {
+            "start": square_name(*self.start),
+            "path": [square_name(*s) for s in self.path],
+            "captures": [square_name(*s) for s in self.captures],
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> Move:
+        """Inverse of to_dict(). Raises ValueError/KeyError on bad input."""
+        return cls(
+            parse_square(data["start"]),
+            tuple(parse_square(s) for s in data["path"]),
+            tuple(parse_square(s) for s in data["captures"]),
+        )
 
     def __str__(self) -> str:
         return self.notation()

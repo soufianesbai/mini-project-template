@@ -1,0 +1,18 @@
+{
+  "seq": 197,
+  "received_at": "2026-11-30T08:56:04.574130+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1ego2Jz1E",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv run pytest -q 2>&1 | tail -2 && git add -A && git commit -m \"Engine: to_dict/from_dict JSON serialization for Game, Move and Piece\" && git push origin main && git log --oneline -4 && git status --short --branch"
+    }
+  }
+}
