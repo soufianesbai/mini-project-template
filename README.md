@@ -88,6 +88,36 @@ Then open http://127.0.0.1:8000 — the web UI is served at `/`, and the JSON
 API lives under `/games...` (see `checkers/api/routes.py`). Run the tests
 with `uv run pytest`.
 
+## Playing via MCP (e.g. from Vibe)
+
+The MCP server (`checkers/mcp_server/server.py`, stdio transport, official
+`mcp` Python SDK) exposes the engine as agent-callable tools:
+`new_game` (color, vs_bot, bot_depth), `get_state` (includes a text drawing of
+the board), `legal_moves`, `play_move` (notation like `c3-d4` / `c3xe5xg7`),
+and `bot_move`. It reuses the same engine and in-memory session store as the
+HTTP API. Run it directly with `uv run checkers-mcp`.
+
+Register it in Vibe from the project root:
+
+```bash
+vibe mcp add checkers --transport stdio --command uv --arg run --arg checkers-mcp
+```
+
+or equivalently add it to `~/.vibe/config.toml` (user scope) or
+`.vibe/config.toml` (project scope; the folder must be trusted):
+
+```toml
+[[mcp_servers]]
+name = "checkers"
+transport = "stdio"
+command = "uv"
+args = ["run", "checkers-mcp"]
+```
+
+In a Vibe session the tools then appear as `mcp_checkers.*` — e.g. "start a
+game with `mcp_checkers.new_game` as red against the bot at depth 4, then play
+`c3-d4` and let the bot answer with `mcp_checkers.bot_move`".
+
 ## Dev notes
 
 - Python project; tests with `pytest`. No game code yet — this README is the plan.
