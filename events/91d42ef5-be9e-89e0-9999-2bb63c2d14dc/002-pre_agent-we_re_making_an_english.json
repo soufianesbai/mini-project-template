@@ -1,0 +1,19 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-30T08:34:34.838924+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-727f0591d4f0dc166e6cfb5397997b0c",
+    "prompt": [
+      "we're making an english checkers game (8x8) in python. humans should be able to play it through a web ui, and an AI agent should be able to play through an MCP server and a CLI.",
+      "",
+      "before writing any code, rewrite the README.md with the project plan: game rules, planned architecture (game engine, bot, API, web UI, MCP server, CLI, tests) and a roadmap split into small steps. no code yet. when you're done, git add -A, commit and push."
+    ]
+  }
+}

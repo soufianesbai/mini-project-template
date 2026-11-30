@@ -1,0 +1,17 @@
+{
+  "seq": 10,
+  "received_at": "2026-11-30T08:35:21.116796+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:10:tDuSLQRYP:0:tool:0",
+    "tool_input": {
+      "query": "English draughts rules men capture backward or forward only kings wikipedia"
+    }
+  }
+}

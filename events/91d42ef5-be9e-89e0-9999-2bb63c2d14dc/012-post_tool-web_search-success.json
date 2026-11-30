@@ -1,0 +1,351 @@
+{
+  "seq": 12,
+  "received_at": "2026-11-30T08:35:26.605271+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "connector_web_search.web_search",
+    "tool_call_id": "typescript:10:tDuSLQRYP:0:tool:0",
+    "tool_input": {
+      "query": "English draughts rules men capture backward or forward only kings wikipedia"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "7Ilh4P5k": {
+        "can_open": true,
+        "date": null,
+        "description": "In English draughts <strong>men can only capture forwards</strong>, but in international draughts they may also capture (diagonally) backwards. When men reach the crownhead or kings row (the farthest row forward), they become kings, marked by placing an additional piece on top of the first, and acquire additional ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/hyyjsZT9wukoLu3KDo0_T0UJtpmXhokDHzMzgrZYJ6o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvY2RlNzEzYjZj/NTQ5MTQ5MGI5NjAy/MzAxMzA0ZDkzYzZh/MTJjOTRjZWQxYmIw/NjlhNThhMjBkZmFm/OWYxNDgwMy9kbGFi/LmVwZmwuY2gv",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 5,
+        "snippets": [
+          "In English draughts men can only capture forwards, but in international draughts they may also capture (diagonally) backwards. When men reach the crownhead or kings row (the farthest row forward), they become kings, marked by placing an additional piece on top of the first, and acquire additional powers including the ability to move backwards (and capture backwards, in variants in which they cannot already do so).",
+          "This is the most popular variant of draughts, so popular that it justifies the opinion that if chess is the king of all games, then draughts is his prime minister. ... English draughts - Also called American checkers or \"straight checkers\". It is played on an 8×8 board with 12 pieces on each side. Black (the darker colour) moves first. Men (the uncrowned pieces) can only move and capture forward.",
+          "(As with men, a king may make successive jumps in a single turn provided that each is a capture.) This rule, known as flying kings, is not used in English draughts, in which a king's only advantage over a man is the ability to move and capture backwards as well as forwards.",
+          "If there are still more sequences, one has to capture the sequence that has a king first. The board is mirrored (the left side is flipped to the right side and vice versa). It is mainly played in Italy, and some Northern African countries. In Turkish draughts (a common form of checkers in the Middle-East, known as Dama), played on an 8×8 board, pieces move straight forward or sideways, and capture by jumping over an enemy piece."
+        ],
+        "source": "brave",
+        "title": "Draughts",
+        "url": "https://dlab.epfl.ch/wikispeedia/wpcd/wp/d/Draughts.htm"
+      },
+      "9Qb2MpN7": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>In English draughts men can capture only forward</strong>, but in international draughts they may also capture (diagonally) backwards. When a man reaches the crownhead or kings row (the farthest row forward), it becomes a king, and is marked by placing an additional piece on top of the first man, and ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/aqlpfVJSW95OWQpmwdJEOqXLgXyDVPFMI-JE6TnCOrw/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYzUyODYzMGY5/YWViZDkwYzZmOTFk/ODE4OWQ4NzU4N2Vm/ODFlM2MxNjBlNDhi/N2YyM2VjMWFmMGI0/ZDZiNGVkMS9kY3lm/LndvcmxkcG9zc2li/bGUub3JnLw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 8,
+        "snippets": [
+          "In English draughts men can capture only forward, but in international draughts they may also capture (diagonally) backwards. When a man reaches the crownhead or kings row (the farthest row forward), it becomes a king, and is marked by placing an additional piece on top of the first man, and acquire additional powers including the ability to move backwards (and capture backwards, in variants in which they cannot already do so).",
+          "Flying kings are not used in English draughts, in which a king's only advantage over a man is the ability to move and capture backwards as well as forwards. In most non-English languages (except those that acquired the game from English speakers), draughts is called dames, damas, or a similar term that refers to ladies. Men are usually called stones, pieces, or some similar term that does not imply a gender; men promoted to kings are called dames or ladies instead.",
+          "As with non-king men, a king may make successive jumps in a single turn provided that each jump captures an opponent man or king. In international draughts, with the flying kings rule kings can move as far as they want along unblocked diagonals. This move can (but need not) end by a capture in the usual way, jumping over an opposing piece to an adjacent unoccupied square. Since captured pieces remain on the board until the turn is complete, with flying kings it is possible for a king to reach a position where he is blocked from moving further by a piece he has just captured.",
+          "Philosophy shogi checkers is a variant on a 9x9 board, game ending with capturing opponent's king. Invented by Inoue Enryō and described in Japanese book in 1890. Dameo is a variant played on a 8x8 board, that was invented by Christian Freeling in 2000. The rules for the movement and capturing are similar to those of Armenian draughts."
+        ],
+        "source": "brave",
+        "title": "Draughts",
+        "url": "https://dcyf.worldpossible.org/rachel/modules/wikipedia_for_schools/wp/d/Draughts.htm"
+      },
+      "EMYaSJ5B": {
+        "can_open": true,
+        "date": null,
+        "description": "<strong>In English draughts men can capture only forward</strong>, but in international draughts they may also capture (diagonally) backwards. When a man reaches the crownhead or kings row (the farthest row forward), it becomes a king, and is marked by placing an additional piece on top of the first man, and ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/JMYJ6_ilqQK0pcElR862KUzTRut9uAgAlppjcBbrsp4/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNTNhMDA3Mzkx/OTU2NDc3YTE3YjZi/M2FmZThmNTQ1NWEw/MmUxZGRhNDFhZThm/NmQ5YjE3YzViMGIy/Nzg5MWVkNC9zb2xh/cnNwZWxsLWRscy5z/ZmlzLmFzdS5lZHUv",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 6,
+        "snippets": [
+          "In English draughts men can capture only forward, but in international draughts they may also capture (diagonally) backwards. When a man reaches the crownhead or kings row (the farthest row forward), it becomes a king, and is marked by placing an additional piece on top of the first man, and acquire additional powers including the ability to move backwards (and capture backwards, in variants in which they cannot already do so).",
+          "Flying kings are not used in English draughts, in which a king's only advantage over a man is the ability to move and capture backwards as well as forwards. In most non-English languages (except those that acquired the game from English speakers), draughts is called dames, damas, or a similar term that refers to ladies. Men are usually called stones, pieces, or some similar term that does not imply a gender; men promoted to kings are called dames or ladies instead.",
+          "As with non-king men, a king may make successive jumps in a single turn provided that each jump captures an opponent man or king. In international draughts, with the flying kings rule kings can move as far as they want along unblocked diagonals. This move can (but need not) end by a capture in the usual way, jumping over an opposing piece to an adjacent unoccupied square. Since captured pieces remain on the board until the turn is complete, with flying kings it is possible for a king to reach a position where he is blocked from moving further by a piece he has just captured.",
+          "Philosophy shogi checkers is a variant on a 9x9 board, game ending with capturing opponent's king. Invented by Inoue Enryō and described in Japanese book in 1890. Dameo is a variant played on a 8x8 board, that was invented by Christian Freeling in 2000. The rules for the movement and capturing are similar to those of Armenian draughts."
+        ],
+        "source": "brave",
+        "title": "Draughts",
+        "url": "https://solarspell-dls.sfis.asu.edu/mea/wikipedia/wp/d/Draughts.htm"
+      },
+      "LUt1fHDO": {
+        "can_open": true,
+        "date": null,
+        "description": "There are two different ways to move in <strong>English</strong> <strong>draughts</strong>: Simple move: A simple move consists of moving a piece one square diagonally to an adjacent unoccupied dark square. Uncrowned pieces can move diagonally <strong>forward</strong> <strong>only</strong>; <strong>kings</strong> can move in any diagonal direction. Jump: A jump consists of moving a piece that is diagonally adjacent an opponent&#x27;s piece, to an empty square immediately beyond it in the same direction (thus &quot;jumping over&quot; the opponent&#x27;s piece front and back ). <strong>Men</strong> ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/m6XxME4ek8DGIUcEPCqjRoDjf2e54EwL9pQzyzogLYk/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNjQwNGZhZWY0/ZTQ1YWUzYzQ3MDUw/MmMzMGY3NTQ0ZjNj/NDUwMDk5ZTI3MWRk/NWYyNTM4N2UwOTE0/NTI3ZDQzNy9lbi53/aWtpcGVkaWEub3Jn/Lw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 1,
+        "snippets": [
+          "There are two different ways to move in English draughts: Simple move: A simple move consists of moving a piece one square diagonally to an adjacent unoccupied dark square. Uncrowned pieces can move diagonally forward only; kings can move in any diagonal direction. Jump: A jump consists of moving a piece that is diagonally adjacent an opponent's piece, to an empty square immediately beyond it in the same direction (thus \"jumping over\" the opponent's piece front and back ). Men can jump diagonally forward only; kings can jump in any diagonal direction.",
+          "If a man moves into the kings row on the opponent's side of the board, it is crowned as a king and gains the ability to move both forward and backward. If a man moves into the kings row or if it jumps into the kings row, the current move terminates; the piece is crowned as a king but cannot jump back out as in a multi-jump until the next move. A player wins by capturing all of the opponent's pieces or by leaving the opponent with no legal move.",
+          "Draughts (British English) or checkers (American English), also called straight checkers or chequers, is a form of the strategy board game checkers (or draughts). It is played on an 8×8 checkerboard with 12 pieces per side. The pieces move and capture diagonally forward, until they reach the opposite end of the board, when they are crowned and can thereafter move and capture both backward and forward.",
+          "Huffing does not appear in the official rules of the World Checkers Draughts Federation, of which the American Checker Federation and English Draughts Association are members. Two common rule variants, not recognised by player associations, are: Capturing with a king precedes capturing with a man.",
+          "The men's World Championship in English draughts dates to the 1840s, predating the men's Draughts World Championship, the championship for men in International draughts, by several decades. Noted world champions include Andrew Anderson, James Wyllie, Robert Martins, Robert D. Yates, James Ferrie, Alfred Jordan, Newell W. Banks, Robert Stewart, Asa Long, Walter Hellman, Marion Tinsley, Derek Oldbury, Ron King, Michele Borghetti, Alex Moiseyev, Lubabalo Kondlo, Sergio Scarpetta, Patricia Breen, and Amangul Durdyyeva."
+        ],
+        "source": "brave",
+        "title": "English draughts - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/English_draughts"
+      },
+      "R1TmDx2p": {
+        "can_open": true,
+        "date": null,
+        "description": "The pieces move and capture diagonally. <strong>They may only move forward until they reach the opposite end of the board, when they are &quot;crowned&quot; or &quot;kinged&quot; and may henceforth move and capture both backward and forward</strong>.",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/lIrfpaoQd4NnaeJifSBOaqqk2rK2bM_MRuJSMZGjE6o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYjJjZjFkNDVl/NjFjODg3MjkzN2I3/OWNlZDQ3M2Y4ZmZj/ZDg4YzA4ZmE5MWM5/ZGIzYmE1ZTc2NmM2/ZDZiNjg0Yi9lbi1h/Y2FkZW1pYy5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://en-academic.com/images/Logo_social_en.png?3"
+        },
+        "rank": 9,
+        "snippets": [
+          "Unlike international draughts, it is played on an eight by eight squared board (with sixty-four total squares) with twelve pieces on each side. The pieces move and capture diagonally. They may only move forward until they reach the opposite end of the board, when they are \"crowned\" or \"kinged\" and may henceforth move and capture both backward and forward.",
+          "A jump is a move from a square diagonally adjacent to one of the opponent's pieces to an empty square immediately and directly on the opposite side of the opponent's square, thus \"jumping directly over\" the square containing the opponent's piece. An uncrowned piece may only jump diagonally forwards, kings may jump diagonally backwards. A piece that is jumped is captured and removed from the board.",
+          "The jumping sequence chosen does not necessarily have to be the one that would have resulted in the most captures; however, one must make all available captures in the chosen sequence. Any piece, whether it is a king or not, can jump a king. Kings - If a player's piece moves into the kings row on the opposing player's side of the board, that piece is said to be \"crowned\" (or often \"kinged\" in the U.S.), becoming a \"king\" and gaining the ability to move both forwards and backwards.",
+          "A piece is normally \"crowned\" by placing a second piece on top of it; some sets have pieces with a crown molded, engraved or painted on one side, allowing the player to simply turn the piece over or to place the crown-side up on the crowned piece, further differentiating Kings from ordinary pieces. How the game ends - A player wins by capturing all of the opposing player's pieces or by leaving the opposing player with no legal moves. The game ends in a draw, if neither side can force a win. A standard American Checkers Federation set. Smooth red and white 1.25 inch (32 mm) pieces, green and buff 2 inch (51 mm) squares. In tournament English draughts, a variation called three-move restriction is preferred."
+        ],
+        "source": "brave",
+        "title": "English draughts",
+        "url": "https://en-academic.com/dic.nsf/enwiki/1011687"
+      },
+      "RzYr5L0t": {
+        "can_open": true,
+        "date": null,
+        "description": "Multiple enemy pieces can be <strong>captured</strong> in a single turn provided this is done by successive jumps made by a single piece; the jumps do not need to be on the same diagonal direction and may &quot;zigzag&quot; (change direction). In American checkers and Spanish <strong>draughts</strong>, <strong>men</strong> can jump <strong>only</strong> <strong>forwards</strong>; in international <strong>draughts</strong> and Russian <strong>draughts</strong>, <strong>men</strong> can jump both <strong>forwards</strong> <strong>and</strong> <strong>backwards</strong>. When a man reaches the farthest row <strong>forward</strong>, known as the <strong>kings</strong> ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/m6XxME4ek8DGIUcEPCqjRoDjf2e54EwL9pQzyzogLYk/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvNjQwNGZhZWY0/ZTQ1YWUzYzQ3MDUw/MmMzMGY3NTQ0ZjNj/NDUwMDk5ZTI3MWRk/NWYyNTM4N2UwOTE0/NTI3ZDQzNy9lbi53/aWtpcGVkaWEub3Jn/Lw",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": null
+        },
+        "rank": 3,
+        "snippets": [
+          "Multiple enemy pieces can be captured in a single turn provided this is done by successive jumps made by a single piece; the jumps do not need to be on the same diagonal direction and may \"zigzag\" (change direction). In American checkers and Spanish draughts, men can jump only forwards; in international draughts and Russian draughts, men can jump both forwards and backwards. When a man reaches the farthest row forward, known as the kings row or crown head, it becomes a king.",
+          "The king has additional powers, namely the ability to move any amount of squares at a time (in international checkers), move backwards and, in variants where men cannot already do so, capture backwards. Like a man, a king can make successive jumps in a single turn, provided that each jump captures an enemy piece. In international draughts, kings can move any number of squares, forward or backward.",
+          "The game called Polish Draughts (French: le jeu de dames à la polonaise) emerged around 1700, though its origin story contains questionable elements. According to popular legend, the variant was invented in Paris around 1723 when a Polish courtier and a French officer expanded the board to 10×10 squares and introduced several refinements like backward capture, the long king, and mandatory majority capture (when multiple capturing sequences exist, players must choose the one capturing the most pieces).",
+          "Loca: A checkers variant with pieces, including men, that move short but capture long. By Christian Freeling (2020). Philosophy shogi checkers: A variant on a 9×9 board, game ending with capturing opponent's king. Invented by Inoue Enryō and described in Japanese book in 1890. Suicide checkers (also called Anti-Checkers, Giveaway Checkers or Losing Draughts): A variant where the objective of each player is to lose all of their pieces.",
+          "Modern draughts players consider compulsory capture fundamental, but historical evidence suggests variations existed where capture remained optional. The question of promotion—whether pieces reaching the opposite edge gained enhanced powers—similarly lacks clear documentation. Most contemporary historians believe Alquerque featured forward-only movement but debate whether promotion existed. The absence of any mention of promoted pieces in the Libro de los Juegos seems significant."
+        ],
+        "source": "brave",
+        "title": "Checkers - Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Checkers"
+      },
+      "eAijEyg6": {
+        "can_open": true,
+        "date": null,
+        "description": null,
+        "metadata": {
+          "doc_lang": "en",
+          "query_lang": "en",
+          "source": "wikipedia"
+        },
+        "rank": 2,
+        "snippets": [
+          [
+            " ",
+            "**Brazilian draughts** (or **Brazilian Checkers**) is a variant of the strategy board game draughts. Brazilian draughts follows the same rules and conventions as international draughts, the only differences are the smaller gameboard (8×8 squares instead of 10×10) and, therefore, fewer checkers per player (12 instead of 20).",
+            "",
+            "## Rules",
+            "",
+            "### Starting position",
+            "",
+            "-   The game is played on a board with 8×8 squares, alternating dark and light. The lower-leftmost square should be dark.",
+            "-   Each player has 12 pieces. In the starting position the pieces are placed on the first three rows closest to the players, only on dark squares. This leaves the two central rows empty.",
+            "",
+            "### Moves and captures",
+            "",
+            "All moves and captures are made diagonally. All references to squares refer to the dark squares only. The main differences from English draughts are: pieces can also capture backward (not only forward), the long-range moving and capturing capability of queens, and the requirement that the maximum number of pieces be captured whenever a player has capturing options.",
+            "",
+            "-   The player with the light pieces makes the first move. The two players make moves alternately.",
+            "-   Ordinary pieces move forward one square diagonally to a square that is not occupied by another piece.",
+            "-   Opposing pieces can and must be captured by jumping over the opposing piece, two squares. If one has the possibility to capture a piece then this must be done even if it is disadvantageous.",
+            "    -   If there is one unoccupied square before or behind opposing pieces then jumps multiple times over opposing pieces in a single turn forward or backward can and must be made, making angles of 90 degrees. It is compulsory to jump over as many pieces as possible. One must play with the piece that can make the maximum captures.",
+            "    -   After the piece has jumped over the opponent's piece or pieces, the jumped-over pieces are taken from the board. The men are *not* removed *during* the jumping move, only *after* the entire move is completed.",
+            "    -   The same piece may not be jumped over twice.",
+            "",
+            ""
+          ],
+          [
+            "### Crowning",
+            "",
+            "-   A piece is *crowned* if it stops on the far edge of the board at the end of its turn (that is, not if it reaches the edge but must then jump another piece backward). Another piece is placed on top of it to mark it. Crowned pieces, sometimes called *queens*, can move freely multiple steps in any direction and may jump over and hence capture an opponent piece some distance away and choose where to stop afterwards, but must still capture the maximum number of pieces possible.",
+            "",
+            "### Winning and draws",
+            "",
+            "-   A player with no valid move remaining loses. This is the case if the player either has no pieces left or if a player's pieces are obstructed from making a legal move by the pieces of the opponent.",
+            "-   A game is a draw if neither opponent has the possibility to win the game.",
+            "-   The game is considered a draw when the same position repeats itself for the third time (not necessarily consecutive), with the same player having the move each time.",
+            "",
+            "## Notation",
+            "",
+            "Square IDs for game notation",
+            "",
+            "Each of the 32 dark squares has a number (*1* through *32*). Number 29 is at the left corner seen from the player with the light pieces. Number 4 is at the left corner seen from the player with the dark pieces.",
+            "",
+            ""
+          ]
+        ],
+        "source": "wikipedia",
+        "title": "Brazilian draughts",
+        "url": "https://en.wikipedia.org/wiki/Brazilian_draughts"
+      },
+      "i94AYXyd": {
+        "can_open": true,
+        "date": null,
+        "description": "In English draughts <strong>men can only capture forwards</strong>, but in international draughts they may also capture (diagonally) backwards. When men reach the crownhead or kings row (the farthest row forward), they become kings, marked by placing an additional ...",
+        "metadata": {
+          "favicon": "https://imgs.search.brave.com/lIrfpaoQd4NnaeJifSBOaqqk2rK2bM_MRuJSMZGjE6o/rs:fit:32:32:1:0/g:ce/aHR0cDovL2Zhdmlj/b25zLnNlYXJjaC5i/cmF2ZS5jb20vaWNv/bnMvYjJjZjFkNDVl/NjFjODg3MjkzN2I3/OWNlZDQ3M2Y4ZmZj/ZDg4YzA4ZmE5MWM5/ZGIzYmE1ZTc2NmM2/ZDZiNjg0Yi9lbi1h/Y2FkZW1pYy5jb20v",
+          "lang": "en",
+          "source": "brave",
+          "thumbnail": "https://en-academic.com/images/Logo_social_en.png?3"
+        },
+        "rank": 7,
+        "snippets": [
+          "In English draughts men can only capture forwards, but in international draughts they may also capture (diagonally) backwards. When men reach the crownhead or kings row (the farthest row forward), they become kings, marked by placing an additional piece on top of the first, and acquire additional powers including the ability to move backwards (and capture backwards, in variants in which they cannot already do so).[4] As with men, a king may make successive jumps in a single turn provided that each is a capture.",
+          "Flying kings are not used in English draughts, in which a king's only advantage over a man is the ability to move and capture backwards as well as forwards. In most non-English languages (except those that acquired the game from English speakers), draughts is called dames, damas, or a similar term that refers to ladies. Men are usually called stones, pieces, or some similar term that does not imply a gender; men promoted to kings are called dames or ladies instead.",
+          "In international draughts, with the flying kings rule kings can move as far as they want along unblocked diagonals. This move can (but needn't) end by a capture in the usual way, jumping over an opposing piece to an adjacent unoccupied square. Since captured pieces remain on the board until the turn is complete, with flying kings it possible for a king to reach a position where he is blocked from moving further by a piece he has just captured.",
+          "In these languages, the queen in chess or in card games is usually called by the same term as the kings in draughts. A case in point includes the Greek terminology, in which draughts is called \"ντάμα\" (dama), which is also one term for the queen in chess (the men are known as \"pawns\")."
+        ],
+        "source": "brave",
+        "title": "Draughts",
+        "url": "https://en-academic.com/dic.nsf/enwiki/39524"
+      },
+      "pOteaVRm": {
+        "can_open": true,
+        "date": null,
+        "description": null,
+        "metadata": {
+          "doc_lang": "en",
+          "query_lang": "en",
+          "source": "wikipedia"
+        },
+        "rank": 4,
+        "snippets": [
+          [
+            "**Tanzanian draughts** (known as ***Drafti*** in Swahili) is a variant of the board game draughts (checkers) played in Tanzania. The game is similar to Czech draughts; however, unlike the Czech variant, there is no priority given to capturing with a king rather than a man. The starting position matches that of American checkers and Russian draughts (*Shashki*). Gameplay can be described as American checkers combined with the \"flying king\" found in Russian draughts.",
+            "",
+            "## Game rules",
+            "",
+            "Captures are mandatory in Tanzanian draughts. The red man has two options: it can jump to position **A** or multi-jump to **B**; it cannot stop at **D** because further captures are available. Alternatively, Red can capture with the king to position **C**.",
+            "",
+            "The game is played on an 8×8 board with alternating colored squares. The board is oriented so that the bottom-right corner is a light (or empty) square. Either player may move first, by mutual agreement.",
+            "",
+            "The following rules apply to gameplay:",
+            "",
+            "1.  Men move diagonally forward by one square.",
+            "2.  Men cannot capture backwards.",
+            "3.  When a man reaches the furthest row (the opponent's kings row), it is promoted to a king.",
+            "4.  Kings can move and capture diagonally forwards and backwards over any distance (flying kings).",
+            "5.  Capturing is mandatory.",
+            "6.  If a capture sequence is started, all available pieces in that sequence must be captured (including intersecting diagonals).",
+            "7.  If multiple capture paths are available, the player may choose any valid path. There is no requirement to choose the path that captures the most pieces (longest jump), nor is there a priority for kings to capture over men.",
+            "8.  Men can capture kings.",
+            "",
+            ""
+          ],
+          [
+            "## Comparison with Russian draughts",
+            "",
+            "Video demonstrating Tanzanian draughts gameplay.",
+            "",
+            "Tanzanian draughts shares several similarities with Russian draughts: the board size, orientation, starting position, and the \"flying king\" mechanic are identical. In both games, capturing is mandatory.",
+            "",
+            "However, there are distinct differences:",
+            "",
+            "| Men never capture backwards.                                                                                                                           | Men can capture backwards.                                                                                                               |",
+            "| If a man reaches the kings row during a capture sequence, the move ends there; it is promoted to a king and waits for the next turn to move as a king. | If a man reaches the kings row during a capture sequence, it is promoted immediately and continues capturing as a king in the same turn. |",
+            "",
+            "## Rules of competition",
+            "",
+            "The Tanzania Draughts Federation (TDF) regulates standard rules and competitions. One of the TDF founders is O. Charles (Chief Kija).",
+            "",
+            "While the federation establishes official laws, the following *de facto* rules are commonly used in competitions:",
+            "",
+            "1.  **Touch-move:** Once a valid move is made, it cannot be retracted.",
+            "2.  **Standard Draw:** The game is a draw when each player has only one king remaining, or two kings against two kings.",
+            "3.  **Three Kings vs. One King:** The game is not an immediate draw if one player has three kings (with at least one controlling the main diagonal) and the opponent has one king.",
+            "4.  **12-Move Rule:** In the scenario above (3 vs. 1), the player with three kings has 12 moves to win. If they fail to win within 12 moves, the game is declared a draw.",
+            "5.  **Forced Promotion:** If a player has two kings and one man (controlling the main diagonal) against a lone king, the attacker may choose to promote the opponent's pieces to kings to create the 3 vs. 1 scenario and invoke the 12-move count.",
+            "6.  **Starting Rights:** The winner of a match starts the next match. If a match is drawn, the player who did not start the previous game moves first.",
+            "7.  **Match Structure:** A full competition consists of two matches. If the aggregate score is tied (e.g., one win each, or two draws), a tie-breaker match called *limboti* is played.",
+            "8.  **Tournament Format:** Tournaments with more than three participants typically use a knockout format. Player rankings are often determined by the number of opponents eliminated.",
+            "",
+            ""
+          ],
+          [
+            "## Optional rules",
+            "",
+            "The following \"house rules\" are optional and based on player agreement:",
+            "",
+            "1.  **Extended Count:** In the 3 kings vs. 1 king scenario, players may agree to a different move limit (often 12) before a draw is called. This acknowledges that while winning is difficult, it is possible if the stronger side controls the main diagonal.",
+            "2.  **Supa:** If a player wins the game without the opponent ever making a king, it is called a \"supa\" (Super). In some contexts, this is valued significantly higher (e.g., equal to 12 standard wins).",
+            "3.  **Piece Exchange:** After each game, players swap pieces (colors).",
+            "",
+            "## Opening moves",
+            "",
+            "Common opening sequences (locally called \"copies\") include:",
+            "",
+            "-   Samba",
+            "-   Sumu ya pandu",
+            "-   Mabano",
+            "-   Goma la kizee",
+            "-   Pasati",
+            "-   Kata mara mbili",
+            "-   Mbuzi kavimba",
+            "-   Tege",
+            "-   Bana Mbavu",
+            "-   Chotara",
+            "-   Box",
+            "",
+            ""
+          ]
+        ],
+        "source": "wikipedia",
+        "title": "Tanzanian draughts",
+        "url": "https://en.wikipedia.org/wiki/Tanzanian_draughts"
+      },
+      "sNYpvuAt": {
+        "can_open": true,
+        "date": null,
+        "description": null,
+        "metadata": {
+          "doc_lang": "en",
+          "query_lang": "en",
+          "source": "wikipedia"
+        },
+        "rank": 0,
+        "snippets": [
+          [
+            "**American Pool Checkers**, also called \"American Pool\", is a variant of draughts, mainly played in the mid-Atlantic and Southeastern United States and in Puerto Rico.",
+            "",
+            "## Basic rules",
+            "",
+            "As in the related game English draughts (also known as *American checkers* or *straight checkers*), the game is played on an 8x8 board with the double corner (corner without a checker) to each player's right. The dark pieces player starts the game by making the first move. One difference from the rules of English checkers is that a piece may capture both forward and backward. A player must capture an opponent's checker when possible (both forward and backward), but if two possibilities exist, the player may choose the sequence (even if one sequence has more jumps). The pieces are not removed until all jumps are completed and the player's hand is removed from his piece. A player may not capture an opponent more than one time. A player may not capture his own pieces. ",
+            "",
+            "Another difference is that kings are flying kings, which means that a king can jump any number of squares forward and backward. A king can make right turns after a jump and continue along another path after successfully taking an opponent. A king must also make all the possible jumps during a sequence. If the condition arises that one player has three kings and the other has just one king, the player who has the three kings must win within thirteen moves (even if the fourteenth move is a capture).",
+            "",
+            ""
+          ]
+        ],
+        "source": "wikipedia",
+        "title": "American Pool Checkers",
+        "url": "https://en.wikipedia.org/wiki/American_Pool_Checkers"
+      }
+    },
+    "tool_error": null,
+    "duration_ms": 5420
+  }
+}

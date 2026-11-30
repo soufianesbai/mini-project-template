@@ -1,21 +1,85 @@
-L’objectif est de choisir un projet d’implémentation de votre choix (petite application, petit jeu, …) a faire en groupe (2, ou 3). Ce projet doit être:
+# English Checkers (8×8) in Python
 
-- **Petit, mais non trivial**. Ce ne doit pas être quelque chose de faisable en une poignée de prompts (vous avez 2 semaines pour le faire). L’idée est d’avoir un retour d’expérience avec un projet qui commence à passer à l’échelle. Disons au moins une vingtaine de fichiers de code et une cinquantaine de commits (ça peut paraître gros! mais vous allez voir, ça passe très vite).
-- **Visible sur Git**. Pour pouvoir jeter un oeil sur le code et le développement, le code doit être visible (pour moi, vous pouvez le garder privé), ainsi que des informations basiques de développement. Pour ce faire, j’ai crée un “hook” (comme présenté en classe par Tristan!)  qui devrait se charger automatiquement sur Vibe (testé avec 3.1.2). Le hook ne fait qu’enregistrer des informations. On pourra s’en servir pour analyser des données de développement. Vous devez commencer par forker le repo template: https://github.com/rrobbes/mini-project-template/ , quand vous lancez l’agent dans le repo 
-- **Utilisable par un agent**. Un petit côté experimental: votre application doit être au moins partiellement (c’est pas forcément évident pour toutes les scénarios) utilisable par un agent. Ça peut être soit par une interface en ligne de commande (en parallèle à une interface web/graphique), soit par un serveur MCP. Si vous avez des difficultés à imaginer quoi faire dans votre cas, envoyez-moi un mail et on en parle. Si vous voulez, vous pouvez même faire un “skill” (comme présenté en classe par Paul!) afin d’enseigner à votre agent comment utiliser l’application.
-- **Utilisez Vibe**. Certains d’entre vous utilisent Claude, Codex, … le hook ne marchera pas avec ces agents.
+A two-player English draughts (checkers) game on a standard 8×8 board, written in
+Python. Humans play through a web UI; AI agents play through an MCP server and a
+CLI. A built-in bot can play either side, so humans and agents can face each other.
 
-Dans le cas ou vous avez déjà commencé dans la demi-heure, je pense que ça ne vous prendra pas trop de temps de “recommencer” avec le template du repo.  
+## Interfaces at a glance
 
-Timeline:
-- D’ici **mercredi 18** maximum: 
-	- un membre du groupe doit forker le projet (clicker sur un bouton): https://github.com/rrobbes/mini-project-template/ 
-	- inviter votre binôme.
-	- m’inviter en tant que membre du projet (rrobbes sur GitHub). 
-	- lancer Vibe une fois dans le repo, “truster” la configuration, et vérifier que des événements s’enregistrent dans le dossier events. 
-- D'ici **vendredi 20**: 
-	- faire au moins un premier commit d’un README.md avec un plan initial du projet. 
-	- m’envoyer un mail si vous avez des difficultés à envisager comment faire que votre application soit utilisable par un agent.
-- Jusqu’a **lundi 30**:
-  - travail sur le mini-projet.
-  - ajouter un fichier "report.md" ou vous faîtes une (brève) réflexion sur votre processus de travail, les facilités, les difficultés.
+| Player | Interface | How |
+|---|---|---|
+| Human | Web UI | Browser, served by the HTTP API |
+| AI agent | MCP server | MCP tools: new game, get state, play move, list legal moves |
+| AI agent / human | CLI | Terminal client talking to the same API (or the engine directly) |
+
+## Game rules (English draughts)
+
+- 8×8 board; play happens on the 32 dark squares only.
+- Each side starts with 12 pieces ("men") on the three rows closest to them.
+  Red moves first.
+- **Men** move one square diagonally forward (toward the opponent).
+- **Capture**: a piece jumps over an adjacent enemy piece to the empty square
+  immediately beyond it, removing the jumped piece. Men capture diagonally
+  forward *and* backward; the jump must land on an empty square.
+- **Captures are mandatory**: if any capture is available, the player must make
+  a capturing move (they may choose which one if several exist).
+- **Multi-jumps**: if the same piece can capture again after a jump, the capture
+  sequence must be completed in the same turn. Each jumped piece is captured
+  once and cannot be jumped twice.
+- **Kings**: a man that reaches the farthest row is crowned king. A king moves and
+  captures one square in any of the four diagonal directions (no "flying" kings).
+  If a man reaches the king row in the middle of a multi-jump, the turn ends
+  there (it does not continue jumping as a king).
+- **Win**: a player wins when the opponent has no pieces left or no legal move on
+  their turn. The game is a draw if neither side can make progress (e.g. a
+  repeated position / move limit — to be fixed in the engine, see roadmap).
+
+## Planned architecture
+
+All game logic lives in one pure-Python engine; every interface (web, MCP, CLI)
+is a thin layer on top of it, so rules are implemented and tested exactly once.
+
+```
+checkers/
+├── engine/          # Pure game logic, no I/O. Board state, move generation,
+│                    # mandatory-capture rule, multi-jumps, kinging, win/draw.
+├── bot/             # AI player: board evaluation + minimax with alpha-beta
+│                    # pruning over engine move generation. Configurable depth.
+├── api/             # HTTP API (game sessions in memory, REST-ish JSON endpoints:
+│                    # create game, get state, legal moves, play move, resign).
+├── web/             # Static web UI (HTML/CSS/JS) served by the API: clickable
+│                    # board, legal-move highlighting, status, play vs bot.
+├── mcp_server/      # MCP server wrapping the engine/bot as agent-callable tools
+│                    # (create_game, get_state, legal_moves, play_move).
+├── cli/             # Terminal client: play vs bot or another human, against the
+│                    # API or directly on the engine; also a demo/benchmark mode.
+└── tests/           # pytest suite: engine rules, bot legality/strength, API
+                     # endpoints, MCP tools, CLI smoke tests.
+```
+
+Data flow: `web UI / MCP / CLI → API or engine → engine → updated state`.
+The bot is just another "player" that picks a move from the engine's legal moves.
+
+## Roadmap (small steps)
+
+1. ~~README with project plan~~ (this commit)
+2. Engine: board representation, initial setup, move generation for men/kings
+3. Engine: captures, mandatory-capture enforcement, multi-jump sequences
+4. Engine: kinging, win/draw detection, full rules test suite (pytest)
+5. Bot: evaluation function + minimax with alpha-beta pruning, bot tests
+6. API: in-memory game sessions + JSON endpoints (new game, state, move)
+7. API tests: endpoint + rules-integration tests
+8. Web UI: render board from API state, click-to-move with legal-move hints
+9. Web UI: full game loop vs bot (human chooses color/difficulty), status display
+10. MCP server: tools wrapping engine+bot (new game, state, legal moves, move)
+11. CLI: interactive terminal game vs bot, plus scripted agent play
+12. End-to-end: agent-vs-agent via MCP, human-vs-bot via web, CLI smoke tests
+13. Polish: draw rule (move limit / repetition), README usage docs, report.md
+
+## Dev notes
+
+- Python project; tests with `pytest`. No game code yet — this README is the plan.
+- The `.vibe/` hook logs agent events into `events/`; keep that directory
+  committed (see `AGENTS.md`). Do not add `events/` to `.gitignore`.
+- A short `report.md` reflecting on the development process is due at the end
+  of the project.

@@ -1,0 +1,41 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-30T08:34:46.163097+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/91d42ef5-be9e-89e0-9999-2bb63c2d14dc",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "IuPNCEzDZ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /Users/soufianesbai/Studies/S9/agentic/mini-project-template -type f -not -path '*/.git/*' | head -50"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find /Users/soufianesbai/Studies/S9/agentic/mini-project-template -type f -not -path '*/.git/*' | head -50",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/README.md",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.gitignore",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/hooks.toml",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/hooks/log_event.py",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/AGENTS.md",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/.lock",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/003-pre_tool-read_file.json",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/001-start-startup.json",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/004-pre_tool-bash.json",
+        "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/events/91d42ef5-be9e-89e0-9999-2bb63c2d14dc/002-pre_agent-we_re_making_an_english.json",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 69
+  }
+}
