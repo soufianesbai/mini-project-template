@@ -1,0 +1,61 @@
+{
+  "seq": 284,
+  "received_at": "2026-11-30T10:40:53.298905+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "AgkyySSmF",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Read engine, MCP server, CLI, tests, skill to understand structure",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Add analysis logic (preview/threats) to engine + engine tests",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Add preview/threats CLI commands + CLI tests",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Add preview_move/threats MCP tools + MCP tests",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Update checkers skill to instruct previewing moves",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "6",
+          "content": "Run full test suite",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "7",
+          "content": "Commit each part separately, git add -A, push",
+          "status": "pending",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

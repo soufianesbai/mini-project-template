@@ -1,0 +1,34 @@
+{
+  "seq": 267,
+  "received_at": "2026-11-30T10:38:15.254181+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "Z6OpR24cR",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/engine/__init__.py"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "\"\"\"Pure game-logic engine for English draughts. No I/O in this package.\"\"\"",
+        ""
+      ],
+      "file_size_bytes": 75,
+      "lines_read": 1,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/engine/__init__.py",
+      "returned_bytes": 75,
+      "total_lines": 1,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 13
+  }
+}

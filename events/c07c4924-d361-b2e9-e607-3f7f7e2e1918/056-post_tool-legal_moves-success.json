@@ -1,0 +1,40 @@
+{
+  "seq": 56,
+  "received_at": "2026-11-30T10:23:10.863025+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "mcp_checkers.legal_moves",
+    "tool_call_id": "typescript:27:dhVOIoFzv:2:tool:2",
+    "tool_input": {
+      "game_id": "a2c208427b23429c96e7c1c94430e950"
+    },
+    "tool_status": "success",
+    "tool_output": null,
+    "tool_output_text": [
+      "{",
+      "  \"turn\": \"black\",",
+      "  \"notations\": [",
+      "    \"c7xe5\"",
+      "  ],",
+      "  \"moves\": [",
+      "    {",
+      "      \"start\": \"c7\",",
+      "      \"path\": [",
+      "        \"e5\"",
+      "      ],",
+      "      \"captures\": [",
+      "        \"d6\"",
+      "      ]",
+      "    }",
+      "  ]",
+      "}"
+    ],
+    "tool_error": null,
+    "duration_ms": 7
+  }
+}

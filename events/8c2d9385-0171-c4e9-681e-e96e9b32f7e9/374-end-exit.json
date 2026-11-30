@@ -1,0 +1,13 @@
+{
+  "seq": 374,
+  "received_at": "2026-11-30T10:13:46.179636+00:00",
+  "hook_event_name": "session_end",
+  "event": {
+    "hook_event_name": "session_end",
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "reason": "exit"
+  }
+}

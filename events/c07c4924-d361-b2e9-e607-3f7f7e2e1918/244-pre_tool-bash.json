@@ -1,0 +1,18 @@
+{
+  "seq": 244,
+  "received_at": "2026-11-30T10:37:58.047634+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "IrZuKo8pK",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /Users/soufianesbai/Studies/S9/agentic/mini-project-template -type f -not -path '*/.git/*' -not -path '*/events/*' -not -path '*/.venv/*' -not -path '*/__pycache__/*' | head -60"
+    }
+  }
+}

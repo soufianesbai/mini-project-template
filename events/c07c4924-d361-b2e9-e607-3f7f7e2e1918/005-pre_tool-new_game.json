@@ -1,0 +1,19 @@
+{
+  "seq": 5,
+  "received_at": "2026-11-30T10:14:20.304289+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "mcp_checkers.new_game",
+    "tool_call_id": "typescript:9:Daz82rzZI:0:tool:0",
+    "tool_input": {
+      "color": "black",
+      "vs_bot": true,
+      "bot_depth": 3
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "seq": 372,
+  "received_at": "2026-11-30T10:12:13.186857+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3939ebf17a0fb5dee3a88f55ad532de0",
+    "response_text": [
+      "Done — `cee8602` pushed to `origin/main`, 138 tests still passing:",
+      "",
+      "- **`.vibe/config.toml`** (new): registers the server project-wide so it loads automatically in any Vibe session started in this repo (the folder must be trusted, per Vibe's project-config rule):",
+      "  ```toml",
+      "  [[mcp_servers]]",
+      "  name = \"checkers\"",
+      "  transport = \"stdio\"",
+      "  command = \"uv\"",
+      "  args = [\"run\", \"checkers-mcp\"]",
+      "  ```",
+      "  Verified the file parses as valid TOML with the expected structure. Since hook/MCP commands run from the project root, `uv run checkers-mcp` resolves the project venv and console script.",
+      "- **README**: the MCP section now leads with \"already registered in `.vibe/config.toml`\" and keeps the `vibe mcp add …` / user-scope `~/.vibe/config.toml` instructions for registering it elsewhere."
+    ]
+  }
+}

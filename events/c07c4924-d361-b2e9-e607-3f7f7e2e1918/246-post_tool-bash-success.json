@@ -1,0 +1,49 @@
+{
+  "seq": 246,
+  "received_at": "2026-11-30T10:37:58.198252+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NmyEHK6ji",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git log --oneline -8 && git status --short && cat AGENTS.md 2>/dev/null | head -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && git log --oneline -8 && git status --short && cat AGENTS.md 2>/dev/null | head -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "cee8602 Register checkers MCP server in project .vibe/config.toml, update README",
+        "84d7f40 Add checkers agent skill (.vibe/skills/checkers) and mention it in the README",
+        "1226b08 README: CLI usage section (interactive play and one-shot file commands)",
+        "e720867 CLI: interactive play command (vs bot or two players) with text board, tests",
+        "e0b6c9c CLI: one-shot file commands (new/show/moves/play <notation>/bot) with --json, console script, tests",
+        "2c835db README: how to plug the checkers MCP server into Vibe",
+        "8fbb89d MCP server: stdio tools (new_game/get_state/legal_moves/play_move/bot_move) reusing engine and session store, tests",
+        "87c17fd Web UI: board rendering, click-to-move with legal-move hints, bot auto-reply, new-game form",
+        "?? events/8c2d9385-0171-c4e9-681e-e96e9b32f7e9/371-post_tool-bash-success.json",
+        "?? events/8c2d9385-0171-c4e9-681e-e96e9b32f7e9/372-post_agent.json",
+        "?? events/8c2d9385-0171-c4e9-681e-e96e9b32f7e9/373-notify-turn_completed.json",
+        "?? events/8c2d9385-0171-c4e9-681e-e96e9b32f7e9/374-end-exit.json",
+        "?? events/c07c4924-d361-b2e9-e607-3f7f7e2e1918/",
+        "# mini-project-template",
+        "",
+        "Minimal project template that ships one Mistral Vibe hook: an event logger.",
+        "",
+        "## Hook",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 75
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 243,
+  "received_at": "2026-11-30T10:37:54.169228+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/c07c4924-d361-b2e9-e607-3f7f7e2e1918",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-1302e6e0d046dea578be4697ad8e1001",
+    "prompt": "you lost mostly because you didn't see the bot's double jumps coming. let's add mcp tools to help an agent think before playing: preview_move(game_id, notation) that shows the position after the move and all the captures the opponent could make in reply, without actually playing it, and threats(game_id) that lists my pieces that can be captured right now and which enemy pieces i can attack. put the analysis logic in the engine so the cli can use it too (add a preview command and a threats command there). update the skill to tell the agent to preview moves before playing. tests for everything, commit each part separately, git add -A and push."
+  }
+}
