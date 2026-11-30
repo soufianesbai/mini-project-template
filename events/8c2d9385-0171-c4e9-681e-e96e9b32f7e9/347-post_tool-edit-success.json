@@ -1,0 +1,61 @@
+{
+  "seq": 347,
+  "received_at": "2026-11-30T09:49:25.125292+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "GVGUGCVpF",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/README.md",
+      "new_string": [
+        "In a Vibe session the tools then appear as `mcp_checkers.*` — e.g. \"start a",
+        "game with `mcp_checkers.new_game` as red against the bot at depth 4, then play",
+        "`c3-d4` and let the bot answer with `mcp_checkers.bot_move`\".",
+        "",
+        "## CLI",
+        "",
+        "`checkers-cli` (console script, `checkers/cli/main.py`) plays in the terminal",
+        "and offers one-shot, file-based commands an agent can drive without",
+        "interaction:",
+        "",
+        "```bash",
+        "# interactive game in the terminal: vs the bot, or --two-players for two humans",
+        "uv run checkers-cli play --color red --depth 4",
+        "",
+        "# one-shot commands on a saved game file (default ./checkers-game.json, --file to change)",
+        "uv run checkers-cli new --color black --depth 4   # create + save a game",
+        "uv run checkers-cli show                          # board as text + turn/status",
+        "uv run checkers-cli moves                         # legal moves as notations",
+        "uv run checkers-cli play c3-d4                    # play a move by notation",
+        "uv run checkers-cli bot                           # let the bot move",
+        "```",
+        "",
+        "Add `--json` to any one-shot command for machine-readable output. `new`,",
+        "`show`, `moves`, `play <notation>` and `bot` all read and write the same JSON",
+        "file, so a whole game can be scripted: `new` → `play c3-d4` → `bot` → `show` …",
+        "",
+        "## Dev notes"
+      ],
+      "old_string": [
+        "In a Vibe session the tools then appear as `mcp_checkers.*` — e.g. \"start a",
+        "game with `mcp_checkers.new_game` as red against the bot at depth 4, then play",
+        "`c3-d4` and let the bot answer with `mcp_checkers.bot_move`\".",
+        "",
+        "## Dev notes"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/README.md",
+      "lines_changed": 27,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 10
+  }
+}

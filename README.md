@@ -118,6 +118,28 @@ In a Vibe session the tools then appear as `mcp_checkers.*` — e.g. "start a
 game with `mcp_checkers.new_game` as red against the bot at depth 4, then play
 `c3-d4` and let the bot answer with `mcp_checkers.bot_move`".
 
+## CLI
+
+`checkers-cli` (console script, `checkers/cli/main.py`) plays in the terminal
+and offers one-shot, file-based commands an agent can drive without
+interaction:
+
+```bash
+# interactive game in the terminal: vs the bot, or --two-players for two humans
+uv run checkers-cli play --color red --depth 4
+
+# one-shot commands on a saved game file (default ./checkers-game.json, --file to change)
+uv run checkers-cli new --color black --depth 4   # create + save a game
+uv run checkers-cli show                          # board as text + turn/status
+uv run checkers-cli moves                         # legal moves as notations
+uv run checkers-cli play c3-d4                    # play a move by notation
+uv run checkers-cli bot                           # let the bot move
+```
+
+Add `--json` to any one-shot command for machine-readable output. `new`,
+`show`, `moves`, `play <notation>` and `bot` all read and write the same JSON
+file, so a whole game can be scripted: `new` → `play c3-d4` → `bot` → `show` …
+
 ## Dev notes
 
 - Python project; tests with `pytest`. No game code yet — this README is the plan.
