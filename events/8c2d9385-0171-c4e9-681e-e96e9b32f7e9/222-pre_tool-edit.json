@@ -1,0 +1,53 @@
+{
+  "seq": 222,
+  "received_at": "2026-11-30T09:05:09.854328+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "uccenjyDN",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/tests/test_bot.py",
+      "old_string": [
+        "\"\"\"Bot tests: evaluation function, move legality, and basic strength sanity checks.\"\"\"",
+        "",
+        "from checkers.bot.evaluation import (",
+        "    ADVANCE_BONUS,",
+        "    BACK_ROW_BONUS,",
+        "    KING_VALUE,",
+        "    MAN_VALUE,",
+        "    MOBILITY_BONUS,",
+        "    evaluate,",
+        ")",
+        "from checkers.engine.board import Board",
+        "from checkers.engine.pieces import Color, Piece"
+      ],
+      "new_string": [
+        "\"\"\"Bot tests: evaluation function, move legality, and basic strength sanity checks.\"\"\"",
+        "",
+        "import random",
+        "import time",
+        "",
+        "import pytest",
+        "",
+        "from checkers.bot.evaluation import (",
+        "    ADVANCE_BONUS,",
+        "    BACK_ROW_BONUS,",
+        "    KING_VALUE,",
+        "    MAN_VALUE,",
+        "    MOBILITY_BONUS,",
+        "    evaluate,",
+        ")",
+        "from checkers.bot.random_bot import random_move",
+        "from checkers.bot.search import best_move",
+        "from checkers.engine.board import Board",
+        "from checkers.engine.game import Game, GameStatus",
+        "from checkers.engine.pieces import Color, Piece"
+      ]
+    }
+  }
+}
