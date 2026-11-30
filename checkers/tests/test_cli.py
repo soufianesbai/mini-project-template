@@ -101,3 +101,23 @@ def test_play_after_game_over_fails(tmp_path, capsys):
     assert read_saved(f)["game"]["status"] == "black_wins"
     assert main(["play", "b6-c5", "--file", f]) == 2
     assert "game is over" in capsys.readouterr().err
+
+
+def test_interactive_two_players(monkeypatch, capsys):
+    inputs = iter(["b6-c5", "a3-b4", "bogus", "quit"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(inputs))
+    assert main(["play", "--two-players"]) == 0
+    out = capsys.readouterr().out
+    assert "English draughts" in out
+    assert "a  b  c  d  e  f  g  h" in out  # the board is drawn as text
+    assert "rejected: invalid move notation" in out  # bad input is rejected, not fatal
+    assert "game stopped" in out
+
+
+def test_interactive_vs_bot(monkeypatch, capsys):
+    inputs = iter(["b6-c5", "quit"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(inputs))
+    assert main(["play", "--color", "black", "--depth", "1"]) == 0
+    out = capsys.readouterr().out
+    assert "bot plays" in out  # the bot answered automatically
+    assert "game stopped" in out

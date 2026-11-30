@@ -1,0 +1,49 @@
+{
+  "seq": 338,
+  "received_at": "2026-11-30T09:49:01.984215+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "AxvDvpcFB",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/tests/test_cli.py",
+      "old_string": [
+        "    assert main([\"play\", \"d6xb4\", \"--file\", f]) == 0  # black wins",
+        "    assert read_saved(f)[\"game\"][\"status\"] == \"black_wins\"",
+        "    assert main([\"play\", \"b6-c5\", \"--file\", f]) == 2",
+        "    assert \"game is over\" in capsys.readouterr().err"
+      ],
+      "new_string": [
+        "    assert main([\"play\", \"d6xb4\", \"--file\", f]) == 0  # black wins",
+        "    assert read_saved(f)[\"game\"][\"status\"] == \"black_wins\"",
+        "    assert main([\"play\", \"b6-c5\", \"--file\", f]) == 2",
+        "    assert \"game is over\" in capsys.readouterr().err",
+        "",
+        "",
+        "def test_interactive_two_players(monkeypatch, capsys):",
+        "    inputs = iter([\"b6-c5\", \"a3-b4\", \"bogus\", \"quit\"])",
+        "    monkeypatch.setattr(\"builtins.input\", lambda prompt=\"\": next(inputs))",
+        "    assert main([\"play\", \"--two-players\"]) == 0",
+        "    out = capsys.readouterr().out",
+        "    assert \"English draughts\" in out",
+        "    assert \"a  b  c  d  e  f  g  h\" in out  # the board is drawn as text",
+        "    assert \"rejected: invalid move notation\" in out  # bad input is rejected, not fatal",
+        "    assert \"game stopped\" in out",
+        "",
+        "",
+        "def test_interactive_vs_bot(monkeypatch, capsys):",
+        "    inputs = iter([\"b6-c5\", \"quit\"])",
+        "    monkeypatch.setattr(\"builtins.input\", lambda prompt=\"\": next(inputs))",
+        "    assert main([\"play\", \"--color\", \"black\", \"--depth\", \"1\"]) == 0",
+        "    out = capsys.readouterr().out",
+        "    assert \"bot plays\" in out  # the bot answered automatically",
+        "    assert \"game stopped\" in out"
+      ]
+    }
+  }
+}

@@ -1,8 +1,10 @@
 """Terminal client for English draughts.
 
-One-shot, file-based commands for agents (all read/write the same JSON file,
-default ./checkers-game.json, changed with --file; add --json for machine-
-readable output): new, show, moves, play <notation>, bot.
+`play` starts an interactive terminal game (vs the bot or, with
+--two-players, a human on the same machine). The one-shot, file-based
+commands for agents all read/write the same JSON file (default
+./checkers-game.json, changed with --file; add --json for machine-readable
+output): new, show, moves, play <notation>, bot.
 """
 
 from __future__ import annotations
@@ -51,8 +53,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_moves = sub.add_parser("moves", parents=[common], help="list legal moves of the saved game")
     p_moves.set_defaults(func=cmd_moves)
 
-    p_play = sub.add_parser("play", parents=[common], help="play a move on the saved game")
-    p_play.add_argument("notation", help="move notation, e.g. c3-d4 or c3xe5xg7")
+    p_play = sub.add_parser(
+        "play", parents=[common], help="interactive game; with a notation, a one-shot move on --file"
+    )
+    p_play.add_argument("notation", nargs="?", help="move notation, e.g. c3-d4 (one-shot mode)")
+    add_game_options(p_play)
     p_play.set_defaults(func=cmd_play)
 
     p_bot = sub.add_parser("bot", parents=[common], help="let the bot move in the saved game")
@@ -130,6 +135,8 @@ def cmd_moves(args: argparse.Namespace) -> int:
 
 
 def cmd_play(args: argparse.Namespace) -> int:
+    if args.notation is None:
+        return _play_interactive(args)
     session = _load(args.file)
     game = session.game
     if game.status is not GameStatus.ONGOING:
@@ -159,6 +166,47 @@ def cmd_bot(args: argparse.Namespace) -> int:
     view = _view(session)
     view["bot_move"] = move.notation()
     _emit(args, view, f"bot plays {move.notation()}\n{view['board_text']}")
+    return 0
+
+
+def _play_interactive(args: argparse.Namespace) -> int:
+    """An interactive game in the terminal: vs the bot, or two players with --two-players."""
+    session = Session(
+        game=Game(),
+        human_color=Color(args.color),
+        vs_bot=not args.two_players,
+        bot_depth=args.depth,
+    )
+    game = session.game
+    mode = f"bot (depth {session.bot_depth})" if session.vs_bot else "a human on this machine"
+    print(
+        f"English draughts — you are {session.human_color.value} vs {mode}.\n"
+        "Enter moves in notation (e.g. c3-d4, captures c3xe5), 'quit' to stop."
+    )
+    print(render_board(game.board))
+    while game.status is GameStatus.ONGOING:
+        if session.vs_bot and game.turn is not session.human_color:
+            move = best_move(game, depth=session.bot_depth)
+            game.play(move)
+            print(f"bot plays {move.notation()}")
+        else:
+            label = f"{game.turn.value} to move" if not session.vs_bot else "your move"
+            text = input(f"{label} (notation, 'quit'): ").strip()
+            if text.lower() in ("quit", "exit", "q"):
+                print("game stopped.")
+                return 0
+            try:
+                game.play(Move.parse(text))
+            except ValueError as exc:
+                print(f"rejected: {exc}")
+                continue
+        print(render_board(game.board))
+    if game.status is GameStatus.DRAW:
+        print("draw!")
+    elif session.vs_bot:
+        print("you win!" if game.winner is session.human_color else "bot wins!")
+    else:
+        print(f"{game.winner.value} wins!")
     return 0
 
 

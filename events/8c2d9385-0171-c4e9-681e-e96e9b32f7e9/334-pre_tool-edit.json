@@ -1,0 +1,35 @@
+{
+  "seq": 334,
+  "received_at": "2026-11-30T09:49:01.949148+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "wx6rjA95w",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/checkers/cli/main.py",
+      "old_string": [
+        "\"\"\"Terminal client for English draughts.",
+        "",
+        "One-shot, file-based commands for agents (all read/write the same JSON file,",
+        "default ./checkers-game.json, changed with --file; add --json for machine-",
+        "readable output): new, show, moves, play <notation>, bot.",
+        "\"\"\""
+      ],
+      "new_string": [
+        "\"\"\"Terminal client for English draughts.",
+        "",
+        "`play` starts an interactive terminal game (vs the bot or, with",
+        "--two-players, a human on the same machine). The one-shot, file-based",
+        "commands for agents all read/write the same JSON file (default",
+        "./checkers-game.json, changed with --file; add --json for machine-readable",
+        "output): new, show, moves, play <notation>, bot.",
+        "\"\"\""
+      ]
+    }
+  }
+}
