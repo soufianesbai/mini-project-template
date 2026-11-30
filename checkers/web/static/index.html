@@ -1,7 +1,8 @@
 <!doctype html>
-<!-- English checkers web UI: clickable board with coordinates, legal-move
-     highlighting, last-move color coding, status, score and move history in
-     a side panel. Served by checkers.api. Vanilla HTML/CSS/JS, no frameworks. -->
+<!-- English checkers web UI: 3D-tilted wooden board (CSS 3D transforms),
+     clickable squares with legal-move hints and last-move color coding,
+     corner buttons (menu / undo / sound / help) and a discreet HUD.
+     Served by checkers.api. Vanilla HTML/CSS/JS, no frameworks. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
@@ -19,70 +20,77 @@
     <link rel="stylesheet" href="responsive.css" />
   </head>
   <body>
-    <header class="site-header">
-      <h1 class="logo">English <em>Checkers</em></h1>
-      <p class="tagline">English draughts against the bot</p>
-    </header>
+    <!-- Round wooden icon buttons in the screen corners -->
+    <button id="btn-menu" class="wood-btn tl" type="button" title="Menu">☰</button>
+    <button id="btn-undo" class="wood-btn tr" type="button" title="Undo move">↺</button>
+    <button id="btn-sound" class="wood-btn bl" type="button" title="Sound on/off">🔊</button>
+    <button id="btn-help" class="wood-btn br" type="button" title="Rules">?</button>
 
     <main class="layout">
-      <section class="board-area" aria-label="Checkers board">
-        <div class="board-frame">
-          <div class="rank-labels" id="rank-labels" aria-hidden="true"></div>
-          <div class="board-column">
+      <!-- Small discreet status bar: whose turn + pieces left -->
+      <div class="hud">
+        <span id="turn-dot" class="turn-dot"></span>
+        <span id="status" class="status-text">Starting…</span>
+        <span class="hud-sep">·</span>
+        <span class="hud-score"><span class="chip-dot black"></span><strong id="score-black">–</strong></span>
+        <span class="hud-score"><span class="chip-dot red"></span><strong id="score-red">–</strong></span>
+      </div>
+
+      <!-- 3D scene: the board plane is tilted away from the viewer -->
+      <div class="scene">
+        <div class="board-tilt">
+          <div class="board-frame">
+            <div class="frame-labels file top" id="labels-top" aria-hidden="true"></div>
+            <div class="frame-labels file bottom" id="labels-bottom" aria-hidden="true"></div>
+            <div class="frame-labels rank left" id="labels-left" aria-hidden="true"></div>
+            <div class="frame-labels rank right" id="labels-right" aria-hidden="true"></div>
             <div class="board" id="board"></div>
-            <div class="file-labels" id="file-labels" aria-hidden="true"></div>
           </div>
         </div>
-      </section>
-
-      <aside class="panel">
-        <div class="card status-card">
-          <div class="card-title">Status</div>
-          <div id="status" class="status-text">Starting…</div>
-          <div class="turn-row">
-            <span id="turn-dot" class="turn-dot"></span>
-            <span id="turn-label" class="turn-label">—</span>
-          </div>
-        </div>
-
-        <div class="card score-card">
-          <div class="card-title">Pieces left</div>
-          <div class="score-row">
-            <span class="score-chip">
-              <span class="chip-dot black"></span>Black <strong id="score-black">–</strong>
-            </span>
-            <span class="score-chip">
-              <span class="chip-dot red"></span>Red <strong id="score-red">–</strong>
-            </span>
-          </div>
-        </div>
-
-        <div class="card controls-card">
-          <div class="card-title">New game</div>
-          <div id="controls" class="controls">
-            <label class="field">
-              <span class="field-label">Play as</span>
-              <select id="color">
-                <option value="black" selected>Black</option>
-                <option value="red">Red</option>
-              </select>
-            </label>
-            <label class="field">
-              <span class="field-label">Bot depth</span>
-              <input id="depth" type="number" min="1" max="8" value="4" />
-            </label>
-            <button id="new-game" class="btn-primary" type="button">New game</button>
-          </div>
-        </div>
-
-        <div class="card history-card">
-          <div class="card-title">Moves</div>
-          <ol id="history" class="history"></ol>
-        </div>
-      </aside>
+      </div>
     </main>
 
-    <footer class="site-footer">English draughts · pure-Python engine · FastAPI backend</footer>
+    <!-- Menu popup: new game options + move history -->
+    <div class="popup" id="menu-popup">
+      <div class="popup-card">
+        <div class="popup-title">New game</div>
+        <div id="controls" class="controls">
+          <label class="field">
+            <span class="field-label">Play as</span>
+            <select id="color">
+              <option value="black" selected>Black</option>
+              <option value="red">Red</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Bot depth</span>
+            <input id="depth" type="number" min="1" max="8" value="4" />
+          </label>
+          <button id="new-game" class="btn-primary" type="button">New game</button>
+        </div>
+        <div class="popup-title popup-moves-title">Moves</div>
+        <ol id="history" class="history"></ol>
+      </div>
+    </div>
+
+    <!-- Help popup: rules -->
+    <div class="popup" id="help-popup">
+      <div class="popup-card">
+        <div class="popup-title">How to play</div>
+        <div class="rules">
+          <p>English draughts on an 8×8 board. Black moves first. Men move one
+          square diagonally forward; capture by jumping over an enemy piece to
+          the empty square beyond. Captures are mandatory, and multi-jumps are
+          played as one move. Reach the far rank to crown a king — kings move
+          and capture diagonally forward <em>and</em> backward. You win by
+          capturing all enemy pieces or leaving them no legal move.</p>
+          <p>Click one of your pieces to see its legal moves, then click a
+          highlighted square to play. The last move is color-coded: yellow
+          start, red captured, green destination.</p>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="app.js"></script>
   </body>
 </html>
