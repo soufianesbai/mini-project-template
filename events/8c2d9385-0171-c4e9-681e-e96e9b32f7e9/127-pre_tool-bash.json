@@ -1,0 +1,18 @@
+{
+  "seq": 127,
+  "received_at": "2026-11-30T08:46:10.992771+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ey75mQGvX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/Studies/S9/agentic/mini-project-template && uv run pytest -q 2>&1 | tail -2 && git add -A && git commit -m \"Engine: single captures (men forward only) with mandatory-capture rule, tests\" && git push origin main && git log --oneline -5 && git status --short --branch"
+    }
+  }
+}

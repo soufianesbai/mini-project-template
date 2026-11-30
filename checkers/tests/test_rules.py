@@ -2,7 +2,7 @@
 
 from checkers.engine.board import Board
 from checkers.engine.pieces import Color, Piece
-from checkers.engine.rules import legal_moves, simple_moves
+from checkers.engine.rules import captures, legal_moves, simple_moves
 
 
 def board_with(placements):
@@ -59,6 +59,96 @@ def test_no_simple_moves_for_side_without_pieces():
     assert simple_moves(board, Color.RED) == []
 
 
-def test_legal_moves_are_simple_moves_for_now():
+# --- single captures --------------------------------------------------------
+
+
+def test_no_captures_on_initial_board():
+    board = Board.initial()
+    assert captures(board, Color.BLACK) == []
+    assert captures(board, Color.RED) == []
+
+
+def test_black_man_captures_forward():
+    board = board_with(
+        [(4, 3, Piece.man(Color.BLACK)), (5, 2, Piece.man(Color.RED))]
+    )
+    moves = captures(board, Color.BLACK)
+    assert len(moves) == 1
+    move = moves[0]
+    assert move.is_capture
+    assert move.start == (4, 3)
+    assert move.destination == (6, 1)
+    assert move.captures == ((5, 2),)
+    assert move.notation() == "d4xb2"
+
+
+def test_black_man_does_not_capture_backward():
+    # The red piece is behind the black man (row 3 < row 4): men capture forward only.
+    board = board_with(
+        [(4, 3, Piece.man(Color.BLACK)), (3, 2, Piece.man(Color.RED))]
+    )
+    assert captures(board, Color.BLACK) == []
+
+
+def test_red_man_captures_forward_not_backward():
+    # Forward for red is -1 row: the black piece on row 2 is capturable...
+    board = board_with(
+        [(3, 4, Piece.man(Color.RED)), (2, 3, Piece.man(Color.BLACK))]
+    )
+    moves = captures(board, Color.RED)
+    assert [(m.destination, m.captures) for m in moves] == [((1, 2), ((2, 3),))]
+    # ...but the one behind it (row 4) is not.
+    board = board_with(
+        [(3, 4, Piece.man(Color.RED)), (4, 3, Piece.man(Color.BLACK))]
+    )
+    assert captures(board, Color.RED) == []
+
+
+def test_capture_requires_empty_landing_square():
+    board = board_with(
+        [
+            (4, 3, Piece.man(Color.BLACK)),
+            (5, 2, Piece.man(Color.RED)),
+            (6, 1, Piece.man(Color.BLACK)),  # landing square occupied
+        ]
+    )
+    assert captures(board, Color.BLACK) == []
+
+
+def test_capture_requires_enemy_piece_in_middle():
+    board = board_with(
+        [(4, 3, Piece.man(Color.BLACK)), (5, 2, Piece.man(Color.BLACK))]
+    )
+    assert captures(board, Color.BLACK) == []
+
+
+def test_capture_blocked_at_board_edge():
+    # Jump off the board is impossible: (0, 1) -> over (1, 0) -> col -1.
+    board = board_with(
+        [(0, 1, Piece.man(Color.BLACK)), (1, 0, Piece.man(Color.RED))]
+    )
+    assert captures(board, Color.BLACK) == []
+
+
+# --- mandatory capture rule -------------------------------------------------
+
+
+def test_mandatory_capture_hides_simple_moves():
+    board = board_with(
+        [
+            (4, 3, Piece.man(Color.BLACK)),
+            (5, 2, Piece.man(Color.RED)),  # capturable by the man on (4, 3)
+            (2, 7, Piece.man(Color.BLACK)),  # has a simple move to (3, 6)
+        ]
+    )
+    legal = legal_moves(board, Color.BLACK)
+    assert len(legal) == 1
+    assert legal[0].is_capture
+    assert legal[0].start == (4, 3)
+    assert legal[0].destination == (6, 1)
+
+
+def test_legal_moves_fall_back_to_simple_moves_without_captures():
     board = Board.initial()
     assert legal_moves(board, Color.BLACK) == simple_moves(board, Color.BLACK)
+    assert all(not m.is_capture for m in legal_moves(board, Color.BLACK))

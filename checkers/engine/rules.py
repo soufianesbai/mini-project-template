@@ -8,8 +8,8 @@ from .pieces import Color, Piece
 
 
 def _directions(piece: Piece) -> tuple[Square, ...]:
-    """Movement directions: men go diagonally forward only (English draughts),
-    kings in all four diagonal directions."""
+    """Movement/capture directions: men go diagonally forward only (English
+    draughts), kings in all four diagonal directions."""
     if piece.is_king:
         return DIRECTIONS
     forward = piece.color.forward
@@ -29,6 +29,31 @@ def simple_moves(board: Board, color: Color) -> list[Move]:
     return moves
 
 
+def captures(board: Board, color: Color) -> list[Move]:
+    """All single jumps for `color`: over an adjacent enemy piece to the empty
+    square immediately beyond it. Men jump forward only. Multi-jump chaining
+    is layered on in a later step, so each returned Move is exactly one jump."""
+    moves: list[Move] = []
+    for row, col, piece in board.pieces():
+        if piece.color is not color:
+            continue
+        for dr, dc in _directions(piece):
+            mid: Square = (row + dr, col + dc)
+            to: Square = (row + 2 * dr, col + 2 * dc)
+            if not in_bounds(*to):
+                continue
+            jumped = board.get(*mid)
+            if (
+                jumped is not None
+                and jumped.color is color.opponent
+                and board.get(*to) is None
+            ):
+                moves.append(Move.jump((row, col), to, mid))
+    return moves
+
+
 def legal_moves(board: Board, color: Color) -> list[Move]:
-    """Legal moves for `color`. (Mandatory-capture rule is added in the next step.)"""
-    return simple_moves(board, color)
+    """Legal moves for `color`. Captures are mandatory: if any capture is
+    available, simple moves are not legal."""
+    jumps = captures(board, color)
+    return jumps if jumps else simple_moves(board, color)
