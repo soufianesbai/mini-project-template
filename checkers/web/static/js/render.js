@@ -22,6 +22,7 @@ const KING_SVG = `
 export function renderAll() {
   renderBoard();
   renderStatus();
+  renderScore();
   renderHistory();
 }
 
@@ -106,6 +107,25 @@ function renderStatus() {
     dot.className = 'turn-dot ' + (g.status === 'ongoing' ? g.turn : '');
     label.textContent = g.status === 'ongoing' ? `${g.turn} to move` : g.status.replace('_', ' ');
   }
+}
+
+// Pieces left for each side, counted from the board in the current view.
+function renderScore() {
+  const blackEl = document.getElementById('score-black');
+  const redEl = document.getElementById('score-red');
+  if (!blackEl || !redEl) return;
+  let black = 0;
+  let red = 0;
+  if (state.view) {
+    for (const row of state.view.game.board) {
+      for (const symbol of row) {
+        if (symbol === 'b' || symbol === 'B') black++;
+        else if (symbol === 'r' || symbol === 'R') red++;
+      }
+    }
+  }
+  blackEl.textContent = state.view ? String(black) : '–';
+  redEl.textContent = state.view ? String(red) : '–';
 }
 
 function renderHistory() {

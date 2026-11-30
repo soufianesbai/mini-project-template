@@ -74,3 +74,7 @@ document.getElementById('new-game').addEventListener('click', () => {
 });
 
 renderCoords();
+
+// Start a game right away so the board shows the starting position on load
+// (instead of an empty board with the file labels collapsed in the middle).
+newGame().catch((err) => setStatus('Error: ' + err.message));
