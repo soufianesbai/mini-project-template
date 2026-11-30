@@ -1,0 +1,61 @@
+{
+  "seq": 34,
+  "received_at": "2026-11-30T12:35:42.791911+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "LZofryM4l",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Engine: checkers/engine/history.py with export/import/replay + tests (test_history.py)",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "CLI: export + replay commands + tests in test_cli.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "MCP: export_game tool + tests in test_mcp.py",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Run full pytest suite, fix failures",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "Commit part 1 (git add -A) on ci-and-replay",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "Add .github/workflows CI (uv + pytest on push/PR), commit part 2",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "7",
+          "content": "Push branch: git push -u origin ci-and-replay",
+          "status": "pending",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

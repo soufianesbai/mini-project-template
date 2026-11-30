@@ -1,0 +1,48 @@
+{
+  "seq": 5,
+  "received_at": "2026-11-30T12:30:32.677766+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "I2DGtfs94",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay && git branch -a && git status && git log --oneline -5"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay && git branch -a && git status && git log --oneline -5",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "* ci-and-replay",
+        "+ main",
+        "  remotes/origin/HEAD -> origin/main",
+        "  remotes/origin/main",
+        "  remotes/upstream/HEAD -> upstream/main",
+        "  remotes/upstream/main",
+        "On branch ci-and-replay",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tevents/532069ba-5080-65f8-5994-a63705a979e3/",
+        "",
+        "nothing added to commit but untracked files present (use \"git add\" to track)",
+        "f5bea1a Web UI: JS for the 3D board — 4-sided frame coords, corner buttons, undo, sound",
+        "79e622c Web UI: mobile sizing for the 3D board",
+        "8b99680 Web UI: wood-grain squares and 3D cylinder pieces",
+        "87e2b06 Web UI: 3D wooden board structure — tilted scene, framed coordinates on all 4 sides, corner buttons, HUD, menu/help popups",
+        "c4a08ee Web UI: start a game automatically on load + pieces-left score in the panel",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 371
+  }
+}

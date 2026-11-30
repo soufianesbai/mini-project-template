@@ -1,8 +1,10 @@
-"""CLI tests: one-shot file commands (new/show/moves/play/bot), --json output, errors."""
+"""CLI tests: one-shot file commands (new/show/moves/play/bot/export), replay, --json, errors."""
 
 import json
+import random
 
 from checkers.cli.main import main
+from checkers.engine.game import Game, GameStatus
 from checkers.engine.pieces import Color, Piece
 
 
@@ -231,3 +233,112 @@ def test_interactive_vs_bot(monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "bot plays" in out  # the bot answered automatically
     assert "game stopped" in out
+
+
+def test_export_command_writes_portable_json(tmp_path, capsys):
+    f = str(tmp_path / "game.json")
+    out = str(tmp_path / "export.json")
+    main(["new", "--file", f])
+    main(["play", "b6-c5", "--file", f])
+    main(["play", "a3-b4", "--file", f])
+
+    assert main(["export", "--file", f, "--out", out]) == 0
+    text = capsys.readouterr().out
+    assert "exported 2 moves (ongoing)" in text and out in text
+    data = json.loads(open(out, encoding="utf-8").read())
+    assert data["format"] == "checkers-game"
+    assert data["moves"] == ["b6-c5", "a3-b4"]
+    assert data["result"] == "ongoing"
+    assert data["winner"] is None
+    # The saved game file itself is untouched by export.
+    assert len(read_saved(f)["game"]["history"]) == 2
+
+    # --json prints the export instead of the text line.
+    assert main(["export", "--file", f, "--out", out, "--json"]) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["moves"] == ["b6-c5", "a3-b4"]
+
+    assert main(["export", "--file", str(tmp_path / "nope.json")]) == 2
+    assert "no saved game" in capsys.readouterr().err
+
+
+def test_replay_steps_through_the_moves(tmp_path, capsys, monkeypatch):
+    f = str(tmp_path / "game.json")
+    out = str(tmp_path / "export.json")
+    main(["new", "--file", f])
+    main(["play", "b6-c5", "--file", f])
+    main(["play", "a3-b4", "--file", f])
+    main(["export", "--file", f, "--out", out])
+    capsys.readouterr()  # drain the output of the setup commands
+
+    monkeypatch.setattr("builtins.input", lambda prompt="": "")
+    assert main(["replay", out]) == 0
+    text = capsys.readouterr().out
+    assert "replaying" in text and "2 moves" in text and "ongoing" in text
+    assert "1. black plays b6-c5" in text
+    assert "2. red plays a3-b4" in text
+    # initial board + one per move; each drawn board has two header lines
+    assert text.count("a  b  c  d  e  f  g  h") == 2 * 3
+    assert "result: ongoing (game not finished)" in text
+
+    # No source argument: replays the --file saved game directly.
+    assert main(["replay", "--file", f]) == 0
+    text = capsys.readouterr().out
+    assert "1. black plays b6-c5" in text and "2. red plays a3-b4" in text
+
+
+def test_replay_quit_and_eof_stop_gracefully(tmp_path, capsys, monkeypatch):
+    f = str(tmp_path / "game.json")
+    out = str(tmp_path / "export.json")
+    main(["new", "--file", f])
+    main(["play", "b6-c5", "--file", f])
+    main(["play", "a3-b4", "--file", f])
+    main(["export", "--file", f, "--out", out])
+
+    inputs = iter(["", "q"])
+    monkeypatch.setattr("builtins.input", lambda prompt="": next(inputs))
+    assert main(["replay", out]) == 0
+    text = capsys.readouterr().out
+    assert "1. black plays b6-c5" in text
+    assert "replay stopped" in text
+    assert "2. red plays a3-b4" not in text
+
+    def raise_eof(prompt=""):
+        raise EOFError
+
+    monkeypatch.setattr("builtins.input", raise_eof)
+    assert main(["replay", out]) == 0
+    assert "no more input — replay stopped" in capsys.readouterr().out
+
+
+def test_replay_errors(tmp_path, capsys):
+    assert main(["replay", str(tmp_path / "nope.json")]) == 2
+    assert "no saved game" in capsys.readouterr().err
+
+    bad = tmp_path / "bad.json"
+    bad.write_text(json.dumps({"hello": "world"}), encoding="utf-8")
+    assert main(["replay", str(bad)]) == 2
+    assert "neither a game export nor a saved game file" in capsys.readouterr().err
+
+    not_json = tmp_path / "not-json.json"
+    not_json.write_text("nope", encoding="utf-8")
+    assert main(["replay", str(not_json)]) == 2
+    assert "not a JSON file" in capsys.readouterr().err
+
+
+def test_replay_finished_game_shows_the_result(tmp_path, capsys, monkeypatch):
+    from checkers.engine import history
+
+    rng = random.Random(0)
+    game = Game()
+    while game.status is GameStatus.ONGOING:
+        game.play(rng.choice(game.legal_moves()))
+    out = tmp_path / "finished.json"
+    history.save_game(game, out)
+
+    monkeypatch.setattr("builtins.input", lambda prompt="": "")
+    assert main(["replay", str(out)]) == 0
+    text = capsys.readouterr().out
+    assert f"{len(game.history)} moves" in text
+    expected = f"result: {game.winner.value} wins" if game.winner else "result: draw"
+    assert expected in text

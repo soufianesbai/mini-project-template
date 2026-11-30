@@ -1,0 +1,36 @@
+{
+  "seq": 43,
+  "received_at": "2026-11-30T12:36:25.206301+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "mkZu7OA0q",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/cli/main.py",
+      "old_string": [
+        "from ..engine import analysis",
+        "from ..engine.board import render_board",
+        "from ..engine.game import Game, GameStatus",
+        "from ..engine.moves import Move",
+        "from ..engine.pieces import Color",
+        "",
+        "DEFAULT_FILE = \"checkers-game.json\""
+      ],
+      "new_string": [
+        "from ..engine import analysis, history",
+        "from ..engine.board import render_board",
+        "from ..engine.game import Game, GameStatus",
+        "from ..engine.moves import Move",
+        "from ..engine.pieces import Color",
+        "",
+        "DEFAULT_FILE = \"checkers-game.json\"",
+        "DEFAULT_EXPORT = \"checkers-export.json\""
+      ]
+    }
+  }
+}

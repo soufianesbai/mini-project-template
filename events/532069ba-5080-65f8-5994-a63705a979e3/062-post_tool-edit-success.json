@@ -1,0 +1,50 @@
+{
+  "seq": 62,
+  "received_at": "2026-11-30T12:37:22.717440+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "rojVLGlg5",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/tests/test_mcp.py",
+      "new_string": [
+        "    tools = asyncio.run(server.mcp.list_tools())",
+        "    assert {t.name for t in tools} == {",
+        "        \"new_game\",",
+        "        \"get_state\",",
+        "        \"legal_moves\",",
+        "        \"play_move\",",
+        "        \"bot_move\",",
+        "        \"preview_move\",",
+        "        \"threats\",",
+        "        \"export_game\",",
+        "    }"
+      ],
+      "old_string": [
+        "    tools = asyncio.run(server.mcp.list_tools())",
+        "    assert {t.name for t in tools} == {",
+        "        \"new_game\",",
+        "        \"get_state\",",
+        "        \"legal_moves\",",
+        "        \"play_move\",",
+        "        \"bot_move\",",
+        "        \"preview_move\",",
+        "        \"threats\",",
+        "    }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/tests/test_mcp.py",
+      "lines_changed": 11,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 12
+  }
+}

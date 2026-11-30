@@ -1,0 +1,35 @@
+{
+  "seq": 56,
+  "received_at": "2026-11-30T12:36:49.522619+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "9yWUK45iU",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/tests/test_cli.py",
+      "old_string": [
+        "\"\"\"CLI tests: one-shot file commands (new/show/moves/play/bot), --json output, errors.\"\"\"",
+        "",
+        "import json",
+        "",
+        "from checkers.cli.main import main",
+        "from checkers.engine.pieces import Color, Piece"
+      ],
+      "new_string": [
+        "\"\"\"CLI tests: one-shot file commands (new/show/moves/play/bot/export), replay, --json, errors.\"\"\"",
+        "",
+        "import json",
+        "import random",
+        "",
+        "from checkers.cli.main import main",
+        "from checkers.engine.game import Game, GameStatus",
+        "from checkers.engine.pieces import Color, Piece"
+      ]
+    }
+  }
+}

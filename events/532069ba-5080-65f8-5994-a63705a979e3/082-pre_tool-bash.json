@@ -1,0 +1,31 @@
+{
+  "seq": 82,
+  "received_at": "2026-11-30T12:38:33.710663+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "6yLPgKnim",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "rm -rf /tmp/cli-smoke && cd /Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay && git add -A && git status --short && git commit -m \"Engine/CLI/MCP: export and replay game history as JSON, with tests",
+        "",
+        "- engine/history.py: export_game/save_game write a game (ongoing or",
+        "  finished) to a portable JSON file; load_game/parse_export load it back",
+        "  by replaying the moves from the initial position and verifying they",
+        "  reproduce the saved state; replay_moves rebuilds a game from moves.",
+        "- CLI: 'export' writes the saved game to --out (default",
+        "  checkers-export.json), 'replay [source]' steps through a saved game",
+        "  move by move in the terminal (enter for the next move, q to stop).",
+        "- MCP: export_game tool returns the export dict and optionally writes it",
+        "  to a file.",
+        "- Tests: test_history.py plus new CLI and MCP test cases.\" && git log --oneline -2"
+      ]
+    }
+  }
+}

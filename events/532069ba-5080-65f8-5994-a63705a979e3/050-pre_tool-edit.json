@@ -1,0 +1,28 @@
+{
+  "seq": 50,
+  "received_at": "2026-11-30T12:36:45.082175+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "R8IdKgOZ2",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay/checkers/mcp_server/server.py",
+      "old_string": [
+        "analysis tools preview_move (what happens after a move, including the",
+        "opponent's capture replies) and threats (hanging/attackable pieces). Games",
+        "live in the same in-memory SessionStore the HTTP API uses — no duplicated logic."
+      ],
+      "new_string": [
+        "analysis tools preview_move (what happens after a move, including the",
+        "opponent's capture replies) and threats (hanging/attackable pieces), plus",
+        "export_game to save a game's history as JSON. Games live in the same",
+        "in-memory SessionStore the HTTP API uses — no duplicated logic."
+      ]
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "seq": 1,
+  "received_at": "2026-11-30T12:30:29.364272+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "532069ba-5080-65f8-5994-a63705a979e3",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/532069ba-5080-65f8-5994-a63705a979e3",
+    "cwd": "/Users/soufianesbai/.vibe/worktrees/mini-project-template-33c15e869c01/ci-and-replay",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-a7eada75882f6b4cafa18d6b4fb9f31c",
+    "prompt": [
+      "you're working on a separate branch while another agent works on the web ui on main, so don't touch anything in checkers/web/ and don't push to main.",
+      "",
+      "two things:",
+      "1. saving and replaying games: export a finished or ongoing game history to a json file and load it back, in the engine. add cli commands: export, and replay that shows a saved game move by move in the terminal (press enter for the next move). also an mcp tool to export a game. tests for all of it.",
+      "2. github actions: a workflow that installs the project with uv and runs pytest on every push and pull request.",
+      "",
+      "commit each part separately on this branch, git add -A, and push the branch (git push -u origin ci-and-replay)."
+    ]
+  }
+}
