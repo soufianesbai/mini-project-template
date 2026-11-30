@@ -1,48 +1,70 @@
-/* Pieces: flat bright discs (coral red / dark navy) with a soft shadow under
-   them and a slightly darker bottom edge, like casual mobile-game pieces.
-   Kings get a gold crown (SVG injected by the JS; styled via .king). */
+/* Pieces: thick cylinder look built from two stacked discs — the element is
+   the dark side wall (visible as a crescent under the top face), ::before is
+   the grooved top face, shifted "up" in the board plane to fake height, plus
+   a soft ground shadow on the board. Kings get a second smaller disc stacked
+   on top (::after). Engine "red" is displayed as ivory/cream. */
 
 .piece {
+  --hi: #5a5a66;
+  --base: #34343c;
+  --edge: #141419;
   position: relative;
   z-index: 1;
-  width: 82%;
-  height: 82%;
+  width: 84%;
+  height: 84%;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(var(--sq) * 0.42);
-  line-height: 1;
-  color: rgba(255, 255, 255, 0.92);
+  background: var(--edge);
   transition: transform 0.12s ease;
+  /* ground shadow on the board */
+  box-shadow: 0 calc(var(--sq) * 0.18) calc(var(--sq) * 0.16) rgba(0, 0, 0, 0.5);
+}
+
+/* top face: grooves (concentric rings) + rim + specular highlight, raised */
+.piece::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: translateY(calc(var(--sq) * -0.1));
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 38% 30%, var(--hi) 0%, var(--base) 58%, var(--edge) 100%);
   box-shadow:
-    0 4px 6px rgba(34, 48, 74, 0.25),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+    inset 0 0 0 2px rgba(0, 0, 0, 0.22),
+    inset 0 2px 4px rgba(255, 255, 255, 0.28);
+}
+
+/* engine "red" pieces are displayed as cream/ivory */
+.piece.red {
+  --hi: #fbf4e4;
+  --base: #e9dcbc;
+  --edge: #a9885a;
 }
 
 .piece.black {
-  background: var(--navy);
+  --hi: #5a5a66;
+  --base: #34343c;
+  --edge: #141419;
 }
 
-.piece.red {
-  background: var(--coral);
+/* kings: a second, smaller piece stacked on top */
+.piece.king::after {
+  content: '';
+  position: absolute;
+  inset: 9%;
+  border-radius: 50%;
+  transform: translateY(calc(var(--sq) * -0.2));
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px),
+    radial-gradient(circle at 38% 30%, var(--hi) 0%, var(--base) 58%, var(--edge) 100%);
+  box-shadow:
+    0 calc(var(--sq) * 0.05) 0 var(--edge),
+    0 calc(var(--sq) * 0.09) calc(var(--sq) * 0.07) rgba(0, 0, 0, 0.45),
+    inset 0 0 0 2px rgba(0, 0, 0, 0.22),
+    inset 0 2px 3px rgba(255, 255, 255, 0.28);
 }
 
-/* Crown on kings: gold with a dark outline and a small drop shadow. */
-.piece.king {
-  color: #f4b942;
-  text-shadow:
-    0 0 6px rgba(244, 185, 66, 0.55),
-    0 2px 2px rgba(0, 0, 0, 0.35);
-}
-
-.piece.king svg {
-  width: 62%;
-  height: 62%;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
-}
-
-/* Playable pieces lift slightly on hover. */
+/* playable pieces lift slightly on hover */
 .square.dark:hover .piece {
-  transform: translateY(-6%);
+  transform: translateY(-4%);
 }
