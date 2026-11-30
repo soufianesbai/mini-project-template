@@ -1,0 +1,56 @@
+{
+  "seq": 366,
+  "received_at": "2026-11-30T10:11:49.271666+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "K7yQuBIDJ",
+    "tool_input": {
+      "file_path": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template/README.md",
+      "old_string": [
+        "Register it in Vibe from the project root:",
+        "",
+        "```bash",
+        "vibe mcp add checkers --transport stdio --command uv --arg run --arg checkers-mcp",
+        "```",
+        "",
+        "or equivalently add it to `~/.vibe/config.toml` (user scope) or",
+        "`.vibe/config.toml` (project scope; the folder must be trusted):",
+        "",
+        "```toml",
+        "[[mcp_servers]]",
+        "name = \"checkers\"",
+        "transport = \"stdio\"",
+        "command = \"uv\"",
+        "args = [\"run\", \"checkers-mcp\"]",
+        "```"
+      ],
+      "new_string": [
+        "In this repo it is already registered in the project config",
+        "(`.vibe/config.toml`), so once the folder is trusted the tools load",
+        "automatically on every Vibe start:",
+        "",
+        "```toml",
+        "[[mcp_servers]]",
+        "name = \"checkers\"",
+        "transport = \"stdio\"",
+        "command = \"uv\"",
+        "args = [\"run\", \"checkers-mcp\"]",
+        "```",
+        "",
+        "To register it elsewhere, run from the project root:",
+        "",
+        "```bash",
+        "vibe mcp add checkers --transport stdio --command uv --arg run --arg checkers-mcp",
+        "```",
+        "",
+        "or add the same `[[mcp_servers]]` block to `~/.vibe/config.toml` (user scope)."
+      ]
+    }
+  }
+}

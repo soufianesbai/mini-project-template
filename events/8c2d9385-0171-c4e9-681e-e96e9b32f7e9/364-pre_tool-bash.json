@@ -1,0 +1,18 @@
+{
+  "seq": 364,
+  "received_at": "2026-11-30T10:11:35.647161+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1N8E9mdjc",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/ && cat /Users/soufianesbai/Studies/S9/agentic/mini-project-template/.vibe/*.toml 2>/dev/null | head -30"
+    }
+  }
+}

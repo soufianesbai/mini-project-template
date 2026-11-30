@@ -1,0 +1,15 @@
+{
+  "seq": 363,
+  "received_at": "2026-11-30T10:11:06.765135+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3939ebf17a0fb5dee3a88f55ad532de0",
+    "prompt": "register our mcp server in the project config (.vibe/config.toml) so it loads automatically when vibe starts in this repo, and update the readme. git add -A, commit and push."
+  }
+}

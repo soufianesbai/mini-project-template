@@ -1,0 +1,20 @@
+{
+  "seq": 361,
+  "received_at": "2026-11-30T09:53:20.278251+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "transcript_path": "/Users/soufianesbai/.vibe/logs/session/unified/8c2d9385-0171-c4e9-681e-e96e9b32f7e9",
+    "cwd": "/Users/soufianesbai/Studies/S9/agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-82cf6a40decef1698c6adf889c3b4fd7",
+    "response_text": [
+      "Done — `84d7f40` pushed to `origin/main`, 138 tests still passing:",
+      "",
+      "- **`.vibe/skills/checkers/SKILL.md`**: project-scoped Vibe skill (valid frontmatter per the skill-creator format: `name: checkers`, routing `description`). Short and practical — two ways to play (MCP `mcp_checkers.*` tools and `checkers-cli` one-shot commands), the notation (`c3-d4`, `c3xe5`, chained `c3xe5xg7`, whole multi-jump in one move), the rules that actually bite (mandatory captures, completed multi-jumps, men forward-only vs kings all four directions, kinging ends the turn mid-jump, loss/draw conditions), and four strategy tips (hold the back row, control the center, trade when ahead, don't hang pieces — with a note that mandatory capture punishes them).",
+      "- **README**: new \"Agent skill\" section pointing to the skill and how to load it (`skill` tool or `/checkers` in a trusted session)."
+    ]
+  }
+}

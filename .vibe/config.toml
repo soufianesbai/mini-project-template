@@ -1,0 +1,10 @@
+# Project-local Vibe config (loaded when this folder is trusted).
+# Registers the checkers MCP server so its tools (mcp_checkers.*) are
+# available automatically in every Vibe session started in this repo.
+# The command runs from the project root, so `uv run` picks up the project venv.
+
+[[mcp_servers]]
+name = "checkers"
+transport = "stdio"
+command = "uv"
+args = ["run", "checkers-mcp"]
